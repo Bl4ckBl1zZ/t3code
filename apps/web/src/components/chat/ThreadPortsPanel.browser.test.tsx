@@ -100,7 +100,8 @@ it("shares the hover delay between adjacent port rows", async () => {
   await expect.element(second).toBeVisible();
   using _timers = fakeTimers();
   await userEvent.hover(first);
-  await act(() => vi.advanceTimersByTime(200));
+  // The row actions keep Base UI's default 600 ms tooltip delay.
+  await act(() => vi.advanceTimersByTime(600));
   expect(first.element()).toHaveAttribute("data-popup-open");
   await userEvent.hover(second);
   await act(() => vi.advanceTimersByTime(1));
