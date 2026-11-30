@@ -1164,6 +1164,63 @@ it.layer(layerProjectDeletionTest)("project deletion during thread commands", (i
     }),
   );
 
+  it.effect("automatic deletion keeps a thread that is moving to a linked environment", () =>
+    Effect.gen(function* () {
+      const projects = yield* ProjectService.ProjectService;
+      const orchestrator = yield* Orchestrator.OrchestratorV2;
+      const projectId = ProjectId.make("auto-delete-handoff-project");
+      const threadId = ThreadId.make("auto-delete-handoff-thread");
+      yield* projects.create({
+        commandId: CommandId.make("auto-delete-handoff-project"),
+        projectId,
+        title: "Handoff auto-delete",
+        workspaceRoot: "/work/handoff-auto-delete",
+      });
+      yield* orchestrator.dispatch({
+        type: "thread.create",
+        commandId: CommandId.make("auto-delete-handoff-create"),
+        createdBy: "user",
+        creationSource: "web",
+        threadId,
+        projectId,
+        title: "Moving",
+        modelSelection,
+        runtimeMode: "full-access",
+        interactionMode: "default",
+        branch: null,
+        worktreePath: null,
+      });
+      yield* orchestrator.dispatch({
+        type: "thread.settle",
+        commandId: CommandId.make("auto-delete-handoff-settle"),
+        threadId,
+      });
+      yield* orchestrator.dispatch({
+        type: "thread.handoff.update",
+        commandId: CommandId.make("auto-delete-handoff-pending"),
+        threadId,
+        expected: null,
+        handoff: {
+          state: "pending",
+          handoffId: "handoff-1",
+          environmentId: EnvironmentId.make("environment-linked"),
+          label: "Laptop",
+        },
+      });
+
+      const refused = yield* orchestrator
+        .dispatch({
+          type: "thread.auto-delete",
+          commandId: CommandId.make("auto-delete-handoff-pending-delete"),
+          threadId,
+          snapshotAt: yield* DateTime.now,
+        })
+        .pipe(Effect.flip);
+      assert.instanceOf(refused, Orchestrator.OrchestratorDispatchError);
+      assert.isNull((yield* orchestrator.getThreadProjection(threadId)).thread.deletedAt);
+    }),
+  );
+
   // A fork from a side chat onto its parent used to lock the side chat, then the parent: the
   // reverse of the parent delete's order.
   it.effect("a parent delete and a fork from its side chat onto the parent do not deadlock", () =>

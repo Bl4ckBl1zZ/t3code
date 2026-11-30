@@ -105,7 +105,7 @@ export async function findEnvironmentUpdate(
           ),
           ([, tag_name = ""]) => ({ tag_name }),
         );
-  let version = newestCliReleaseVersion(releases, channel, source.tagPrefix);
+  let version = newestCliReleaseVersion(releases, channel, { tagPrefix: source.tagPrefix });
 
   // The feed only includes ten releases, so later nightlies can displace a published preview.
   for (let page = 1; version === undefined; page++) {
@@ -115,7 +115,7 @@ export async function findEnvironmentUpdate(
       signal,
     );
     const releases = decodeReleases(await response.json());
-    version = newestCliReleaseVersion(releases, channel, source.tagPrefix);
+    version = newestCliReleaseVersion(releases, channel, { tagPrefix: source.tagPrefix });
     if (releases.length < 100) break;
   }
 
