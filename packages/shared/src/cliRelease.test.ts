@@ -44,6 +44,9 @@ describe("cliRelease", () => {
       { tag_name: "v1.2.3-nightly.20260911.2" },
     ];
     expect(newestCliReleaseVersion(releases, "preview")).toBe("1.2.4-preview.20260912.8");
+    expect(newestCliReleaseVersion(releases, "preview", { includeDrafts: true })).toBe(
+      "1.2.4-preview.20260912.9",
+    );
     expect(newestCliReleaseVersion(releases, "nightly")).toBe("1.2.4-nightly.20260912.7");
     expect(newestCliReleaseVersion(releases, "stable")).toBe("1.2.3");
     expect(newestCliReleaseVersion([{ tag_name: "v1.2.3" }], "preview")).toBeUndefined();
@@ -69,7 +72,9 @@ describe("release source", () => {
       "https://api.github.com/repos/owner/fork/releases?per_page=100&page=2",
     );
     const releases = [{ tag_name: "v9.0.0" }, { tag_name: "fork-v0.1.401" }];
-    expect(newestCliReleaseVersion(releases, "stable", fork.tagPrefix)).toBe("0.1.401");
+    expect(newestCliReleaseVersion(releases, "stable", { tagPrefix: fork.tagPrefix })).toBe(
+      "0.1.401",
+    );
     expect(newestCliReleaseVersion([{ tag_name: "fork-v0.1.401" }], "stable")).toBeUndefined();
   });
 

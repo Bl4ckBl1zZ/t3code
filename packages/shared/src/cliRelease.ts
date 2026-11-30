@@ -191,17 +191,22 @@ export function cliReleaseIndexPageUrl(
   return `https://api.github.com/repos/${source.repository}/releases?per_page=100&page=${page}`;
 }
 
-/** Tags are `<tagPrefix><version>` (`v` upstream). Draft assets are not downloadable. */
+/**
+ * Tags are `<tagPrefix><version>` (`v` upstream). Draft assets are not publicly
+ * downloadable; include them only when authenticated.
+ */
 export function newestCliReleaseVersion(
   releases: ReadonlyArray<{
     readonly tag_name: string;
     readonly draft?: boolean | undefined;
   }>,
   channel: CliReleaseChannel,
-  tagPrefix: string = UPSTREAM_RELEASE_SOURCE.tagPrefix,
+  options?: { readonly includeDrafts?: boolean; readonly tagPrefix?: string },
 ): string | undefined {
+  const tagPrefix = options?.tagPrefix ?? UPSTREAM_RELEASE_SOURCE.tagPrefix;
   for (const release of releases) {
-    if (release.draft || !release.tag_name.startsWith(tagPrefix)) continue;
+    if (release.draft && options?.includeDrafts !== true) continue;
+    if (!release.tag_name.startsWith(tagPrefix)) continue;
     const version = /^(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/.exec(
       release.tag_name.slice(tagPrefix.length),
     )?.[1];

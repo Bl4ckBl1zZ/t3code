@@ -17,7 +17,6 @@ import type {
   ProjectId,
   ServerSettings,
   ServerSettingsError,
-  TerminalSummary,
   WorktreeCleanupRules,
   StorageCleanupReport,
   ThreadId,
@@ -372,14 +371,7 @@ const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const taskFolders = yield* TaskFolders.TaskFolders;
-  const liveTerminals = new Map<string, Map<string, TerminalSummary>>();
   const orphanSizes = new Map<string, number | null>();
-  const noteTerminal = (terminal: TerminalSummary) => {
-    const threadTerminals =
-      liveTerminals.get(terminal.threadId) ?? new Map<string, TerminalSummary>();
-    threadTerminals.set(terminal.terminalId, terminal);
-    liveTerminals.set(terminal.threadId, threadTerminals);
-  };
 
   const isWindows = yield* HostProcess.isWindows;
   const pathKey = (target: string) => {
@@ -396,26 +388,33 @@ const make = Effect.gen(function* () {
     );
   };
   const hasTerminal = (worktreePath: string) =>
-    [...liveTerminals.values()]
-      .flatMap((entries) => [...entries.values()])
-      .some((terminal) => {
-        if (terminal.status !== "starting" && terminal.status !== "running") return false;
-        const cwd = path.resolve(terminal.cwd);
-        return (
-          (terminal.worktreePath !== null &&
-            pathKey(terminal.worktreePath) === pathKey(worktreePath)) ||
-          pathKey(cwd) === pathKey(worktreePath) ||
-          inside(worktreePath, cwd)
-        );
-      });
+    terminals.listMetadata.pipe(
+      Effect.map((list) =>
+        list.some((terminal) => {
+          if (terminal.status !== "starting" && terminal.status !== "running") return false;
+          const cwd = path.resolve(terminal.cwd);
+          return (
+            (terminal.worktreePath !== null &&
+              pathKey(terminal.worktreePath) === pathKey(worktreePath)) ||
+            pathKey(cwd) === pathKey(worktreePath) ||
+            inside(worktreePath, cwd)
+          );
+        }),
+      ),
+    );
 
   // Deleting a thread closes its terminals. Idle shells may go, as on settle;
   // a running command such as a dev server keeps the thread.
   const threadRunsCommand = (threadId: string) =>
-    [...(liveTerminals.get(threadId)?.values() ?? [])].some(
-      (terminal) =>
-        (terminal.status === "starting" || terminal.status === "running") &&
-        terminal.hasRunningSubprocess,
+    terminals.listMetadata.pipe(
+      Effect.map((list) =>
+        list.some(
+          (terminal) =>
+            terminal.threadId === threadId &&
+            (terminal.status === "starting" || terminal.status === "running") &&
+            terminal.hasRunningSubprocess,
+        ),
+      ),
     );
 
   // pnpm imports packages by clone or reflink when its store shares a device
@@ -1287,7 +1286,7 @@ const make = Effect.gen(function* () {
           const realPath = yield* fs.realPath(folder);
           if (realPath !== path.join(yield* fs.realPath(scratchRoot), path.basename(folder)))
             return keep("scratch folder is a symbolic link");
-          if (hasTerminal(folder)) return keep(waitForStop("open terminal"));
+          if (yield* hasTerminal(folder)) return keep(waitForStop("open terminal"));
           const pending = yield* deletionPending(thread.id);
           if (pending === "running") return keep(waitForStop("thread deletion is still pending"));
           if (pending === "failed") return keep("thread deletion is still pending");
@@ -1590,9 +1589,7 @@ const make = Effect.gen(function* () {
       );
     });
     const hasTerminal = Effect.fnUntraced(function* (worktreePaths: ReadonlyArray<string>) {
-      for (const terminal of [...liveTerminals.values()].flatMap((entries) => [
-        ...entries.values(),
-      ])) {
+      for (const terminal of yield* terminals.listMetadata) {
         if (terminal.status !== "starting" && terminal.status !== "running") continue;
         if (
           (terminal.worktreePath !== null &&
@@ -2300,7 +2297,7 @@ const make = Effect.gen(function* () {
           return keep(`settled for ${days} of ${afterDays} days`);
         if (scheduled.has(thread.id)) return keep("a scheduled task uses this thread");
         if (!threadAtRest(thread, now)) return keep("thread is running or has pending work");
-        if (threadRunsCommand(thread.id)) return keep("a terminal is running a command");
+        if (yield* threadRunsCommand(thread.id)) return keep("a terminal is running a command");
         if ((yield* settingsService.getSettings).autoDeleteSettledAfterDays !== afterDays)
           return keep("settings changed since check");
         const deleted = yield* engine
@@ -2480,15 +2477,17 @@ const make = Effect.gen(function* () {
     for (const [commonDir, { cwd, prefixes }] of repositories) {
       yield* Effect.gen(function* () {
         yield* CheckpointCaptureIndex.removeForScopes(fs, path, commonDir, prefixes);
+        // Small sets of deleted scopes need not enumerate active threads' refs.
+        // For large sets, retain the single broad query rather than spawning
+        // multiple Git processes or building an unbounded command line.
+        const patterns =
+          prefixes.size <= 64
+            ? [...prefixes].map((prefix) => prefix.slice(0, -1))
+            : ["refs/t3/checkpoints/", "refs/t3/orchestration-v2/checkpoints/"];
         const result = yield* git.execute({
           operation: "StorageCleanup.listCheckpointRefs",
           cwd,
-          args: [
-            "for-each-ref",
-            "--format=%(refname)",
-            "refs/t3/checkpoints/",
-            "refs/t3/orchestration-v2/checkpoints/",
-          ],
+          args: ["for-each-ref", "--format=%(refname)", ...patterns],
           maxOutputBytes: 16 * 1024 * 1024,
         });
         const refs = result.stdout.split("\n").filter((ref) => {
@@ -2717,21 +2716,6 @@ const make = Effect.gen(function* () {
   });
 
   const start = Effect.fn("StorageCleanup.start")(function* () {
-    const unsubscribe = yield* terminals.subscribeMetadata((event) =>
-      Effect.sync(() => {
-        if (event.type === "snapshot") {
-          liveTerminals.clear();
-          for (const terminal of event.terminals) noteTerminal(terminal);
-        } else if (event.type === "upsert") {
-          noteTerminal(event.terminal);
-        } else {
-          const threadTerminals = liveTerminals.get(event.threadId);
-          threadTerminals?.delete(event.terminalId);
-          if (threadTerminals?.size === 0) liveTerminals.delete(event.threadId);
-        }
-      }),
-    );
-    yield* Effect.addFinalizer(() => Effect.sync(unsubscribe));
     const changes = yield* settingsService.subscribeChanges;
     const events = engine.streamDomainEvents;
     let lastSettings = yield* settingsService.getSettings.pipe(Effect.orDie);

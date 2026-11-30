@@ -25,7 +25,6 @@ import {
   DEFAULT_SERVER_SETTINGS,
   OrchestrationV2AppThreadJson,
   StorageCleanupReport,
-  type TerminalMetadataStreamEvent,
   type WorktreeKeepWhen,
   type StorageCleanupSettings,
   type TerminalSummary,
@@ -407,8 +406,7 @@ const cleanupFixture = (
     const dispatched: Array<OrchestrationV2ServerCommand> = [];
     let checkpointRefs: Array<string> = [];
     const rejectedThreadIds = new Set<string>();
-    let terminalListener: ((event: TerminalMetadataStreamEvent) => Effect.Effect<void>) | null =
-      null;
+    let terminals: TerminalSummary[] = [];
     let teardownFailure: import("@t3tools/contracts").WorktreeTeardownFailure | null = null;
     const teardownRuns: Array<{ worktreePath: string; existed: boolean }> = [];
     let taskFolders: Pick<TaskFolders.TaskFolders["Service"], "find" | "remove"> = {
@@ -596,13 +594,7 @@ const cleanupFixture = (
           Effect.sync(() => branchPullRequests[input.branch] ?? null),
       } as unknown as GitManager.GitManager["Service"]),
       Effect.provideService(TerminalManager.TerminalManager, {
-        subscribeMetadata: (
-          listener: (event: TerminalMetadataStreamEvent) => Effect.Effect<void>,
-        ) =>
-          Effect.sync(() => {
-            terminalListener = listener;
-            return () => {};
-          }),
+        listMetadata: Effect.sync(() => terminals),
       } as unknown as TerminalManager.TerminalManager["Service"]),
       Effect.provideService(PendingSettleScripts.PendingSettleScripts, {
         has: (threadId) => pendingSettleThreadIds.includes(threadId),
@@ -621,8 +613,10 @@ const cleanupFixture = (
       setTaskFolders: (service: typeof taskFolders) => {
         taskFolders = service;
       },
-      setTerminals: (terminals: TerminalSummary[]) =>
-        terminalListener?.({ type: "snapshot", terminals }) ?? Effect.void,
+      setTerminals: (next: TerminalSummary[]) =>
+        Effect.sync(() => {
+          terminals = next;
+        }),
       editBeforeRemoval: () => {
         editBeforeRemoval = true;
       },
@@ -691,9 +685,8 @@ const cleanupFixture = (
         openSessionCwd = cwd;
       },
       openTerminal: (paths: { cwd: string; worktreePath: string | null }) =>
-        terminalListener?.({
-          type: "upsert",
-          terminal: {
+        Effect.sync(() => {
+          const terminal: TerminalSummary = {
             threadId: "thread-1",
             terminalId: "terminal-1",
             status: "running",
@@ -704,8 +697,15 @@ const cleanupFixture = (
             label: "Terminal",
             updatedAt: "2026-06-10T12:00:00.000Z",
             ...paths,
-          },
-        }) ?? Effect.void,
+          };
+          terminals = [
+            ...terminals.filter(
+              (entry) =>
+                entry.threadId !== terminal.threadId || entry.terminalId !== terminal.terminalId,
+            ),
+            terminal,
+          ];
+        }),
       gitInspections: () => gitInspections,
       fullStatusCalls: () => fullStatusCalls,
       statusCommands: () => statusCommands,
@@ -728,7 +728,6 @@ const cleanupFixture = (
       },
       dispatched,
       rejectedThreadIds,
-      emitTerminal: (event: TerminalMetadataStreamEvent) => terminalListener!(event),
       /** Feeds the default event stream a bare event of `type`; ignored once `activate` is given its own. */
       emitDomainEvent: (type: string) =>
         Queue.offer(domainEvents, { type } as unknown as OrchestrationV2DomainEvent),
@@ -978,6 +977,21 @@ describe("checkpoint ref cleanup", () => {
         yield* service.runNow;
         expect(yield* listRefs()).toEqual(retained.sort());
         yield* command(repo, ["show-ref", "--verify", "refs/heads/main"]);
+      }).pipe(Effect.provide(Sqlite.layerMemory)),
+    ),
+  );
+
+  it.live("cleans many deleted checkpoint scopes without removing live refs", () =>
+    runCleanupTest(
+      Effect.gen(function* () {
+        const { service, addThread, listRefs } = yield* checkpointCleanupFixture();
+        const retained = yield* addThread("active");
+        // Each deleted thread has two owned ref prefixes; exceed the targeted query limit.
+        for (let index = 0; index < 33; index++) {
+          yield* addThread(`deleted-${index}`, { deleted: true });
+        }
+        yield* service.runNow;
+        expect(yield* listRefs()).toEqual(retained.toSorted());
       }).pipe(Effect.provide(Sqlite.layerMemory)),
     ),
   );
@@ -4904,9 +4918,8 @@ describe("settled thread auto-delete", () => {
         ]);
         fixture.setScheduledThreadIds(["scheduled"]);
         fixture.rejectedThreadIds.add("raced");
-        yield* fixture.emitTerminal({
-          type: "upsert",
-          terminal: {
+        yield* fixture.setTerminals([
+          {
             threadId: "terminal",
             terminalId: "default",
             cwd: fixture.repo,
@@ -4919,7 +4932,7 @@ describe("settled thread auto-delete", () => {
             label: "bun dev",
             updatedAt: daysAgo(0),
           },
-        });
+        ]);
 
         // Off by default.
         expect((yield* fixture.service.runNow).entries).toEqual([]);
