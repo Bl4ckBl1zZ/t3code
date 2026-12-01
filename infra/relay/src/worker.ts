@@ -72,6 +72,7 @@ import * as MobileRegistrations from "./agentActivity/MobileRegistrations.ts";
 import * as HookForwarder from "./hooks/HookForwarder.ts";
 import * as ManagedTunnelBinding from "./environments/ManagedTunnelBinding.ts";
 import * as AccountDeletion from "./accounts/AccountDeletion.ts";
+import * as AccountEmails from "./accounts/AccountEmails.ts";
 import * as HeldHooks from "./hooks/HeldHooks.ts";
 import * as HookInbox from "./hooks/HookInbox.ts";
 import * as HookInboxObject from "./hooks/HookInboxObject.ts";
@@ -136,7 +137,7 @@ export const layer = Api.make(
     Effect.orDie,
   ),
   Effect.gen(function* () {
-    const { relayPublicOrigin, stage } = yield* RelayDeploymentConfig;
+    const { relayPublicOrigin, stage, relayApiZoneName } = yield* RelayDeploymentConfig;
     const apnsDeliveryQueue = yield* RelayApnsDeliveryQueue;
     const apnsDeliveryDeadLetterQueue = yield* RelayApnsDeliveryDeadLetterQueue;
     const fcmDeliveryQueue = yield* RelayFcmDeliveryQueue;
@@ -306,7 +307,16 @@ export const layer = Api.make(
           EnvironmentPublishSignatures.layer,
           ManagedEndpointReaper.layer,
           HeldHooks.layer,
-          AccountDeletion.layer,
+          AccountDeletion.layer.pipe(
+            Layer.provide(
+              // The fork's relay has no Cloudflare Email Sending, and the notice is upstream's
+              // copy, so the notice is dropped and the address cleared rather than retried.
+              AccountEmails.layer({
+                from: AccountEmails.accountEmailSender(relayApiZoneName).address,
+                send: () => Effect.void,
+              }),
+            ),
+          ),
         ),
       ),
       Layer.provideMerge(
