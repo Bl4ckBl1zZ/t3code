@@ -14,6 +14,7 @@ import {
   parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
+  sanitizeLinkedPrompt,
 } from "@t3tools/shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
@@ -39,9 +40,8 @@ export function promptLinkFor(
 ): string | null {
   const origin = configuredHostedAppUrl();
   const trimmed = isAttachmentOnlyBootstrapPrompt(prompt) ? "" : prompt.trim();
-  if (origin === null || trimmed.length === 0 || trimmed.length > PROMPT_LINK_MAX_PROMPT_LENGTH) {
-    return null;
-  }
+  if (origin === null || trimmed.length > PROMPT_LINK_MAX_PROMPT_LENGTH) return null;
+  if (sanitizeLinkedPrompt(trimmed).text.length === 0) return null;
   return buildNewThreadLink({ prompt: trimmed, ...context, origin });
 }
 
