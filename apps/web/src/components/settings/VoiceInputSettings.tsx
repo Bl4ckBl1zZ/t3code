@@ -78,9 +78,9 @@ function VoiceInputUnavailable(props: {
   const navigate = useNavigate();
   const gt = useGT();
   return (
-    <SettingsSection title={gt("Voice input")}>
+    <SettingsSection title={gt`Voice input`}>
       <SettingsRow
-        title={gt("Voice input")}
+        title={gt`Voice input`}
         description={props.message}
         control={
           props.showConnect ? (
@@ -109,11 +109,11 @@ function DictionaryRow(props: {
   return (
     <SettingsRow
       {...searchableSetting("voice-input-dictionary")}
-      description={gt("Names and terms to spell exactly, one per line.")}
+      description={gt`Names and terms to spell exactly, one per line.`}
     >
       <div className="px-3 pb-3 sm:px-4">
         <Textarea
-          aria-label={gt("Voice dictionary")}
+          aria-label={gt`Voice dictionary`}
           rows={4}
           // oxlint-disable-next-line t3code/no-untranslated-copy -- example vocabulary entries, not UI copy
           placeholder={"T3 Code\nKubernetes\nuseEffect"}
@@ -153,18 +153,14 @@ export function VoiceInputSettingsPanel() {
     if (!hasCloudPublicConfig()) {
       return (
         <VoiceInputUnavailable
-          message={gt(
-            "Voice input transcribes through T3 Connect, which this build does not include.",
-          )}
+          message={gt`Voice input transcribes through T3 Connect, which this build does not include.`}
         />
       );
     }
     if (!session) {
       return (
         <VoiceInputUnavailable
-          message={gt(
-            "Sign in to T3 Connect to use voice input. Your settings and daily allowance follow your account.",
-          )}
+          message={gt`Sign in to T3 Connect to use voice input. Your settings and daily allowance follow your account.`}
           showConnect
         />
       );
@@ -173,7 +169,7 @@ export function VoiceInputSettingsPanel() {
       return <VoiceInputUnavailable message={voice.error} />;
     }
     if (!voice.data) {
-      return <VoiceInputUnavailable message={gt("Loading…")} />;
+      return <VoiceInputUnavailable message={gt`Loading…`} />;
     }
     const status = voice.data;
     const settings = { ...status.settings, ...pending };
@@ -181,15 +177,13 @@ export function VoiceInputSettingsPanel() {
       <>
         {status.available ? null : (
           <VoiceInputUnavailable
-            message={gt(
-              "Voice input is turned off for T3 Connect right now. Your settings are kept.",
-            )}
+            message={gt`Voice input is turned off for T3 Connect right now. Your settings are kept.`}
           />
         )}
-        <SettingsSection title={gt("Transcription")}>
+        <SettingsSection title={gt`Transcription`}>
           <SettingsRow
             {...searchableSetting("voice-input-language")}
-            description={gt("The language you speak. Automatic detects it per recording.")}
+            description={gt`The language you speak. Automatic detects it per recording.`}
             control={
               <Select
                 value={settings.language ?? AUTOMATIC_LANGUAGE}
@@ -201,7 +195,7 @@ export function VoiceInputSettingsPanel() {
                 <SelectTrigger
                   size="sm"
                   className="w-full sm:w-44"
-                  aria-label={gt("Spoken language")}
+                  aria-label={gt`Spoken language`}
                 >
                   <SelectValue>{languageLabel(settings.language ?? null, messages)}</SelectValue>
                 </SelectTrigger>
@@ -220,10 +214,10 @@ export function VoiceInputSettingsPanel() {
           />
           <SettingsRow
             {...searchableSetting("voice-input-cleanup")}
-            description={gt("Fix punctuation and casing and drop filler words, without rewording.")}
+            description={gt`Fix punctuation and casing and drop filler words, without rewording.`}
             control={
               <Switch
-                aria-label={gt("Clean up transcripts")}
+                aria-label={gt`Clean up transcripts`}
                 checked={settings.cleanup ?? true}
                 onCheckedChange={(checked) => void save({ cleanup: checked })}
               />
@@ -235,18 +229,11 @@ export function VoiceInputSettingsPanel() {
           />
         </SettingsSection>
         <SettingsSection
-          title={gt("Allowance", { $context: "settings section: daily voice input minutes" })}
+          title={gt({ context: "settings section: daily voice input minutes" })`Allowance`}
         >
           <SettingsRow
             {...searchableSetting("voice-input-usage")}
-            description={gt(
-              "{used} of {limit} minutes used today (resets at midnight UTC). Recordings stop after {clip} minutes.",
-              {
-                used: formatMinutes(status.usedSecondsToday),
-                limit: formatMinutes(status.limits.dailySeconds),
-                clip: formatMinutes(status.limits.maxClipSeconds),
-              },
-            )}
+            description={gt`${{ used: formatMinutes(status.usedSecondsToday) }} of ${{ limit: formatMinutes(status.limits.dailySeconds) }} minutes used today (resets at midnight UTC). Recordings stop after ${{ clip: formatMinutes(status.limits.maxClipSeconds) }} minutes.`}
           />
         </SettingsSection>
       </>

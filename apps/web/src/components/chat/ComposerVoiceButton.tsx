@@ -90,7 +90,7 @@ function VoiceRecordingClock(props: { startedAt: number; maxSeconds: number }) {
   const ending = remaining <= 10;
   return (
     <span className={cn("text-xs tabular-nums", ending && "text-warning-foreground")}>
-      {ending ? gt("{time} left", { time: formatClock(remaining) }) : formatClock(elapsed)}
+      {ending ? gt`${{ time: formatClock(remaining) }} left` : formatClock(elapsed)}
     </span>
   );
 }
@@ -219,19 +219,19 @@ export const ComposerVoiceButton = memo(function ComposerVoiceButton(props: {
   };
 
   const label = recording
-    ? gt("Stop and transcribe")
+    ? gt`Stop and transcribe`
     : session.phase === "transcribing"
-      ? gt("Transcribing")
-      : gt("Voice input");
+      ? gt`Transcribing`
+      : gt`Voice input`;
   const hint = recording
     ? session.hold
       ? cancelArmed
-        ? gt("Release to discard")
-        : gt("Release to transcribe, slide up to discard")
-      : gt("Click to transcribe, Esc to discard")
+        ? gt`Release to discard`
+        : gt`Release to transcribe, slide up to discard`
+      : gt`Click to transcribe, Esc to discard`
     : props.shortcutLabel
-      ? gt("Tap to dictate, hold to talk ({shortcut})", { shortcut: props.shortcutLabel })
-      : gt("Tap to dictate, hold to talk");
+      ? gt`Tap to dictate, hold to talk (${{ shortcut: props.shortcutLabel }})`
+      : gt`Tap to dictate, hold to talk`;
 
   return (
     <div className="flex items-center gap-1">
@@ -241,7 +241,7 @@ export const ComposerVoiceButton = memo(function ComposerVoiceButton(props: {
             type="button"
             variant="ghost-muted"
             size="icon-sm"
-            aria-label={gt("Discard recording")}
+            aria-label={gt`Discard recording`}
             onPointerDown={(event) => event.preventDefault()}
             onClick={cancelVoiceRecording}
           >
@@ -268,7 +268,7 @@ export const ComposerVoiceButton = memo(function ComposerVoiceButton(props: {
           type="button"
           variant="ghost-muted"
           size="icon-sm"
-          aria-label={gt("Retry transcription")}
+          aria-label={gt`Retry transcription`}
           onPointerDown={(event) => event.preventDefault()}
           onClick={() => void retryVoiceTranscription()}
         >

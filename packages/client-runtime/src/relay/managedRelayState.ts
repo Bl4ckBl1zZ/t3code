@@ -1,6 +1,6 @@
 import type { VoiceInputSettingsPatch, VoiceTranscriptionRequest } from "@t3tools/contracts/relay";
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 import {
   MarkedText,
   messageFromError,
@@ -285,7 +285,7 @@ export const transcribeManagedRelayVoice = Effect.fn(
 /** What to tell the user when `transcribeManagedRelayVoice` fails, and whether resending the clip can help. */
 export function describeManagedRelayVoiceFailure(
   cause: unknown,
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): {
   readonly message: string;
   readonly canRetry: boolean;

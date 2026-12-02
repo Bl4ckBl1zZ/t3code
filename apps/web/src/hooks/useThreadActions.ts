@@ -216,7 +216,7 @@ async function requestThreadUnpinConfirmation(input: {
       [
         input.title === null
           ? m(msg('Unpin thread "this thread"?'))
-          : m(msg('Unpin thread "{title}"?', { title: input.title })),
+          : m(msg`Unpin thread "${{ title: input.title }}"?`),
         m(msg("This will move the thread out of your pinned section.")),
       ].join("\n"),
     ),
@@ -616,10 +616,7 @@ export function useThreadActions() {
         reportFailure(
           m(msg("Failed to delete worktree")),
           m(
-            msg("Could not remove {path}. {message}", {
-              path: formatWorktreePathForDisplay(worktree.worktreePath),
-              message: failureMessage(removeResult),
-            }),
+            msg`Could not remove ${{ path: formatWorktreePathForDisplay(worktree.worktreePath) }}. ${{ message: failureMessage(removeResult) }}`,
           ),
           worktree,
         );
@@ -631,14 +628,10 @@ export function useThreadActions() {
           stackedThreadToast({
             type: "warning",
             title: teardownFailure.timedOut
-              ? m(msg('Teardown script "{name}" timed out', { name: teardownFailure.scriptName }))
-              : m(msg('Teardown script "{name}" failed', { name: teardownFailure.scriptName })),
+              ? m(msg`Teardown script "${{ name: teardownFailure.scriptName }}" timed out`)
+              : m(msg`Teardown script "${{ name: teardownFailure.scriptName }}" failed`),
             description: teardownFailure.detail
-              ? m(
-                  msg("The worktree was deleted anyway. {detail}", {
-                    detail: teardownFailure.detail,
-                  }),
-                )
+              ? m(msg`The worktree was deleted anyway. ${{ detail: teardownFailure.detail }}`)
               : m(msg("The worktree was deleted anyway.")),
           }),
         );
@@ -1150,7 +1143,7 @@ export function useThreadActions() {
           [
             title === null
               ? m(msg('Delete thread "this thread"?'))
-              : m(msg('Delete thread "{title}"?', { title })),
+              : m(msg`Delete thread "${{ title }}"?`),
             m(msg("This permanently clears conversation history for this thread.")),
           ].join("\n"),
           { variant: "destructive" },

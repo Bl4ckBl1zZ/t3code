@@ -1,24 +1,24 @@
 import type { ProjectScript } from "@t3tools/contracts";
 import { mFallback, msg } from "gt-i18n";
-import type { MFunctionType } from "gt-i18n/types";
+import type { M } from "gt-i18n";
 
 /** @public */
 export function projectScriptMenuLabel(
   script: ProjectScript,
   options?: { readonly running?: boolean },
-  resolve: MFunctionType = mFallback,
+  resolve: M = mFallback,
 ): string {
   const roles = [
-    ...(options?.running ? [resolve(msg("running", { $context: "project script role" }))] : []),
+    ...(options?.running ? [resolve(msg({ context: "project script role" })`running`)] : []),
     ...(script.runOnWorktreeCreate
-      ? [resolve(msg("setup", { $context: "project script role" }))]
+      ? [resolve(msg({ context: "project script role" })`setup`)]
       : []),
-    ...(script.runOnSettle ? [resolve(msg("on settle", { $context: "project script role" }))] : []),
+    ...(script.runOnSettle ? [resolve(msg({ context: "project script role" })`on settle`)] : []),
     ...(script.runOnWorktreeDelete
-      ? [resolve(msg("teardown", { $context: "project script role" }))]
+      ? [resolve(msg({ context: "project script role" })`teardown`)]
       : []),
   ];
   return roles.length === 0
     ? script.name
-    : resolve(msg("{name} ({roles})", { name: script.name, roles: roles.join(", ") }));
+    : resolve(msg`${{ name: script.name }} (${{ roles: roles.join(", ") }})`);
 }
