@@ -10,7 +10,9 @@ export function projectScriptMenuLabel(
 ): string {
   const roles = [
     ...(options?.running ? [resolve(msg({ context: "project script role" })`running`)] : []),
-    ...(script.runOnWorktreeCreate ? [resolve(msg({ context: "project script role" })`setup`)] : []),
+    ...(script.runOnWorktreeCreate
+      ? [resolve(msg({ context: "project script role" })`setup`)]
+      : []),
     ...(script.runOnSettle ? [resolve(msg({ context: "project script role" })`on settle`)] : []),
     ...(script.runOnWorktreeDelete
       ? [resolve(msg({ context: "project script role" })`teardown`)]

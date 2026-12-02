@@ -1026,9 +1026,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
     const errorRow = (
       <WorkLogPressable
         accessibilityLabel={
-          warning
-            ? label
-            : gt`${{ summary: row.summary }}: ${{ message: failureMessage }}`
+          warning ? label : gt`${{ summary: row.summary }}: ${{ message: failureMessage }}`
         }
         accessibilityHint={gt`Long press to copy.`}
         onLongPress={() => props.onCopyRow(row.id, row.getCopyText())}
