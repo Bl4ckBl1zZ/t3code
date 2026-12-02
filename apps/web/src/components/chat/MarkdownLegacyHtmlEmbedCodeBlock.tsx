@@ -38,7 +38,7 @@ export function MarkdownLegacyHtmlEmbedCodeBlock({
   const sourceRevealRef = findRevealRef(revealSource);
   const canShowEmbed = !isStreaming && isClosed && code.trim().length > 0;
   const showEmbed = canShowEmbed && !showCode;
-  const toggleLabel = showCode ? gt("Show embed") : gt("Show code");
+  const toggleLabel = showCode ? gt`Show embed` : gt`Show code`;
   return (
     <MarkdownCodeBlock
       code={code}
@@ -76,7 +76,7 @@ export function MarkdownLegacyHtmlEmbedCodeBlock({
                       variant="ghost-muted"
                       size="icon-xs"
                       onClick={() => setExpanded(true)}
-                      aria-label={gt("Expand embed")}
+                      aria-label={gt`Expand embed`}
                     />
                   }
                 >

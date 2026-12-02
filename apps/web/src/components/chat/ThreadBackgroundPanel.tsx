@@ -41,9 +41,9 @@ export function ThreadBackgroundPanel(props: {
   return (
     <ThreadDetailsSection
       headingId="thread-details-background-heading"
-      title={gt("Background", {
-        $context: "thread details section: work still running after the turn",
-      })}
+      title={gt({
+        context: "thread details section: work still running after the turn",
+      })`Background`}
       data-thread-background-panel
     >
       <ul className="m-0 list-none p-0">
@@ -86,7 +86,7 @@ function BackgroundWorkRow(props: {
             <button
               type="button"
               className="min-w-0 flex-1 cursor-pointer truncate text-left text-sm font-medium text-foreground/80 hover:text-foreground hover:underline"
-              aria-label={gt("Open subagent {label}", { label: item.label })}
+              aria-label={gt`Open subagent ${{ label: item.label }}`}
               onClick={() => props.onOpenThread(childThreadId)}
             >
               {item.label}

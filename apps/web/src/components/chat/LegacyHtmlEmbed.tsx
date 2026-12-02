@@ -31,7 +31,7 @@ export function LegacyHtmlEmbedFrame(props: { readonly html: string }) {
       <HtmlRenderDocument
         key={html}
         html={html}
-        title={gt("Interactive embed")}
+        title={gt`Interactive embed`}
         className="block size-full"
         onContentHeight={handleContentHeight}
       />
@@ -57,7 +57,7 @@ export function LegacyHtmlEmbedDialog(props: {
         {props.open ? (
           <HtmlRenderDocument
             html={props.html}
-            title={gt("Interactive embed")}
+            title={gt`Interactive embed`}
             className="min-h-0 flex-1 rounded-b-2xl"
           />
         ) : null}

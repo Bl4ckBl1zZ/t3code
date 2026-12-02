@@ -8,7 +8,7 @@ import type {
 } from "@t3tools/contracts";
 import { rewindFileRestore } from "@t3tools/client-runtime/state/thread-repositories";
 import { useAtomValue } from "@effect/atom-react";
-import { T, useGT, Var } from "gt-react";
+import { part, plural, T, useGT, Var } from "gt-react";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";
@@ -282,10 +282,7 @@ export function RevertConfirmHost(props: {
             {fileRestore === "files" && files.length > 0 ? (
               <>
                 <p>
-                  {gt(
-                    "{count, plural, one {Revert files too restores {count} file changed after this point:} other {Revert files too restores {count} files changed after this point:}}",
-                    { count: files.length },
-                  )}
+                  {gt`${plural({ count: files.length }, { one: part`Revert files too restores ${{ count: files.length }} file changed after this point:`, other: part`Revert files too restores ${{ count: files.length }} files changed after this point:` })}`}
                 </p>
                 <ul className="space-y-0.5 font-mono text-xs text-foreground/80">
                   {files.slice(0, MAX_REVERT_DIALOG_FILES).map((path) => (

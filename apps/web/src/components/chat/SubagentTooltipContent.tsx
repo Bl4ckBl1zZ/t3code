@@ -193,21 +193,21 @@ export function SubagentTooltipContent(props: {
         >
           <StatusIcon aria-hidden className="size-3 shrink-0" />
           {props.status === "idle"
-            ? gt("idle", { $context: "subagent status" })
+            ? gt({ context: "subagent status" })`idle`
             : props.status === "pending"
-              ? gt("pending", { $context: "subagent status" })
+              ? gt({ context: "subagent status" })`pending`
               : props.status === "running"
-                ? gt("running", { $context: "subagent status" })
+                ? gt({ context: "subagent status" })`running`
                 : props.status === "waiting"
-                  ? gt("waiting", { $context: "subagent status" })
+                  ? gt({ context: "subagent status" })`waiting`
                   : props.status === "completed"
-                    ? gt("completed", { $context: "subagent status" })
+                    ? gt({ context: "subagent status" })`completed`
                     : props.status === "failed"
-                      ? gt("failed", { $context: "subagent status" })
+                      ? gt({ context: "subagent status" })`failed`
                       : props.status === "cancelled"
-                        ? gt("cancelled", { $context: "subagent status" })
+                        ? gt({ context: "subagent status" })`cancelled`
                         : props.status === "interrupted"
-                          ? gt("interrupted", { $context: "subagent status" })
+                          ? gt({ context: "subagent status" })`interrupted`
                           : (props.status as string).replaceAll("_", " ")}
         </span>
         {props.elapsed}
@@ -227,10 +227,7 @@ export function SubagentTooltipContent(props: {
         <div className="flex min-w-0 items-center gap-2">
           <ListTreeIcon aria-hidden className="size-3 shrink-0" />
           <span className="shrink-0 tabular-nums">
-            {gt("Phase {position}/{count}", {
-              position: props.workflowPhase.position,
-              count: props.workflowPhase.count,
-            })}
+            {gt`Phase ${{ position: props.workflowPhase.position }}/${{ count: props.workflowPhase.count }}`}
           </span>
           <span className="min-w-0 truncate text-foreground/75">{props.workflowPhase.title}</span>
         </div>

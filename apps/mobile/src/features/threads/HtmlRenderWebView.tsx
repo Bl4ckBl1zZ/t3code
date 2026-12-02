@@ -287,7 +287,7 @@ export function ThreadHtmlRender(props: {
         {uri !== null && !failed ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Open {title}", { title })}
+            accessibilityLabel={gt`Open ${{ title }}`}
             hitSlop={8}
             className="h-7 w-7 items-center justify-center rounded-full border border-border/60 bg-card/80"
             onPress={() =>
@@ -323,7 +323,7 @@ export function ThreadHtmlRender(props: {
         ) : failed || asset._tag === "Failure" ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Reload {title}", { title })}
+            accessibilityLabel={gt`Reload ${{ title }}`}
             className="flex-1 items-center justify-center"
             onPress={() => {
               retried.current = false;
@@ -370,14 +370,14 @@ export function ThreadLegacyHtmlEmbed(props: { readonly html: string }) {
         <>
           <HtmlRenderWebView
             html={props.html}
-            title={gt("Interactive embed")}
+            title={gt`Interactive embed`}
             nested
             onLoadError={() => setFailed(true)}
             onContentHeight={setContentHeight}
           />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={gt("Expand embed")}
+            accessibilityLabel={gt`Expand embed`}
             hitSlop={8}
             className="absolute right-1.5 top-1.5 h-7 w-7 items-center justify-center rounded-full border border-border/60 bg-card/80"
             onPress={() => setExpanded(true)}
@@ -404,7 +404,7 @@ export function ThreadLegacyHtmlEmbed(props: { readonly html: string }) {
             </Text>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={gt("Close embed")}
+              accessibilityLabel={gt`Close embed`}
               hitSlop={8}
               onPress={() => setExpanded(false)}
             >
@@ -418,7 +418,7 @@ export function ThreadLegacyHtmlEmbed(props: { readonly html: string }) {
           </View>
           <View className="flex-1" style={{ paddingBottom: insets.bottom }}>
             {expanded ? (
-              <HtmlRenderWebView html={props.html} title={gt("Interactive embed")} nested={false} />
+              <HtmlRenderWebView html={props.html} title={gt`Interactive embed`} nested={false} />
             ) : null}
           </View>
         </View>

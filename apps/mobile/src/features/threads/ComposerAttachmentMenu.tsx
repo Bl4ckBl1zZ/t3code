@@ -60,10 +60,10 @@ export function ComposerAttachmentMenu(props: {
     readonly label: string;
     readonly symbol: AppSymbolName;
   }> = [
-    { id: "camera", label: gt("Camera"), symbol: "camera" },
-    { id: "photos", label: gt("Photos"), symbol: "photo" },
+    { id: "camera", label: gt`Camera`, symbol: "camera" },
+    { id: "photos", label: gt`Photos`, symbol: "photo" },
     ...(props.supportsFiles
-      ? [{ id: "files" as const, label: gt("Files"), symbol: "paperclip" as const }]
+      ? [{ id: "files" as const, label: gt`Files`, symbol: "paperclip" as const }]
       : []),
   ];
   const layout = composerAttachmentMenuLayout({
@@ -253,7 +253,7 @@ export function ComposerAttachmentMenu(props: {
         pointerEvents={closing || captured !== null ? "none" : "auto"}
       >
         <Pressable
-          accessibilityLabel={gt("Close")}
+          accessibilityLabel={gt`Close`}
           accessibilityRole="button"
           style={StyleSheet.absoluteFill}
           onPress={() => dismiss()}

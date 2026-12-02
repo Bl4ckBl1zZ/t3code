@@ -322,7 +322,7 @@ function CodexArtifactTemplateCard(props: {
   return (
     <div
       role="group"
-      aria-label={gt("{name} template", { name: props.template.displayName })}
+      aria-label={gt`${{ name: props.template.displayName }} template`}
       dir={textDirection(props.template.displayName)}
       data-chat-markdown-artifact-template
       className="my-[0.65rem] flex w-full min-w-0 items-center gap-3 rounded-xl border border-border/70 bg-card/60 px-3 py-2.5 text-foreground shadow-xs"
@@ -704,7 +704,7 @@ function useChatMarkdownState(
         if (mediaRequestId.current !== requestId) return;
         let description =
           thrownErrorMessage(error, m) ??
-          gt("The file could not be loaded. It may have been moved or deleted.");
+          gt`The file could not be loaded. It may have been moved or deleted.`;
         if (
           isAssetNotFoundError(error) &&
           error.resource._tag === "media-file" &&
@@ -722,16 +722,13 @@ function useChatMarkdownState(
               hostEnvironmentId: appAtomRegistry.get(hostEnvironmentIdAtom),
             }).mode !== "local-exec"
           ) {
-            description = gt("The file was not found on {machine} at {path}.", {
-              machine: target.label,
-              path: error.checkedPath ?? error.resource.path,
-            });
+            description = gt`The file was not found on ${{ machine: target.label }} at ${{ path: error.checkedPath ?? error.resource.path }}.`;
           }
         }
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: gt("Media unavailable"),
+            title: gt`Media unavailable`,
             description,
           }),
         );
@@ -774,7 +771,7 @@ function useChatMarkdownState(
     if (!readEnvironmentScope(environmentId, AuthOrchestrationOperateScope)) {
       return Promise.resolve(
         AsyncResult.failure<void, Error>(
-          Cause.fail(new Error(gt("This connection cannot reveal files on this environment."))),
+          Cause.fail(new Error(gt`This connection cannot reveal files on this environment.`)),
         ),
       );
     }
@@ -808,8 +805,8 @@ function useChatMarkdownState(
       toastManager.add(
         stackedThreadToast({
           type: "error",
-          title: gt("Unable to open in browser"),
-          description: thrownErrorMessage(cause, m) ?? gt("An error occurred."),
+          title: gt`Unable to open in browser`,
+          description: thrownErrorMessage(cause, m) ?? gt`An error occurred.`,
         }),
       );
     });
@@ -851,7 +848,7 @@ function useChatMarkdownState(
         AsyncResult.failure<void, BrowserPreviewUnavailableError>(
           Cause.fail(
             new BrowserPreviewUnavailableError({
-              message: gt("Preview access is unavailable for this client."),
+              message: gt`Preview access is unavailable for this client.`,
             }),
           ),
         ),
@@ -865,7 +862,7 @@ function useChatMarkdownState(
           toastManager.add(
             stackedThreadToast({
               type: "error",
-              title: gt("Unable to open link in browser"),
+              title: gt`Unable to open link in browser`,
               description: error.message,
             }),
           );
@@ -881,7 +878,7 @@ function useChatMarkdownState(
         AsyncResult.failure<void, BrowserPreviewUnavailableError>(
           Cause.fail(
             new BrowserPreviewUnavailableError({
-              message: gt("Environment is not connected."),
+              message: gt`Environment is not connected.`,
             }),
           ),
         ),
@@ -1089,7 +1086,7 @@ function useChatMarkdownState(
             ? () => openMarkdownMedia(mediaPath, fileLinkMeta.filePath)
             : undefined
         }
-        openInEditorMenuLabel={canOpenApp ? gt("Open app") : preferredEditorMenuLabel}
+        openInEditorMenuLabel={canOpenApp ? gt`Open app` : preferredEditorMenuLabel}
         onReveal={
           canUseShellActions && revealInFileManagerLabel !== undefined
             ? async () => revealFileInFileManager((await resolveHostPath()).absolutePath)
@@ -1292,7 +1289,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
         {...props}
         type="checkbox"
         name="markdown-task"
-        aria-label={gt("Toggle task")}
+        aria-label={gt`Toggle task`}
         checked={checked === true}
         onChange={(event) => {
           const listItemStart = Number(event.currentTarget.closest("li")?.dataset.listItemOffset);
@@ -1354,7 +1351,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
           label={label}
         />
       ) : (
-        <span>{label ?? gt("Thread")}</span>
+        <span>{label ?? gt`Thread`}</span>
       );
     }
     const contextReference = href ? parseComposerContextHref(href) : null;
@@ -1554,9 +1551,9 @@ const CHAT_MARKDOWN_COMPONENTS = {
                       type: "error",
                       title:
                         operation === "link-pull-request-to-thread"
-                          ? gt("Unable to link pull request")
-                          : gt("Unable to unlink pull request"),
-                      description: thrownErrorMessage(cause, m) ?? gt("The request failed."),
+                          ? gt`Unable to link pull request`
+                          : gt`Unable to unlink pull request`,
+                      description: thrownErrorMessage(cause, m) ?? gt`The request failed.`,
                     }),
                   );
                 }
@@ -1922,7 +1919,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
           isStreaming={isStreaming && !isClosedCodeFence(node, text, codeBlock.code)}
           onExpand={(src) =>
             expandMedia({
-              images: [{ src, name: gt("Mermaid diagram"), mimeType: "image/svg+xml" }],
+              images: [{ src, name: gt`Mermaid diagram`, mimeType: "image/svg+xml" }],
               index: 0,
             })
           }
@@ -1995,7 +1992,7 @@ function PreviewableMarkdownFence({
   const { agentDirectories, cwd, expandMedia, headingLevelOffset, resolvedTheme, threadRef } = use(
     ChatMarkdownRendererContext,
   );
-  const label = rendered ? gt("Show markdown source") : gt("Show rendered markdown");
+  const label = rendered ? gt`Show markdown source` : gt`Show rendered markdown`;
 
   return (
     <MarkdownCodeBlock

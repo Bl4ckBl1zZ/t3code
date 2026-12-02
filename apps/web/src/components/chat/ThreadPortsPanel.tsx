@@ -21,7 +21,7 @@ import {
   GlobeIcon,
   SquareIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, type Msg, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -69,10 +69,10 @@ const STATUS_DOT_CLASS: Record<ThreadPortRow["status"], string> = {
   pinned: "bg-muted-foreground/40",
 };
 
-const STATUS_LABEL: Record<ThreadPortRow["status"], string> = {
-  running: msg("Running", { $context: "dev server status" }),
-  stopped: msg("Not running", { $context: "dev server status" }),
-  pinned: msg("Pinned", { $context: "dev server status" }),
+const STATUS_LABEL: Record<ThreadPortRow["status"], string | Msg> = {
+  running: msg({ context: "dev server status" })`Running`,
+  stopped: msg({ context: "dev server status" })`Not running`,
+  pinned: msg({ context: "dev server status" })`Pinned`,
 };
 
 function reportFailure(title: string, error: unknown) {
@@ -167,7 +167,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
       ? await forwardPort(props.environmentId, port).then(
           (forward) => forwardedUrl(forward, row.url),
           (error: unknown) => {
-            reportFailure(gt("Could not forward port {port}", { port }), error);
+            reportFailure(gt`Could not forward port ${{ port }}`, error);
             return null;
           },
         )
@@ -182,19 +182,16 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
       isLoopbackHost(new URL(url).hostname)
     ) {
       reportFailure(
-        gt("Could not open link"),
+        gt`Could not open link`,
         new Error(
-          gt(
-            "localhost:{port} runs on another machine, and port forwarding isn't available for it right now.",
-            { port },
-          ),
+          gt`localhost:${{ port }} runs on another machine, and port forwarding isn't available for it right now.`,
         ),
       );
       return;
     }
     await ensureLocalApi()
       .shell.openExternal(url)
-      .catch((error: unknown) => reportFailure(gt("Could not open link"), error));
+      .catch((error: unknown) => reportFailure(gt`Could not open link`, error));
   };
 
   const toggleForward = async (port: number, forwarded: boolean) => {
@@ -204,16 +201,14 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
       forwarded
         ? stopPortForward(props.environmentId, port)
         : forwardPort(props.environmentId, port)
-    ).catch((error: unknown) =>
-      reportFailure(gt("Could not forward port {port}", { port }), error),
-    );
+    ).catch((error: unknown) => reportFailure(gt`Could not forward port ${{ port }}`, error));
     setForwardingPort(null);
   };
 
   const openInPreview = async (row: ThreadPortRow) => {
     const result = await openDiscoveredPort({ threadRef, port: portForRow(row), openPreview });
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not open preview"), squashAtomCommandFailure(result));
+      reportFailure(gt`Could not open preview`, squashAtomCommandFailure(result));
     }
   };
 
@@ -227,14 +222,14 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
     });
     setStoppingKey(null);
     if (result._tag === "Failure" && !isAtomCommandInterrupted(result)) {
-      reportFailure(gt("Could not stop server"), squashAtomCommandFailure(result));
+      reportFailure(gt`Could not stop server`, squashAtomCommandFailure(result));
     }
   };
 
   return (
     <ThreadDetailsSection
       headingId="thread-details-ports-heading"
-      title={gt("Ports", { $context: "thread details section: dev servers and their ports" })}
+      title={gt({ context: "thread details section: dev servers and their ports" })`Ports`}
       data-thread-ports-panel
     >
       <ul className="m-0 list-none p-0">
@@ -247,15 +242,12 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
           const detail = [
             // First, so the narrow panel truncates the less useful parts.
             forward
-              ? gt("Forwarded to :{port}", {
-                  $context: "a remote dev server reachable on this machine's port",
-                  port: forward.localPort,
-                })
+              ? gt({
+                  context: "a remote dev server reachable on this machine's port",
+                })`Forwarded to :${{ port: forward.localPort }}`
               : null,
             row.pinned ? "t3.json" : null,
-            row.startedBy === "agent"
-              ? gt("Agent", { $context: "who started a dev server" })
-              : null,
+            row.startedBy === "agent" ? gt({ context: "who started a dev server" })`Agent` : null,
             row.processName,
             messages(STATUS_LABEL[row.status]),
           ]
@@ -272,7 +264,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
                 type="button"
                 className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left hover:bg-black/[0.035] disabled:cursor-default disabled:hover:bg-transparent dark:hover:bg-white/[0.08]"
                 disabled={!canOperatePreview}
-                aria-label={gt("Open {label} in preview", { label: row.label })}
+                aria-label={gt`Open ${{ label: row.label }} in preview`}
                 onClick={() => void openInPreview(row)}
               >
                 <span className="relative inline-flex size-4 shrink-0 items-center justify-center">
@@ -299,7 +291,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
                       size="icon-xs"
                       variant="ghost"
                       part="icon"
-                      aria-label={gt("Open {label} in browser", { label: row.label })}
+                      aria-label={gt`Open ${{ label: row.label }} in browser`}
                       onClick={() => void openInBrowser(row)}
                     >
                       <ExternalLinkIcon className="size-3.5" />
@@ -317,12 +309,12 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
                       size="icon-xs"
                       variant="ghost"
                       part="icon"
-                      aria-label={gt("Copy {label}", { label: row.label })}
+                      aria-label={gt`Copy ${{ label: row.label }}`}
                       onClick={() =>
                         void writeTextToClipboard(
                           reachableUrl(row),
                           PORT_URL_CLIPBOARD_TARGET,
-                        ).catch((error: unknown) => reportFailure(gt("Could not copy URL"), error))
+                        ).catch((error: unknown) => reportFailure(gt`Could not copy URL`, error))
                       }
                     >
                       <CopyIcon className="size-3.5" />
@@ -344,8 +336,8 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
                         aria-pressed={forward !== undefined}
                         aria-label={
                           forward
-                            ? gt("Stop forwarding {label}", { label: row.label })
-                            : gt("Forward {label} to this machine", { label: row.label })
+                            ? gt`Stop forwarding ${{ label: row.label }}`
+                            : gt`Forward ${{ label: row.label }} to this machine`
                         }
                         disabled={forwardingPort !== null}
                         onClick={() => void toggleForward(serverPort, forward !== undefined)}
@@ -382,7 +374,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
                         variant="ghost"
                         part="icon"
                         tone="destructive"
-                        aria-label={gt("Stop {label}", { label: row.label })}
+                        aria-label={gt`Stop ${{ label: row.label }}`}
                         disabled={stoppingKey !== null}
                         onClick={() => void stop(row)}
                       >
