@@ -456,6 +456,8 @@ export interface ThreadManagementServiceShape {
   readonly streamBackgroundOutput: (
     threadId: ThreadId,
   ) => Stream.Stream<OrchestrationV2BackgroundOutputSnapshot, Orchestrator.OrchestratorV2Error>;
+  readonly getWorkspaceMoveBlocker: Orchestrator.OrchestratorV2["Service"]["getWorkspaceMoveBlocker"];
+  readonly hasUnsettledCheckpointCapture: Orchestrator.OrchestratorV2["Service"]["hasUnsettledCheckpointCapture"];
   readonly getThreadProjection: (
     threadId: ThreadId,
   ) => Effect.Effect<OrchestrationV2ThreadProjection, Orchestrator.OrchestratorV2Error>;
@@ -2067,6 +2069,8 @@ const make = Effect.gen(function* () {
       },
     ),
     streamBackgroundOutput,
+    getWorkspaceMoveBlocker: orchestrator.getWorkspaceMoveBlocker,
+    hasUnsettledCheckpointCapture: orchestrator.hasUnsettledCheckpointCapture,
     getThreadProjection,
     getCheckpointContext,
     getThreadSnapshot,
@@ -2118,8 +2122,24 @@ const layerThreadWorktreeRestoreNoop = Layer.succeed(ThreadWorktreeRestore, {
   restore: Effect.fn("ThreadWorktreeRestore.restore")(function () {
     return Effect.void;
   }),
-  takeRecreated: Effect.fn("ThreadWorktreeRestore.takeRecreated")(function () {
+  restoreLeased: Effect.fn("ThreadWorktreeRestore.restoreLeased")(function () {
+    return Effect.void;
+  }),
+  markSetupPending: Effect.fn("ThreadWorktreeRestore.markSetupPending")(function () {
+    return Effect.void;
+  }),
+  pendingSetup: Effect.fn("ThreadWorktreeRestore.pendingSetup")(function () {
     return Effect.undefined;
+  }),
+  setupDone: Effect.fn("ThreadWorktreeRestore.setupDone")(function () {
+    return Effect.void;
+  }),
+  runSetupOnce: Effect.fn("ThreadWorktreeRestore.runSetupOnce")(function* <A, E, R>(
+    _worktreePath: string,
+    setup: Effect.Effect<A, E, R>,
+    _options: { readonly recreated: boolean },
+  ) {
+    return yield* setup;
   }),
 });
 
