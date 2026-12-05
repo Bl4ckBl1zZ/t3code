@@ -37,6 +37,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("GitWorkflowServi
       Effect.provide(
         GitWorkflowService.layer.pipe(
           Layer.provide(Layer.mock(GitManager.GitManager)({})),
+          Layer.provide(Layer.mock(ProjectTeardownScriptRunner.ProjectTeardownScriptRunner)({})),
           Layer.provide(
             Layer.effect(VcsDriverRegistry.VcsDriverRegistry, VcsDriverRegistry.make).pipe(
               Layer.provide(
