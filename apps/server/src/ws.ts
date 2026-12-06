@@ -4157,8 +4157,6 @@ export const layerWsRpc = (
                   : result,
               ),
             ),
-        [WS_METHODS.vcsRefreshLocalStatus]: (input) =>
-          vcsStatusBroadcaster.refreshLocalStatus(input.cwd).pipe(Effect.asVoid),
         [WS_METHODS.vcsPull]: (input) =>
           gitWorkflow.pullCurrentBranch(input.cwd).pipe(
             Effect.matchCauseEffect({

@@ -534,11 +534,18 @@ export function createVcsEnvironmentAtoms<R, E>(
       concurrency: vcsCommandConcurrency,
       ...refreshStatusInvalidation,
     }),
+    // Working tree only; the new status reaches clients through `subscribeVcsStatus`.
     refreshLocalStatus: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:vcs:refresh-local-status",
-      tag: WS_METHODS.vcsRefreshLocalStatus,
+      tag: WS_METHODS.vcsRefreshStatus,
       scheduler: vcsCommandScheduler,
       concurrency: vcsLocalStatusConcurrency,
+      execute: (input: { readonly cwd: string }) =>
+        requestGuarded(WS_METHODS.vcsRefreshStatus, {
+          cwd: input.cwd,
+          localOnly: true,
+          omitResult: true,
+        }),
     }),
     // Outside the serial queue: it only reads status, and a checkout picked right after opening
     // the picker must not wait behind that read.

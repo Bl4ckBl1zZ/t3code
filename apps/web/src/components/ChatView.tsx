@@ -318,7 +318,6 @@ import {
   usePrimaryEnvironment,
 } from "../state/environments";
 import {
-  readEnvironmentSupportsLocalVcsStatusRefresh,
   resolveThreadDetailRef,
   useEnvironmentSupportsServerBrowser,
   useProject,
@@ -1981,7 +1980,7 @@ export default function ChatView(props: ChatViewProps) {
     reportFailure: false,
   });
   useWorkspaceMutationRefresh({
-    enabled: gitStatusCwd !== null && readEnvironmentSupportsLocalVcsStatusRefresh(environmentId),
+    enabled: gitStatusCwd !== null,
     mutationId: workspaceMutationId,
     refresh: () => {
       if (gitStatusCwd === null) return;

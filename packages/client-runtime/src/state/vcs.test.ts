@@ -583,7 +583,7 @@ describe("cached VCS refs", () => {
         const calls = yield* Ref.make(0);
         const releaseFirst = Promise.withResolvers<void>();
         const client = {
-          [WS_METHODS.vcsRefreshLocalStatus]: () =>
+          [WS_METHODS.vcsRefreshStatus]: () =>
             Ref.updateAndGet(calls, (count) => count + 1).pipe(
               Effect.flatMap((count) =>
                 count === 1 ? Effect.promise(() => releaseFirst.promise) : Effect.void,
