@@ -17,7 +17,6 @@ function makeUiState(overrides: Partial<UiState> = {}): UiState {
     projectExpandedById: {},
     projectOrder: [],
     sidebarProjectScopeKeys: [],
-    lastNewThreadProjectKey: null,
     threadLastVisitedAtById: {},
     defaultAdvertisedEndpointKey: null,
     pullRequestMergeMethod: "merge",
@@ -88,7 +87,6 @@ describe("parsePersistedState", () => {
       },
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
-      lastNewThreadProjectKey: null,
       pullRequestMergeMethod: "merge",
     });
   });
@@ -155,25 +153,11 @@ describe("uiStateStore persistence", () => {
       defaultAdvertisedEndpointKey: "desktop-core:lan:http",
       sidebarProjectScopeKeys: [],
       sidebarProjectScopeKey: null,
-      lastNewThreadProjectKey: null,
       pullRequestMergeMethod: "merge",
     });
     expect(parsePersistedState(persisted)).toEqual({
       ...state,
     });
-  });
-
-  it("remembers the last new-thread project across reloads", () => {
-    persistState(makeUiState({ lastNewThreadProjectKey: "environment-local:project-1" }));
-
-    const persisted = JSON.parse(
-      localStorageStub.getItem(PERSISTED_STATE_KEY) ?? "{}",
-    ) as PersistedUiState;
-
-    expect(parsePersistedState(persisted).lastNewThreadProjectKey).toBe(
-      "environment-local:project-1",
-    );
-    expect(parsePersistedState({ lastNewThreadProjectKey: "" }).lastNewThreadProjectKey).toBeNull();
   });
 
   it("drops retired fields when rewriting migrated state", () => {
