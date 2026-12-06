@@ -63,15 +63,12 @@ import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
 export const LAST_USED_PROJECT_STORAGE_KEY = "t3code:last-used-project:v1";
 export const lastUsedProjectKeySchema = Schema.NullOr(Schema.String);
 
-/** The project of the thread or draft last open, else the one a thread was last started in. */
 export function readLastUsedProjectKey(): string | null {
-  let stored: string | null = null;
   try {
-    stored = getLocalStorageItem(LAST_USED_PROJECT_STORAGE_KEY, lastUsedProjectKeySchema);
+    return getLocalStorageItem(LAST_USED_PROJECT_STORAGE_KEY, lastUsedProjectKeySchema);
   } catch {
-    stored = null;
+    return null;
   }
-  return stored ?? useUiStateStore.getState().lastNewThreadProjectKey;
 }
 
 interface NewThreadWorkspaceOptions {
@@ -173,12 +170,6 @@ export function createNewThreadHandler(router: AnyRouter) {
         candidate.id === projectRef.projectId &&
         candidate.environmentId === projectRef.environmentId,
     );
-    // Every new-thread surface funnels through here, so this is where the
-    // choice is remembered for surfaces that open a thread without naming a
-    // project. Unknown refs are skipped so a removed project never sticks.
-    if (project) {
-      useUiStateStore.getState().setLastNewThreadProjectKey(scopedProjectKey(projectRef));
-    }
     const projectSettings = resolveProjectSettings(
       targetServerSettings,
       project?.id ?? null,
@@ -461,8 +452,7 @@ function findRememberedProject<
 /** Reactive {@link readLastUsedProjectKey}. */
 export function useLastUsedProjectKey(): string | null {
   const [stored] = useLocalStorage(LAST_USED_PROJECT_STORAGE_KEY, null, lastUsedProjectKeySchema);
-  const lastNewThreadProjectKey = useUiStateStore((store) => store.lastNewThreadProjectKey);
-  return stored ?? lastNewThreadProjectKey;
+  return stored;
 }
 
 /**

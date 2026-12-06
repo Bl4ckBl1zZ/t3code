@@ -213,6 +213,7 @@ const staleReactNativeCatalog = encodeDocument({
   credentials: [],
   remoteDpopTokens: [],
   disabledEnvironmentIds: ["stale" as never],
+  pinnedEnvironmentIds: [],
 });
 
 describe("Swift import in the catalog store", () => {
