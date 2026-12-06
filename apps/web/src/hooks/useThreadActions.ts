@@ -63,11 +63,13 @@ import { usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
 import { clearThreadPreviewState } from "../previewStateStore";
 import { useRightPanelStore } from "../rightPanelStore";
 import { useTerminalUiStateStore } from "../terminalUiStateStore";
+import { removeThreadDetailsExpanded } from "../threadDetailsExpandedStore";
 import { buildThreadRouteParams, resolveThreadRouteRef } from "../threadRoutes";
 import {
   formatOrphanedWorktreeRemovalMessage,
   formatWorktreePathForDisplay,
   getWorktreesOrphanedByDeletion,
+  isWorktreeHeldByOtherThread,
 } from "../worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
@@ -230,6 +232,8 @@ type OrphanedWorktree = {
   readonly worktreePath: string;
   /** Scoped keys of the deleting threads that hold this worktree. */
   readonly ownerKeys: ReadonlyArray<string>;
+  /** Threads this batch removes, side chats included. */
+  readonly removedThreadIds: ReadonlySet<ThreadId>;
 };
 
 export async function navigateAfterThreadDeletion(navigate: () => Promise<void>) {
@@ -291,6 +295,7 @@ function clearDeletedThreadPanelState(ref: ScopedThreadRef) {
   useRightPanelStore.getState().removeThread(ref);
   useDiffPanelStore.getState().removeThread(ref);
   usePreviewMiniPlayerStore.getState().removeThread(ref);
+  removeThreadDetailsExpanded(ref);
 }
 
 /** A No project thread that already has its own folder, on a server that can promote it. */
@@ -501,6 +506,39 @@ export function useThreadActions() {
   };
 
   /**
+   * A shell that leaves out idle subagent children or older settled threads cannot prove
+   * nobody else uses the worktree, so the server's list decides. A failed read keeps it.
+   */
+  const serverSeesNoOtherOccupant = async (
+    worktree: Pick<OrphanedWorktree, "environmentId" | "worktreePath" | "removedThreadIds">,
+  ) => {
+    const environmentConfig = appAtomRegistry
+      .get(environmentServerConfigsAtom)
+      .get(worktree.environmentId);
+    if (environmentConfig?.shellThreadFamilies !== true) return true;
+    const occupants = await loadWorktreeThreadIds({
+      environmentId: worktree.environmentId,
+      input: { worktreePath: worktree.worktreePath },
+    });
+    return (
+      occupants._tag === "Success" &&
+      occupants.value.threadIds.every((threadId) => worktree.removedThreadIds.has(threadId))
+    );
+  };
+
+  /** Another thread may have joined the worktree while the confirmation was open. */
+  const isStillOrphaned = async (worktree: OrphanedWorktree) => {
+    const threads = readEnvironmentThreadRefs(worktree.environmentId).flatMap((ref) => {
+      const shell = readThreadShell(ref);
+      return shell === null ? [] : [shell];
+    });
+    return (
+      !isWorktreeHeldByOtherThread(threads, worktree.worktreePath, worktree.removedThreadIds) &&
+      (await serverSeesNoOtherOccupant(worktree))
+    );
+  };
+
+  /**
    * Worktrees a batch delete leaves with no thread and that this client may
    * offer to remove. Worked out once per batch so a bulk delete asks at most
    * one worktree question. Archived targets are not in the shell store, so they
@@ -554,27 +592,14 @@ export function useThreadActions() {
                   ? [scopedThreadKey(scopeThreadRef(environmentId, threadId))]
                   : [],
               ),
+              removedThreadIds: removedIds,
             },
           ];
         },
       );
       const unshared: OrphanedWorktree[] = [];
       for (const candidate of candidates) {
-        // A shell that leaves out idle subagent children or older settled threads cannot
-        // prove nobody else uses the worktree, so the server's list decides. A failed read keeps the worktree.
-        if (environmentConfig?.shellThreadFamilies === true) {
-          const occupants = await loadWorktreeThreadIds({
-            environmentId,
-            input: { worktreePath: candidate.worktreePath },
-          });
-          if (
-            occupants._tag !== "Success" ||
-            occupants.value.threadIds.some((threadId) => !removedIds.has(threadId))
-          ) {
-            continue;
-          }
-        }
-        unshared.push(candidate);
+        if (await serverSeesNoOtherOccupant(candidate)) unshared.push(candidate);
       }
       if (unshared.length === 0) continue;
       const sessionResult = await loadSessionState(environmentId);
@@ -702,6 +727,7 @@ export function useThreadActions() {
         ]) {
           releaseComposerDraftUploads(ref);
           clearComposerDraftForThread(ref);
+          removeThreadDetailsExpanded(ref);
         }
         expireThreadUndos(target, [...LIST_PLACEMENT_UNDO_KINDS, "archive"]);
         refreshArchivedThreadsForEnvironment(target.environmentId);
@@ -762,6 +788,7 @@ export function useThreadActions() {
       const sideChatRef = scopeThreadRef(threadRef.environmentId, entry.id);
       releaseComposerDraftUploads(sideChatRef);
       clearComposerDraftForThread(sideChatRef);
+      removeThreadDetailsExpanded(sideChatRef);
     }
     clearProjectDraftThreadById(
       scopeProjectRef(threadRef.environmentId, thread.projectId),
@@ -837,11 +864,16 @@ export function useThreadActions() {
     });
 
     if (shouldRemoveWorktrees) {
-      await removeOrphanedWorktrees(
-        orphanedWorktrees.filter((worktree) =>
-          worktree.ownerKeys.every((key) => deletedThreadKeys.has(key)),
-        ),
-      );
+      const removable: OrphanedWorktree[] = [];
+      for (const worktree of orphanedWorktrees) {
+        if (
+          worktree.ownerKeys.every((key) => deletedThreadKeys.has(key)) &&
+          (await isStillOrphaned(worktree))
+        ) {
+          removable.push(worktree);
+        }
+      }
+      await removeOrphanedWorktrees(removable);
     }
     return { deletedThreadKeys, firstFailure, lastResult: attempted.at(-1) ?? null };
   };

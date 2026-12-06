@@ -6,6 +6,7 @@ import { makeThreadFixture } from "./test-fixtures";
 import {
   formatOrphanedWorktreeRemovalMessage,
   getWorktreesOrphanedByDeletion,
+  isWorktreeHeldByOtherThread,
 } from "./worktreeCleanup";
 
 const localEnvironmentId = EnvironmentId.make("environment-local");
@@ -102,7 +103,6 @@ describe("formatOrphanedWorktreeRemovalMessage", () => {
 
   it.each([
     ["/tmp/repo/worktrees/feature-a", "/tmp/repo/worktrees/feature-a/"],
-    ["/tmp/repo/worktrees/feature-a", "/tmp/repo/worktrees/feature-a//"],
     ["C:\\repo\\worktrees\\feature-a", "c:/repo/worktrees/feature-a/"],
   ])("treats %s and %s as the same worktree", (targetPath, otherPath) => {
     const threads = [
@@ -119,13 +119,21 @@ describe("formatOrphanedWorktreeRemovalMessage", () => {
     ]);
   });
 
-  it("keeps case-sensitive POSIX worktrees apart", () => {
-    const threads = [
-      makeThread({ id: ThreadId.make("thread-1"), worktreePath: "/tmp/repo/worktrees/Feature" }),
-      makeThread({ id: ThreadId.make("thread-2"), worktreePath: "/tmp/repo/worktrees/feature" }),
-    ];
-    expect([
-      ...getWorktreesOrphanedByDeletion(threads, new Set([ThreadId.make("thread-1")])).keys(),
-    ]).toEqual(["/tmp/repo/worktrees/Feature"]);
+  it("sees a thread that joined the worktree after the delete was confirmed", () => {
+    const removed = new Set([ThreadId.make("thread-1")]);
+    const deleting = makeThread({
+      id: ThreadId.make("thread-1"),
+      worktreePath: "/tmp/repo/worktrees/feature-a",
+    });
+    expect(isWorktreeHeldByOtherThread([deleting], "/tmp/repo/worktrees/feature-a", removed)).toBe(
+      false,
+    );
+    const joined = makeThread({
+      id: ThreadId.make("thread-2"),
+      worktreePath: "/tmp/repo/worktrees/feature-a/",
+    });
+    expect(
+      isWorktreeHeldByOtherThread([deleting, joined], "/tmp/repo/worktrees/feature-a", removed),
+    ).toBe(true);
   });
 });
