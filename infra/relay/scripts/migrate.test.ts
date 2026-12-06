@@ -110,6 +110,7 @@ describe("relay migrations on a fork-migrated database", () => {
         "relay_dpop_proofs",
         "relay_environment_credentials",
         "relay_environment_links",
+        "relay_host_requests",
         "relay_live_activities",
         "relay_managed_endpoint_allocations",
         "relay_managed_tunnel_limits",
