@@ -35,6 +35,24 @@ export function getWorktreesOrphanedByDeletion(
   return orphaned;
 }
 
+/** Whether a thread outside `removedThreadIds` points at `worktreePath`. */
+export function isWorktreeHeldByOtherThread(
+  threads: ReadonlyArray<Pick<ThreadShell, "id" | "worktreePath">>,
+  worktreePath: string,
+  removedThreadIds: ReadonlySet<ThreadShell["id"]>,
+): boolean {
+  const key = normalizeProjectPathForComparison(worktreePath.trim());
+  return threads.some((thread) => {
+    const path = thread.worktreePath?.trim();
+    return (
+      !removedThreadIds.has(thread.id) &&
+      path !== undefined &&
+      path !== "" &&
+      normalizeProjectPathForComparison(path) === key
+    );
+  });
+}
+
 const MAX_LISTED_WORKTREES = 5;
 
 /** The one question asked before removing the worktrees a delete leaves unused. */

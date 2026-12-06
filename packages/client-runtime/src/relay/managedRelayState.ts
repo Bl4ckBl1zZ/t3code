@@ -21,7 +21,6 @@ import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { findErrorTraceId } from "../errors/errorTrace.ts";
 import * as ManagedRelay from "./managedRelay.ts";
 import {
-  relayProtectedErrorMessage,
   relayProtectedErrorText,
   relayVoiceInputErrorIsRetryable,
   relayVoiceInputErrorMessage,
@@ -305,7 +304,7 @@ export function describeManagedRelayVoiceFailure(
   if (isManagedRelayRequestFailedError(cause)) {
     return {
       message: cause.relayError
-        ? relayProtectedErrorMessage(cause.relayError, resolve)
+        ? resolveMarkedText(relayProtectedErrorText(cause.relayError), resolve)
         : resolveMarkedText(cause.i18nMessage, resolve),
       canRetry: cause.transportFailed === true || cause.relayError === undefined,
     };
