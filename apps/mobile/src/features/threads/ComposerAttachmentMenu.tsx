@@ -21,7 +21,7 @@ import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
 import { GlassBackdrop } from "../../components/ui/GlassBackdrop";
 import { beginComposerAttachmentFlight, type WindowRect } from "../../lib/composerAttachmentFlight";
-import type { ComposerMediaAsset } from "../../lib/composerImages";
+import type { ComposerMediaAsset, ComposerMediaSource } from "../../lib/composerImages";
 import type { ComposerAddMediaAssets } from "../../state/use-composer-attachment-actions";
 import { ComposerCameraPanel, type ComposerCapturedPhoto } from "./ComposerCameraPanel";
 import { ComposerPhotoGridPanel } from "./ComposerPhotoGridPanel";
@@ -45,7 +45,7 @@ const FLIGHT_TIMING = {
 export function ComposerAttachmentMenu(props: {
   readonly anchor: WindowRect;
   readonly supportsFiles: boolean;
-  readonly onPickMedia: () => Promise<void>;
+  readonly onPickMedia: (source: ComposerMediaSource) => Promise<void>;
   readonly onPickFiles: () => Promise<void>;
   readonly onAddMediaAssets: ComposerAddMediaAssets;
   /** `after` runs once the overlay is gone, so system pickers and alerts are not hidden under it. */
@@ -304,7 +304,7 @@ export function ComposerAttachmentMenu(props: {
                   width={panel.width}
                   height={panel.height}
                   onBack={backToMenu}
-                  onOpenLibrary={() => dismiss(() => void props.onPickMedia())}
+                  onOpenLibrary={() => dismiss(() => void props.onPickMedia("library"))}
                   onAdd={addAssets}
                 />
               )}
