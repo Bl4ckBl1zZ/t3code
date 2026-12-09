@@ -204,6 +204,10 @@ export class DesktopTelemetryReceiver extends Context.Service<
     /** Tells the desktop app whether agent work is running here, so an
         automatic update install can wait for it. */
     readonly setAgentActivity: (busy: boolean) => Effect.Effect<void, DesktopTelemetryControlError>;
+    /** False when no desktop app hosts this server, so nothing was asked to reveal the item. */
+    readonly revealItemInFolder: (
+      path: string,
+    ) => Effect.Effect<boolean, DesktopTelemetryControlError>;
     readonly desktopUpdates: Effect.Effect<
       {
         readonly latest: Option.Option<DesktopUpdateStatusReport>;
@@ -770,6 +774,11 @@ export const make = Effect.fn("resourceTelemetry.desktopTelemetryReceiver.make")
     setAgentActivity: Effect.fn("DesktopTelemetryReceiver.setAgentActivity")(function (busy) {
       return sendControlMessage({ version: 1, type: "setAgentActivity", busy });
     }),
+    revealItemInFolder: Effect.fn("DesktopTelemetryReceiver.revealItemInFolder")(function* (path) {
+      if (config.desktopTelemetryControlFd === undefined) return false;
+      yield* sendControlMessage({ version: 1, type: "revealItemInFolder", path });
+      return true;
+    }),
     desktopUpdates: Effect.gen(function* () {
       const subscription = yield* PubSub.subscribe(updateReportChanges);
       const initial = yield* Ref.get(latestUpdateReport);
@@ -833,6 +842,9 @@ export const layerTest = (
       }),
       setAgentActivity: Effect.fn("DesktopTelemetryReceiver.setAgentActivity")(function () {
         return Effect.void;
+      }),
+      revealItemInFolder: Effect.fn("DesktopTelemetryReceiver.revealItemInFolder")(function () {
+        return Effect.succeed(false);
       }),
       desktopUpdates:
         overrides.desktopUpdates ??
