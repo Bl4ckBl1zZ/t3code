@@ -4913,6 +4913,7 @@ export const makeWithOptions = Effect.fn("TerminalManager.makeWithOptions")(func
         outputDeltaBasePending: false,
         outputDeltaTrailingHighSurrogate: false,
         pendingHistoryControlSequence: "",
+        omittedQueries: [],
         pendingProcessEvents: [],
         pendingProcessEventIndex: 0,
         processEventDrainRunning: false,
