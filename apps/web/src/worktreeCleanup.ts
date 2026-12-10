@@ -1,15 +1,17 @@
-import { normalizeProjectPathForComparison } from "@t3tools/shared/path";
+import { isSameOrInsideProjectPath, normalizeProjectPathForComparison } from "@t3tools/shared/path";
 
-import type { ThreadShell } from "./types";
+import type { Project, ThreadShell } from "./types";
 
 /**
  * Worktrees that deleting `deletingThreadIds` together leaves with no thread,
  * each mapped to the deleting threads that hold it. A single delete is a batch
- * of one; a worktree any other thread still points at is never included.
+ * of one. Confirming deletion force-removes the folder, so a worktree that any
+ * other thread's checkout or any project's root lies in is never included.
  */
 export function getWorktreesOrphanedByDeletion(
   threads: ReadonlyArray<Pick<ThreadShell, "id" | "worktreePath">>,
   deletingThreadIds: ReadonlySet<ThreadShell["id"]>,
+  projects: ReadonlyArray<Pick<Project, "workspaceRoot">> = [],
 ): ReadonlyMap<string, ReadonlyArray<ThreadShell["id"]>> {
   // Threads can store one worktree as `/repo/wt` and `/repo/wt/`, and
   // confirming deletion force-removes the checkout for every thread on it.
@@ -28,29 +30,38 @@ export function getWorktreesOrphanedByDeletion(
 
   const orphaned = new Map<string, ReadonlyArray<ThreadShell["id"]>>();
   for (const { worktreePath, owners } of ownersByKey.values()) {
-    if (owners.every((id) => deletingThreadIds.has(id))) {
+    if (
+      owners.every((id) => deletingThreadIds.has(id)) &&
+      !isWorktreeHeldByOtherThread(threads, worktreePath, deletingThreadIds, projects)
+    ) {
       orphaned.set(worktreePath, owners);
     }
   }
   return orphaned;
 }
 
-/** Whether a thread outside `removedThreadIds` points at `worktreePath`. */
+/**
+ * Whether a thread outside `removedThreadIds` works in `worktreePath` or a folder inside it,
+ * or a project's root lies there.
+ */
 export function isWorktreeHeldByOtherThread(
   threads: ReadonlyArray<Pick<ThreadShell, "id" | "worktreePath">>,
   worktreePath: string,
   removedThreadIds: ReadonlySet<ThreadShell["id"]>,
+  projects: ReadonlyArray<Pick<Project, "workspaceRoot">> = [],
 ): boolean {
-  const key = normalizeProjectPathForComparison(worktreePath.trim());
-  return threads.some((thread) => {
-    const path = thread.worktreePath?.trim();
-    return (
-      !removedThreadIds.has(thread.id) &&
-      path !== undefined &&
-      path !== "" &&
-      normalizeProjectPathForComparison(path) === key
-    );
-  });
+  const root = worktreePath.trim();
+  return (
+    threads.some((thread) => {
+      const path = thread.worktreePath?.trim();
+      return (
+        !removedThreadIds.has(thread.id) &&
+        path !== undefined &&
+        path !== "" &&
+        isSameOrInsideProjectPath(root, path)
+      );
+    }) || projects.some((project) => isSameOrInsideProjectPath(root, project.workspaceRoot))
+  );
 }
 
 const MAX_LISTED_WORKTREES = 5;

@@ -65,6 +65,29 @@ describe("getWorktreesOrphanedByDeletion", () => {
     ]);
   });
 
+  it("keeps a worktree another thread works in a checkout inside of", () => {
+    const nested = [
+      makeThread({ id: ThreadId.make("thread-1"), worktreePath: featureA }),
+      makeThread({ id: ThreadId.make("thread-2"), worktreePath: `${featureA}/nested` }),
+    ];
+    expect([...getWorktreesOrphanedByDeletion(nested, deleting("thread-1")).keys()]).toEqual([]);
+  });
+
+  it("keeps a worktree a project's root is or lies inside", () => {
+    const single = [makeThread({ id: ThreadId.make("thread-1"), worktreePath: featureA })];
+    for (const workspaceRoot of [`${featureA}/`, `${featureA}/packages/app`]) {
+      expect([
+        ...getWorktreesOrphanedByDeletion(single, deleting("thread-1"), [{ workspaceRoot }]).keys(),
+      ]).toEqual([]);
+    }
+    expect([
+      ...getWorktreesOrphanedByDeletion(single, deleting("thread-1"), [
+        { workspaceRoot: "/tmp/repo" },
+        { workspaceRoot: `${featureA}-2` },
+      ]).keys(),
+    ]).toEqual([featureA]);
+  });
+
   it("ignores deleted threads without a worktree and unknown ids", () => {
     expect([...getWorktreesOrphanedByDeletion(threads, deleting("thread-4", "missing"))]).toEqual(
       [],
