@@ -2509,6 +2509,7 @@ describe("orphan worktree reports", () => {
         let query = "";
         const fixture = yield* cleanupFixture(
           undefined,
+          null,
           new Proxy(sql, {
             apply(target, thisArg, args) {
               const text = args[0].join("");
