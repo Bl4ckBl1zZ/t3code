@@ -65,6 +65,29 @@ describe("getWorktreesOrphanedByDeletion", () => {
     ]);
   });
 
+  it("keeps a worktree another thread works in a checkout inside of", () => {
+    const nested = [
+      makeThread({ id: ThreadId.make("thread-1"), worktreePath: featureA }),
+      makeThread({ id: ThreadId.make("thread-2"), worktreePath: `${featureA}/nested` }),
+    ];
+    expect([...getWorktreesOrphanedByDeletion(nested, deleting("thread-1")).keys()]).toEqual([]);
+  });
+
+  it("keeps a worktree a project's root is or lies inside", () => {
+    const single = [makeThread({ id: ThreadId.make("thread-1"), worktreePath: featureA })];
+    for (const workspaceRoot of [`${featureA}/`, `${featureA}/packages/app`]) {
+      expect([
+        ...getWorktreesOrphanedByDeletion(single, deleting("thread-1"), [{ workspaceRoot }]).keys(),
+      ]).toEqual([]);
+    }
+    expect([
+      ...getWorktreesOrphanedByDeletion(single, deleting("thread-1"), [
+        { workspaceRoot: "/tmp/repo" },
+        { workspaceRoot: `${featureA}-2` },
+      ]).keys(),
+    ]).toEqual([featureA]);
+  });
+
   it("ignores deleted threads without a worktree and unknown ids", () => {
     expect([...getWorktreesOrphanedByDeletion(threads, deleting("thread-4", "missing"))]).toEqual(
       [],
@@ -99,6 +122,39 @@ describe("formatOrphanedWorktreeRemovalMessage", () => {
         "Delete the worktrees too?",
       ].join("\n"),
     );
+  });
+
+  it("returns null when another thread works in a checkout inside the worktree", () => {
+    const threads = [
+      makeThread({
+        id: ThreadId.make("thread-1"),
+        worktreePath: "/tmp/repo/worktrees/feature-a",
+      }),
+      makeThread({
+        id: ThreadId.make("thread-2"),
+        worktreePath: "/tmp/repo/worktrees/feature-a/nested",
+      }),
+    ];
+    const result = getOrphanedWorktreePathForThread(threads, ThreadId.make("thread-1"));
+    expect(result).toBeNull();
+  });
+
+  it("returns null when a project's root is the worktree or inside it", () => {
+    const threads = [makeThread({ worktreePath: "/tmp/repo/worktrees/feature-a" })];
+    for (const workspaceRoot of [
+      "/tmp/repo/worktrees/feature-a/",
+      "/tmp/repo/worktrees/feature-a/packages/app",
+    ]) {
+      expect(
+        getOrphanedWorktreePathForThread(threads, ThreadId.make("thread-1"), [{ workspaceRoot }]),
+      ).toBeNull();
+    }
+    expect(
+      getOrphanedWorktreePathForThread(threads, ThreadId.make("thread-1"), [
+        { workspaceRoot: "/tmp/repo" },
+        { workspaceRoot: "/tmp/repo/worktrees/feature-a-2" },
+      ]),
+    ).toBe("/tmp/repo/worktrees/feature-a");
   });
 
   it.each([

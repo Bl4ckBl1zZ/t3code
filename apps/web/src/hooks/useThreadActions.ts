@@ -53,6 +53,7 @@ import {
   readEnvironmentSupportsAutoSettleOptOut,
   readEnvironmentThreadRefs,
   readProject,
+  readProjects,
   readThreadShell,
   readThreadShells,
   waitForThreadShell,
@@ -517,6 +518,9 @@ export function useThreadActions() {
     );
   };
 
+  const environmentProjects = (environmentId: EnvironmentId) =>
+    readProjects().filter((project) => project.environmentId === environmentId);
+
   /** Another thread may have joined the worktree while the confirmation was open. */
   const isStillOrphaned = async (worktree: OrphanedWorktree) => {
     const threads = readEnvironmentThreadRefs(worktree.environmentId).flatMap((ref) => {
@@ -524,8 +528,12 @@ export function useThreadActions() {
       return shell === null ? [] : [shell];
     });
     return (
-      !isWorktreeHeldByOtherThread(threads, worktree.worktreePath, worktree.removedThreadIds) &&
-      (await serverSeesNoOtherOccupant(worktree))
+      !isWorktreeHeldByOtherThread(
+        threads,
+        worktree.worktreePath,
+        worktree.removedThreadIds,
+        environmentProjects(worktree.environmentId),
+      ) && (await serverSeesNoOtherOccupant(worktree))
     );
   };
 
@@ -573,34 +581,34 @@ export function useThreadActions() {
           }
         }
       }
-      const candidates = [...getWorktreesOrphanedByDeletion(threads, removedIds)].flatMap(
-        ([worktreePath, ownerIds]) => {
-          const owner = threads.find((thread) => thread.id === ownerIds[0]);
-          const project = owner ? readProject({ environmentId, projectId: owner.projectId }) : null;
-          if (
-            !project ||
-            isScratchProject(project, environmentConfig?.scratchWorkspaceRoot) ||
-            // The server removes these itself when the project cleans up on delete.
-            (environmentConfig?.settings &&
-              resolveWorktreeCleanup(environmentConfig.settings, project.id).worktreeOnDelete)
-          ) {
-            return [];
-          }
-          return [
-            {
-              environmentId,
-              projectCwd: project.workspaceRoot,
-              worktreePath,
-              ownerKeys: ownerIds.flatMap((threadId) =>
-                deletingIds.has(threadId)
-                  ? [scopedThreadKey(scopeThreadRef(environmentId, threadId))]
-                  : [],
-              ),
-              removedThreadIds: removedIds,
-            },
-          ];
-        },
-      );
+      const candidates = [
+        ...getWorktreesOrphanedByDeletion(threads, removedIds, environmentProjects(environmentId)),
+      ].flatMap(([worktreePath, ownerIds]) => {
+        const owner = threads.find((thread) => thread.id === ownerIds[0]);
+        const project = owner ? readProject({ environmentId, projectId: owner.projectId }) : null;
+        if (
+          !project ||
+          isScratchProject(project, environmentConfig?.scratchWorkspaceRoot) ||
+          // The server removes these itself when the project cleans up on delete.
+          (environmentConfig?.settings &&
+            resolveWorktreeCleanup(environmentConfig.settings, project.id).worktreeOnDelete)
+        ) {
+          return [];
+        }
+        return [
+          {
+            environmentId,
+            projectCwd: project.workspaceRoot,
+            worktreePath,
+            ownerKeys: ownerIds.flatMap((threadId) =>
+              deletingIds.has(threadId)
+                ? [scopedThreadKey(scopeThreadRef(environmentId, threadId))]
+                : [],
+            ),
+            removedThreadIds: removedIds,
+          },
+        ];
+      });
       const unshared: OrphanedWorktree[] = [];
       for (const candidate of candidates) {
         if (await serverSeesNoOtherOccupant(candidate)) unshared.push(candidate);
