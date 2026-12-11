@@ -23,6 +23,7 @@ import * as Path from "effect/Path";
 
 import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import * as GitWorkflowService from "./git/GitWorkflowService.ts";
+import * as ProjectTeardownScriptRunner from "./project/ProjectTeardownScriptRunner.ts";
 import * as GitManager from "./git/GitManager.ts";
 import * as VcsDriverRegistry from "./vcs/VcsDriverRegistry.ts";
 
@@ -315,6 +316,7 @@ it.effect("automatic pull only updates enabled, behind, clean default-branch che
             Effect.succeed({ repository: { rootPath: cwd } } as VcsDriverRegistry.VcsDriverHandle),
         }),
         FileSystem.layerNoop({ realPath: Effect.succeed }),
+        Layer.mock(ProjectTeardownScriptRunner.ProjectTeardownScriptRunner)({}),
       ]),
     );
     const project = (workspaceRoot: string) =>
