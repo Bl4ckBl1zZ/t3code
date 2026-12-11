@@ -44,6 +44,8 @@ Installed builds update themselves from these releases.
 The upstream install script, `npx t3`, and the winget, scoop, Homebrew, AUR, Nix, and `.deb`
 packages all install official T3 Code, not this fork.
 
+If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
+
 ### Command line
 
 This fork does not publish a standalone `t3` binary. The desktop app includes the `t3` command:
