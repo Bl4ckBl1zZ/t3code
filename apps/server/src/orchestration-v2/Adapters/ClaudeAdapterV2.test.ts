@@ -12373,16 +12373,7 @@ describe("ClaudeAdapterV2 background wake turns", () => {
             providerThreadRosterEvents(harness.events).at(-1)?.providerThread ?? settledThread,
         });
         assert.isUndefined(after.find((task) => task.taskId === WAKE_TASK_ID));
-      }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
-          ),
-        ),
-      ),
+      }).pipe(Effect.provide(layerAdapterTest)),
     ),
   );
 

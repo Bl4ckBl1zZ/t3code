@@ -663,7 +663,7 @@ export const layer = Layer.effect(GitWorkflowService, make);
 
 /**
  * Git-only workflow layer backed directly by `GitVcsDriver` without requiring `GitManager`
- * (pull-request / stacked-action operations fail if called).
+ * (pull-request / stacked-action operations fail if called). Runs no project teardown scripts.
  */
 export const layerGitOnly = Layer.effect(
   GitWorkflowService,
@@ -684,4 +684,12 @@ export const layerGitOnly = Layer.effect(
       updateWorktreeSubmodules: (input) => git.updateWorktreeSubmodules(input.worktreePath),
     });
   }),
+).pipe(
+  Layer.provide(
+    Layer.succeed(ProjectTeardownScriptRunner.ProjectTeardownScriptRunner, {
+      runBeforeRemoval: Effect.fn("GitWorkflowService.layerGitOnly.runBeforeRemoval")(() =>
+        Effect.succeed(null),
+      ),
+    }),
+  ),
 );

@@ -1,16 +1,7 @@
 #!/usr/bin/env node
-// oxlint-disable effecttsgo/any-unknown-in-error-context -- drizzle's effect-postgres migrator types its errors as any.
-// Applies the relay Postgres migrations to a self-hosted database.
-//
-//   DATABASE_MIGRATION_URL=postgresql://... node scripts/migrate.ts
-//
-//   ... node scripts/migrate.ts --check   # read-only: list applied and pending migrations
-//
-// DATABASE_MIGRATION_URL falls back to DATABASE_URL. Drizzle tracks applied
-// migrations by folder name in drizzle.relay_migrations, so before migrating
-// this renames journal rows the fork recorded under other names. The first run
-// on a fork database first copies every table into the `relay_backup_fork`
-// schema, so the pre-upgrade data stays restorable in place.
+// Usage: DATABASE_MIGRATION_URL=postgresql://... node scripts/migrate.ts [--check] (falls back to DATABASE_URL).
+// Before migrating, renames journal rows the fork recorded under other folder names; the first
+// run on a fork database copies every table into `relay_backup_fork` so it stays restorable.
 import * as NodeURL from "node:url";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";

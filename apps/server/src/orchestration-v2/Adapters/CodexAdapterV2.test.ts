@@ -7472,16 +7472,7 @@ describe("CodexAdapterV2 post-settle continuation", () => {
           yield* readBackgroundOutput({ providerThread: harness.providerThread }),
           [],
         );
-      }).pipe(
-        Effect.provide(
-          Layer.mergeAll(
-            IdAllocator.layer,
-            McpProviderSessions.layer,
-            NodeServices.layer,
-            NodeCrypto.layer,
-          ),
-        ),
-      ),
+      }).pipe(Effect.provide(layerAdapterTest)),
     ),
   );
 

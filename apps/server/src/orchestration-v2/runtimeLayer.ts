@@ -181,14 +181,8 @@ const layerProviderTurnStartServiceProvided = ProviderTurnStartService.layer.pip
     Layer.mergeAll(
       BackgroundCompactionService.layer,
       layerContextHandoffServiceProvided,
-      ContextHandoffSummary.layer.pipe(
-        Layer.provide(
-          Layer.merge(
-            ProjectionStore.layer,
-            TextGeneration.layer.pipe(Layer.provide(ProviderInstallationGate.layer)),
-          ),
-        ),
-      ),
+      // Text generation and projections come from the leaves, so tests supply their own.
+      ContextHandoffSummary.layer,
       layerEventSink,
       IdAllocator.layer,
       layerProviderSessionManagerProvided,
