@@ -536,7 +536,11 @@ export function useThreadActions() {
       return (
         freshArchived._tag === "Success" &&
         !isWorktreeHeldByOtherThread(
-          freshArchived.value.threads,
+          // Read live threads after the snapshot: one may have been unarchived meanwhile.
+          [
+            ...environmentThreadShells(worktree.environmentId, false),
+            ...freshArchived.value.threads,
+          ],
           worktree.worktreePath,
           worktree.removedThreadIds,
           [...environmentProjects(worktree.environmentId), ...freshArchived.value.projects],
