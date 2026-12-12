@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off globalFetch:off - Release tooling runs from plain node before an Effect runtime exists.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date, effecttsgo/global-fetch -- Release tooling runs from plain node before an Effect runtime exists.
 /**
  * Release helpers for `apps/mobile/scripts/ios-testflight.sh`. `identity` reads the
  * provisioning profile as the source of truth: hand-synced `T3CODE_IOS_*` variables drift

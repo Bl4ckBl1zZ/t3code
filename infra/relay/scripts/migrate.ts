@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @effect-diagnostics anyUnknownInErrorContext:off - drizzle's effect-postgres migrator types its errors as any.
+// oxlint-disable effecttsgo/any-unknown-in-error-context -- drizzle's effect-postgres migrator types its errors as any.
 // Applies the relay Postgres migrations to a self-hosted database.
 //
 //   DATABASE_MIGRATION_URL=postgresql://... node scripts/migrate.ts

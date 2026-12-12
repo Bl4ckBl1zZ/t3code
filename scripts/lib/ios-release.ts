@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off globalDate:off - Release tooling runs from plain node before an Effect runtime exists.
+// oxlint-disable effecttsgo/node-builtin-import, effecttsgo/global-date -- Release tooling runs from plain node before an Effect runtime exists.
 /**
  * Pure helpers for the direct-to-TestFlight iOS pipeline.
  *

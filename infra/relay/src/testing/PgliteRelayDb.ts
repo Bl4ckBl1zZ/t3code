@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off -- PgClient takes a node:stream Duplex for custom transports.
+// oxlint-disable effecttsgo/node-builtin-import -- PgClient takes a node:stream Duplex for custom transports.
 import * as NodeStream from "node:stream";
 
 import { PGlite } from "@electric-sql/pglite";

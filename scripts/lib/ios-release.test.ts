@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Release tooling tests sign JWTs with node:crypto.
+// oxlint-disable effecttsgo/node-builtin-import -- Release tooling tests sign JWTs with node:crypto.
 import * as NodeCrypto from "node:crypto";
 
 import { describe, expect, it } from "vite-plus/test";
