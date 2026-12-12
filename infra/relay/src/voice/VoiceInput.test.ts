@@ -217,12 +217,9 @@ layer(PgliteRelayDb.layer, { timeout: 60_000 })("VoiceInput", (it) => {
     ]);
     return withVoice({ openRouter }, (voice) =>
       Effect.gen(function* () {
-        const failures = [];
-        for (const id of ["rate", "credit", "outage"]) {
-          failures.push(
-            yield* Effect.flip(voice.transcribe({ userId: "user-refund", request: request(id) })),
-          );
-        }
+        const failures = yield* Effect.forEach(["rate", "credit", "outage"], (id) =>
+          Effect.flip(voice.transcribe({ userId: "user-refund", request: request(id) })),
+        );
 
         expect(failures).toMatchObject([
           { _tag: "VoiceInputUpstreamError", code: "rate_limited", retryAfterSeconds: 20 },
