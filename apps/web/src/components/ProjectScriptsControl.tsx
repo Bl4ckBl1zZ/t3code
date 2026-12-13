@@ -19,6 +19,7 @@ import React, { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 
 import { commandForProjectScript, primaryProjectScript } from "~/projectScripts";
+import { textDirection } from "~/textDirection";
 import { shortcutLabelForCommand } from "~/keybindings";
 import { serverEnvironment } from "~/state/server";
 import { readEnvironmentScope } from "~/state/session";
@@ -134,6 +135,9 @@ export default function ProjectScriptsControl({
       ? gt`Restart ${{ name: primaryScript.name }}`
       : gt`Run ${{ name: primaryScript.name }}`
     : "";
+  const primaryScriptLabel = primaryScript && (
+    <bdi dir={textDirection(primaryScript.name)}>{primaryScript.name}</bdi>
+  );
   const importableScripts = fileScripts.filter(
     (fileScript) =>
       !scripts.some(
@@ -213,7 +217,7 @@ export default function ProjectScriptsControl({
             onClick={() => void importFileScript(fileScript)}
           >
             <ScriptIcon icon={fileScript.icon ?? "play"} className="size-4" />
-            <MenuItemLabel>{fileScript.name}</MenuItemLabel>
+            <MenuItemLabel dir={textDirection(fileScript.name)}>{fileScript.name}</MenuItemLabel>
             <MenuShortcut>
               <DownloadIcon
                 className="size-3.5"
@@ -229,6 +233,12 @@ export default function ProjectScriptsControl({
   const scriptItems = (
     <>
       {scripts.map((script) => {
+        const label = projectScriptMenuLabel(
+          script,
+          { running: runningScriptIds.has(script.id) },
+          messages,
+        );
+        const nameStart = label.indexOf(script.name);
         const shortcutLabel = shortcutLabelForCommand(
           keybindings,
           commandForProjectScript(script.id),
@@ -243,10 +253,14 @@ export default function ProjectScriptsControl({
           >
             <ScriptIcon icon={script.icon} className="size-4" />
             <MenuItemLabel>
-              {projectScriptMenuLabel(
-                script,
-                { running: runningScriptIds.has(script.id) },
-                messages,
+              {nameStart < 0 ? (
+                label
+              ) : (
+                <>
+                  {label.slice(0, nameStart)}
+                  <bdi dir={textDirection(script.name)}>{script.name}</bdi>
+                  {label.slice(nameStart + script.name.length)}
+                </>
               )}
             </MenuItemLabel>
             <span className="relative ms-auto flex h-6 min-w-6 items-center justify-end">
@@ -303,7 +317,17 @@ export default function ProjectScriptsControl({
               onClick={() => onRunScript?.(primaryScript)}
             >
               <ScriptIcon icon={primaryScript.icon} className="size-4" />
-              <MenuItemLabel>{primaryRunLabel}</MenuItemLabel>
+              <MenuItemLabel>
+                {runningScriptIds.has(primaryScript.id) ? (
+                  <T>
+                    Restart <Var>{primaryScriptLabel}</Var>
+                  </T>
+                ) : (
+                  <T>
+                    Run <Var>{primaryScriptLabel}</Var>
+                  </T>
+                )}
+              </MenuItemLabel>
               <MenuShortcut>
                 {shortcutLabelForCommand(keybindings, commandForProjectScript(primaryScript.id))}
               </MenuShortcut>
@@ -377,7 +401,7 @@ export default function ProjectScriptsControl({
                   cn("not-sr-only ml-0 min-w-0 truncate", THREAD_DETAILS_PANEL_LABEL_CLASS),
               )}
             >
-              {primaryScript.name}
+              {primaryScriptLabel}
             </span>
           </SharedTooltipTrigger>
           {isPanel ? (
