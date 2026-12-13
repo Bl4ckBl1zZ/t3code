@@ -5,7 +5,12 @@ import * as Exit from "effect/Exit";
 import * as SqlClient from "effect/sql/SqlClient";
 import type { SqlError } from "effect/sql/SqlError";
 
-import { migrationManifest, runMigrations } from "./Migrations.ts";
+import {
+  checkMigrationHistory,
+  checkMigrations,
+  migrationManifest,
+  runMigrations,
+} from "./Migrations.ts";
 import ProjectionProjectsDefaultThreadEnvMode from "./Migrations/039_ProjectionProjectsDefaultThreadEnvMode.ts";
 import ProjectionProjectFaviconPath from "./Migrations/040_ProjectionProjectFaviconPath.ts";
 import AuthSessionClientConnection from "./Migrations/041_AuthSessionClientConnection.ts";
@@ -536,6 +541,10 @@ describe("upgradeForkDatabase", () => {
       yield* seedForkSchema(69);
       yield* seedForkData;
       const survivingBefore = yield* threadRows(SURVIVING_THREADS);
+      // Startup and the service preflight check before anything upgrades the journal.
+      const recorded = (yield* history).map(([id, name]) => ({ id, name }));
+      assert.isUndefined(checkMigrationHistory(recorded).reason);
+      assert.deepStrictEqual(yield* checkMigrations(), { latest: 69, preview: false });
 
       const executed = yield* runMigrations();
 

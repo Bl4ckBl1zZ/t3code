@@ -4,7 +4,7 @@ import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
 import { AudioModule, IOSOutputFormat, RecordingPresets, type RecordingStatus } from "expo-audio";
 import { File } from "expo-file-system";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { Platform } from "react-native";
 import { Effect } from "effect";
 import { Atom, AtomRegistry, AsyncResult } from "effect/reactivity";
@@ -31,7 +31,13 @@ import { getRelayVoiceTranscriber } from "./relayVoiceInput";
 import { VOICE_WAVEFORM_SAMPLE_COUNT } from "./voiceInputMetering";
 import { VoiceInputSession } from "./voiceInputSession";
 import { createVoiceRecordingPermission } from "./voiceRecordingPermission";
-import { voiceRouteAtom } from "./voiceDestination";
+import {
+  cloudVoiceKeysAtom,
+  voiceGrantAtom,
+  voiceRouteAtom,
+  voiceSpeechStatusAtom,
+} from "./voiceDestination";
+import { subscribeAppActive } from "../../lib/appState";
 import { makePermissionStatusAtom } from "../../lib/permissionStatusAtom";
 import {
   acquireAudioSession,
@@ -39,9 +45,6 @@ import {
   releaseAudioSession,
 } from "../../lib/audioSession";
 
-const SIGNED_OUT_VOICE_STATUS_ATOM = Atom.make(AsyncResult.initial<never>()).pipe(
-  Atom.withLabel("voice-input:mobile:relay-status:signed-out"),
-);
 // The native constructor expects platform-flattened options, as built by useAudioRecorder.
 // iOS records 16 kHz mono PCM WAV because the relay's speech model accepts only
 // WAV and MP3 (two minutes is under 4 MB). Android's recorder cannot write WAV.
@@ -84,10 +87,44 @@ export const localVoiceTranscriberAtom = makePermissionStatusAtom<
   read: () => getLocalVoiceTranscriber().catch(() => null),
 }).pipe(Atom.keepAlive);
 
-/** A chosen environment decides alone: its audio never falls back to T3 Connect or the device. */
-const voiceInputAvailableAtom = Atom.make((get): boolean | "route-unavailable" => {
+const dictationEnabledAtom = Atom.make((get) => {
+  const preferences = get(mobilePreferencesAtom);
+  if (!AsyncResult.isSuccess(preferences) || preferences.value.dictationEnabled === false)
+    return false;
+  const destination = get(voiceGrantAtom)?.destination;
+  if (!destination) return true;
+  if (destination.kind === "cloud") {
+    const keysAtom = cloudVoiceKeysAtom(destination.environmentId);
+    const keys = get(keysAtom);
+    if (!AsyncResult.isSuccess(keys) || keys.value?.[destination.provider]) return true;
+    if (!keys.waiting) get.addFinalizer(subscribeAppActive(() => get.refresh(keysAtom)));
+    return false;
+  }
+  const statusAtom = voiceSpeechStatusAtom(destination.environmentId);
+  const result = get(statusAtom);
+  const status = AsyncResult.getOrElse(result, () => null);
+  if (!status?.supported || status.state !== "missing-model") return status?.supported ?? true;
+  if (!result.waiting) get.addFinalizer(subscribeAppActive(() => get.refresh(statusAtom)));
+  return false;
+});
+
+// Signed-in T3 Connect accounts dictate through the relay; mounting this loads its status
+// early so the first recording knows its clip limit and language.
+const relayVoiceAvailableAtom = Atom.make((get) => {
+  const relaySession = get(managedRelaySessionAtom);
+  if (relaySession === null || !hasCloudPublicConfig()) return false;
+  const status = get(managedRelayQueryManager.voiceInputAtom(relaySession.accountId));
+  return !(AsyncResult.isSuccess(status) && !status.value.available);
+});
+
+export const voiceInputAvailableAtom = Atom.make((get) => {
+  if (!get(dictationEnabledAtom)) return false;
+  if (getNativeShowcaseScene() !== null) return true;
+  // A chosen environment decides alone: its audio never falls back to T3 Connect or the device.
   const route = get(voiceRouteAtom);
-  if (route) return route.transcriber !== null || "route-unavailable";
+  if (route) return route.transcriber !== null;
+  // T3 Connect voice input works on any device; on-device dictation needs iOS 26 or Android 12.
+  if (get(relayVoiceAvailableAtom)) return true;
   const transcriber = get(localVoiceTranscriberAtom);
   return transcriber !== null && transcriber !== "checking";
 });
@@ -139,6 +176,7 @@ export const voiceInputAtom = Atom.make((get) => {
   });
   const session: VoiceInputSession = new VoiceInputSession({
     recorder,
+    canStart: () => registry.get(voiceInputAvailableAtom),
     getTranscriber: () => {
       // An environment the user chose beats the T3 Connect default; on-device is the fallback.
       const route = registry.get(voiceRouteAtom);
@@ -185,6 +223,11 @@ export const voiceInputAtom = Atom.make((get) => {
     keepAwake: () => keepScreenAwake(`voice-input:${++keepAwakeSequence}`),
   });
   get.subscribe(voiceRouteAtom, () => session.controller.cancel());
+  get.subscribe(voiceInputAvailableAtom, (available) => {
+    if (!available && session.controller.currentState.phase === "preparing") {
+      session.controller.cancel();
+    }
+  });
   get.addFinalizer(() => {
     permission.dispose();
     session.dispose();
@@ -197,31 +240,20 @@ export function useGlobalVoiceInput() {
   const { session, audioLevels } = useAtomValue(voiceInputAtom);
   const isTranscriberAvailable = useAtomValue(voiceInputAvailableAtom);
   const snapshot = useSyncExternalStore(session.subscribe, session.getSnapshot);
-  // Signed-in T3 Connect accounts dictate through the relay; load its status
-  // early so the first recording knows its clip limit and language.
-  const relaySession = useAtomValue(managedRelaySessionAtom);
-  const relayVoiceStatus = useAtomValue(
-    relaySession && hasCloudPublicConfig()
-      ? managedRelayQueryManager.voiceInputAtom(relaySession.accountId)
-      : SIGNED_OUT_VOICE_STATUS_ATOM,
-  );
-  const relayVoiceAvailable =
-    relaySession !== null &&
-    hasCloudPublicConfig() &&
-    !(AsyncResult.isSuccess(relayVoiceStatus) && !relayVoiceStatus.value.available);
+  const relayVoiceAvailable = useAtomValue(relayVoiceAvailableAtom);
   return {
     ...snapshot,
-    // T3 Connect voice input works on any device; on-device dictation needs
-    // iOS 26 or Android 12. Store screenshots show the button even on simulators.
-    isAvailable:
-      isTranscriberAvailable === "route-unavailable"
-        ? false
-        : relayVoiceAvailable || isTranscriberAvailable || getNativeShowcaseScene() !== null,
+    ownerFocused: snapshot.ownerKey !== null && snapshot.focusedOwners.has(snapshot.ownerKey),
+    isAvailable: isTranscriberAvailable,
     relayVoiceAvailable,
     audioLevels,
     isBusy: voiceInputBlocksSubmission(snapshot.state),
     session,
     stop: () => session.controller.stop(),
-    cancel: () => session.controller.cancel(),
+    cancel: useCallback(() => {
+      if (snapshot.state.phase === "error" && session.getSnapshot().state !== snapshot.state)
+        return;
+      session.cancel(snapshot.ownerKey);
+    }, [session, snapshot.ownerKey, snapshot.state]),
   };
 }

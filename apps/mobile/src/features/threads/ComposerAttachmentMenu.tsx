@@ -46,7 +46,7 @@ export function ComposerAttachmentMenu(props: {
   readonly anchor: WindowRect;
   readonly supportsFiles: boolean;
   readonly onPickMedia: (source: ComposerMediaSource) => Promise<void>;
-  readonly onPickFiles: () => Promise<void>;
+  readonly onPickFiles?: () => Promise<void>;
   readonly onAddMediaAssets: ComposerAddMediaAssets;
   /** `after` runs once the overlay is gone, so system pickers and alerts are not hidden under it. */
   readonly onDismissed: (after?: () => void) => void;
@@ -118,7 +118,7 @@ export function ComposerAttachmentMenu(props: {
   };
   const open = (id: Panel | "files") => {
     if (id === "files") {
-      dismiss(() => void props.onPickFiles());
+      dismiss(() => void props.onPickFiles?.());
       return;
     }
     setContent(id);

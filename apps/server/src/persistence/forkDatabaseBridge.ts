@@ -121,6 +121,14 @@ const THREAD_ROWS = [
   ["provider_session_runtime", "thread_id"],
 ] as const;
 
+/** Whether an id-ordered migration journal was written by the old fork. */
+export const isForkMigrationHistory = (
+  recorded: ReadonlyArray<{ readonly id: number; readonly name: string }>,
+) => {
+  const first = recorded.find(({ id }) => id >= FIRST_FORK_MIGRATION_ID);
+  return first?.id === FIRST_FORK_MIGRATION_ID && first.name === FORK_MIGRATIONS[0];
+};
+
 /** The fork's highest recorded migration id, or undefined for a database the fork never wrote. */
 const readForkMigrationId = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
@@ -135,7 +143,7 @@ const readForkMigrationId = Effect.gen(function* () {
   `;
   // No other build records 36 under this name: main's 36 is ProjectionThreadsPinned and the
   // V2 previews recorded OrchestrationV2 at 53 or 54.
-  if (rows[0]?.migration_id !== FIRST_FORK_MIGRATION_ID || rows[0].name !== FORK_MIGRATIONS[0]) {
+  if (!isForkMigrationHistory(rows.map((row) => ({ id: row.migration_id, name: row.name })))) {
     return undefined;
   }
   const latest = rows.at(-1)!.migration_id;
