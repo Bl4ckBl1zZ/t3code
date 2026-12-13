@@ -316,6 +316,10 @@ export function checkMigrationHistory(
   recorded: ReadonlyArray<MigrationRow>,
   throughId = BUILD_MIGRATION_HEAD,
 ) {
+  // runMigrations upgrades an old fork history in place before checking it again.
+  if (isForkMigrationHistory(recorded)) {
+    return { history: recorded, latest: recorded.at(-1)!.id, preview: false };
+  }
   const unknown = recorded.findLast(
     ({ id }) => id >= FIRST_V2_MIGRATION_ID && !manifestNames.has(id),
   );
@@ -357,7 +361,7 @@ export const checkMigrations = Effect.fn("checkMigrations")(function* (throughId
   const recorded = yield* sql<MigrationRow>`
     SELECT migration_id AS id, name FROM effect_sql_migrations ORDER BY migration_id
   `;
-  // runMigrations upgrades an old fork history in place before checking it again.
+  // Upgraded before it is compared, so its fork names are not divergence.
   if (isForkMigrationHistory(recorded)) return { latest: recorded.at(-1)!.id, preview: false };
   const result = checkMigrationHistory(recorded, throughId);
   if (result.reason !== undefined) {
