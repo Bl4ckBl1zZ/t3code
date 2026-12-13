@@ -2641,6 +2641,9 @@ it.layer(layerGitManagerTest)("GitManager", (it) => {
         const { manager } = yield* makeManager({ gitSpawnGate: gate });
         const workflow = yield* GitWorkflowService.make.pipe(
           Effect.provideService(GitManager.GitManager, manager),
+          Effect.provideService(ProjectTeardownScriptRunner.ProjectTeardownScriptRunner, {
+            runBeforeRemoval: () => Effect.die("unexpected teardown script run"),
+          }),
           Effect.provide(VcsDriverRegistry.layer.pipe(Layer.provide(VcsProjectConfig.layer))),
         );
 
