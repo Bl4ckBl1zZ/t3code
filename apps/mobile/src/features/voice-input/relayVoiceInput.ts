@@ -12,16 +12,16 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";
 import { File } from "expo-file-system";
+import { getMessages } from "gt-react-native";
 
-import { m } from "../../i18n/messages";
 import { runtime } from "../../lib/runtime";
 import { uuidv4 } from "../../lib/uuid";
 import { managedRelayQueryManager } from "../cloud/managedRelayState";
 import { hasCloudPublicConfig } from "../cloud/publicConfig";
 import { createRelayVoiceTranscriber } from "./relayVoiceTranscriber";
 
-function rejected(cause: Cause.Cause<unknown>): VoiceTranscriptionError {
-  const failure = describeManagedRelayVoiceFailure(Cause.squash(cause), m);
+async function rejected(cause: Cause.Cause<unknown>): Promise<VoiceTranscriptionError> {
+  const failure = describeManagedRelayVoiceFailure(Cause.squash(cause), await getMessages());
   return new VoiceTranscriptionError({ code: "rejected", message: failure.message, cause });
 }
 
@@ -47,7 +47,7 @@ export function getRelayVoiceTranscriber(
         ),
         { signal },
       );
-      if (Exit.isFailure(exit)) throw rejected(exit.cause);
+      if (Exit.isFailure(exit)) throw await rejected(exit.cause);
       return exit.value;
     },
     readAudio: (uri) => new File(uri).base64(),
@@ -57,7 +57,7 @@ export function getRelayVoiceTranscriber(
       });
       // Keep today's usage current for the next recording's status read.
       managedRelayQueryManager.refreshVoiceInput(registry, session.accountId);
-      if (Exit.isFailure(exit)) throw rejected(exit.cause);
+      if (Exit.isFailure(exit)) throw await rejected(exit.cause);
       return exit.value;
     },
     deviceLocale: () => Intl.DateTimeFormat().resolvedOptions().locale,

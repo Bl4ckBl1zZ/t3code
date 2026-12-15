@@ -1,3 +1,4 @@
+import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import {
   describeManagedRelayVoiceFailure,
   transcribeManagedRelayVoice,
@@ -5,11 +6,10 @@ import {
 import type { VoiceTranscriptionRequest } from "@t3tools/contracts/relay";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
-import { msg } from "gt-react";
+import { getMessages, msg } from "gt-react";
 import { useSyncExternalStore } from "react";
 
 import { refreshManagedRelayVoiceInput } from "../cloud/managedRelayState";
-import { m } from "../i18n/messages";
 import { randomUUID } from "../lib/utils";
 import { runtime } from "../lib/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -131,7 +131,8 @@ async function transcribe(
   transcription = null;
   refreshManagedRelayVoiceInput();
   if (Exit.isFailure(exit)) {
-    const failure = describeManagedRelayVoiceFailure(Cause.squash(exit.cause), m);
+    const failure = describeManagedRelayVoiceFailure(Cause.squash(exit.cause), await getMessages());
+    if (operation !== generation) return;
     if (!failure.canRetry) pendingClip = null;
     setState({ phase: "failed", targetKey: current.key, ...failure });
     return;
@@ -160,12 +161,13 @@ export async function startVoiceRecording(next: VoiceTarget): Promise<void> {
       onInterrupted: () => void stopVoiceRecording(),
     });
   } catch (cause) {
+    const m = await getMessages();
     if (operation !== generation) return;
     target = null;
     setState({
       phase: "failed",
       targetKey: next.key,
-      message: cause instanceof Error ? cause.message : m(msg("The microphone could not start.")),
+      message: thrownErrorMessage(cause, m) ?? m(msg("The microphone could not start.")),
       canRetry: false,
     });
     return;
@@ -207,6 +209,7 @@ export async function stopVoiceRecording(): Promise<void> {
   try {
     clip = await active.stop();
   } catch {
+    const m = await getMessages();
     if (operation !== generation) return;
     target = null;
     setState({

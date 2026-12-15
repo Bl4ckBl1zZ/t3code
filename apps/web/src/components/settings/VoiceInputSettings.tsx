@@ -6,7 +6,7 @@ import {
   type VoiceInputSettingsPatch,
 } from "@t3tools/contracts/relay";
 import { useNavigate } from "@tanstack/react-router";
-import { msg, T, useGT, useMessages } from "gt-react";
+import { mSource, msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -20,7 +20,7 @@ import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../
 import { Switch } from "../ui/switch";
 import { Textarea } from "../ui/textarea";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./settingsLayout";
-import { m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 import { useSearchableSetting } from "./settingsSearch";
 
 const AUTOMATIC_LANGUAGE = "auto";
@@ -45,7 +45,7 @@ const VOICE_LANGUAGES: ReadonlyArray<{ readonly code: string; readonly label: st
   { code: "hi", label: msg("Hindi") },
 ];
 
-function languageLabel(code: string | null, resolve: MessageResolver = m): string {
+function languageLabel(code: string | null, resolve: MessageResolver = mSource): string {
   if (code === null) return resolve(msg("Automatic"));
   const label = VOICE_LANGUAGES.find((language) => language.code === code)?.label;
   return label === undefined ? code : resolve(label);

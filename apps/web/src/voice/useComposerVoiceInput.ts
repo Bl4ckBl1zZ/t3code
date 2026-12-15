@@ -1,4 +1,4 @@
-import { msg } from "gt-react";
+import { getMessages, msg } from "gt-react";
 import { useEffect, useRef } from "react";
 
 import { useManagedRelayVoiceInput } from "../cloud/managedRelayState";
@@ -8,7 +8,6 @@ import {
   type ComposerThreadTarget,
 } from "../composerDraftStore";
 import { toastManager } from "../components/ui/toast";
-import { m } from "../i18n/messages";
 import { voiceTranscriptInsertion } from "./voiceTranscriptInsertion";
 import {
   bindVoiceComposer,
@@ -35,11 +34,13 @@ function appendTranscriptToStoredDraft(
   });
   if (insertion === null) return;
   store.setPrompt(draftTarget, prompt + insertion);
-  toastManager.add({
-    type: "info",
-    title: m(msg("Voice transcript added")),
-    description: m(msg("It is in the draft of the conversation you dictated it for.")),
-  });
+  void getMessages().then((m) =>
+    toastManager.add({
+      type: "info",
+      title: m(msg("Voice transcript added")),
+      description: m(msg("It is in the draft of the conversation you dictated it for.")),
+    }),
+  );
 }
 
 /**
@@ -94,11 +95,13 @@ export function useComposerVoiceInput(input: {
         });
         if (insertion === null) return;
         if (!replaceRange(position, position, insertion)) {
-          toastManager.add({
-            type: "warning",
-            title: m(msg("Could not insert the voice transcript here")),
-            description: text,
-          });
+          void getMessages().then((m) =>
+            toastManager.add({
+              type: "warning",
+              title: m(msg("Could not insert the voice transcript here")),
+              description: text,
+            }),
+          );
         }
       }),
     [draftKey, readSnapshot, replaceRange],

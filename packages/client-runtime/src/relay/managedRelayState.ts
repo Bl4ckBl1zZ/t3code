@@ -1,5 +1,5 @@
 import type { VoiceInputSettingsPatch, VoiceTranscriptionRequest } from "@t3tools/contracts/relay";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import {
   MarkedText,
@@ -290,7 +290,7 @@ export const transcribeManagedRelayVoice = Effect.fn(
 /** What to tell the user when `transcribeManagedRelayVoice` fails, and whether resending the clip can help. */
 export function describeManagedRelayVoiceFailure(
   cause: unknown,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): {
   readonly message: string;
   readonly canRetry: boolean;

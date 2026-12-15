@@ -21,7 +21,7 @@ import {
   GlobeIcon,
   SquareIcon,
 } from "lucide-react";
-import { msg, T, type Msg, useGT, useMessages, Var } from "gt-react";
+import { getMessages, msg, T, type Msg, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
 import {
@@ -29,7 +29,6 @@ import {
   tunnelsEnvironmentLoopback,
 } from "~/browser/browserTargetResolver";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { m } from "~/i18n/messages";
 import { ensureLocalApi } from "~/localApi";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 import { useEnvironment } from "~/state/environments";
@@ -76,12 +75,14 @@ const STATUS_LABEL: Record<ThreadPortRow["status"], string | Msg> = {
 };
 
 function reportFailure(title: string, error: unknown) {
-  toastManager.add(
-    stackedThreadToast({
-      type: "error",
-      title,
-      description: thrownErrorMessage(error, m) ?? String(error),
-    }),
+  void getMessages().then((m) =>
+    toastManager.add(
+      stackedThreadToast({
+        type: "error",
+        title,
+        description: thrownErrorMessage(error, m) ?? String(error),
+      }),
+    ),
   );
 }
 
@@ -164,7 +165,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
     const loopback = isLoopbackPreviewUrl(row.url);
     const forwarding = loopback && forwardable && locality !== "local";
     const url = forwarding
-      ? await forwardPort(props.environmentId, port).then(
+      ? await forwardPort(props.environmentId, port, messages).then(
           (forward) => forwardedUrl(forward, row.url),
           (error: unknown) => {
             reportFailure(gt`Could not forward port ${{ port }}`, error);
@@ -200,7 +201,7 @@ function ThreadPortsList(props: ThreadPortsPanelProps) {
     await (
       forwarded
         ? stopPortForward(props.environmentId, port)
-        : forwardPort(props.environmentId, port)
+        : forwardPort(props.environmentId, port, messages)
     ).catch((error: unknown) => reportFailure(gt`Could not forward port ${{ port }}`, error));
     setForwardingPort(null);
   };

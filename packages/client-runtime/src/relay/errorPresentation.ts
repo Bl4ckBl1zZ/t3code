@@ -5,7 +5,7 @@ import {
   type RelayProtectedError,
   type RelayVoiceInputError,
 } from "@t3tools/contracts/relay";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 import { type MarkedText, resolveMarkedText } from "../errors/translatable.ts";
@@ -138,7 +138,7 @@ export function relayRequestFailureDetail(
     readonly relayError?: RelayProtectedError | undefined;
     readonly status?: number | undefined;
   },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   const text = relayRequestFailureText(error);
   return text === null ? null : resolveMarkedText(text, resolve);
@@ -146,7 +146,7 @@ export function relayRequestFailureDetail(
 
 export function relayOfflineReasonMessage(
   status: Pick<RelayEnvironmentStatusResponse, "offlineReason">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string | null {
   switch (status.offlineReason) {
     case "tunnel_released":
@@ -173,7 +173,7 @@ function durationLabel(seconds: number, resolve: M): string {
 /** User-facing text for a relay voice transcription failure. */
 export function relayVoiceInputErrorMessage(
   error: Pick<RelayVoiceInputError, "code" | "retryAfterSeconds">,
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   switch (error.code) {
     case "voice_unavailable":

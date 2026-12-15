@@ -683,12 +683,4 @@ export const layerGitOnly = Layer.effect(
       updateWorktreeSubmodules: (input) => git.updateWorktreeSubmodules(input.worktreePath),
     });
   }),
-).pipe(
-  Layer.provide(
-    Layer.succeed(ProjectTeardownScriptRunner.ProjectTeardownScriptRunner, {
-      runBeforeRemoval: Effect.fn("GitWorkflowService.layerGitOnly.runBeforeRemoval")(() =>
-        Effect.succeed(null),
-      ),
-    }),
-  ),
-);
+).pipe(Layer.provide(ProjectTeardownScriptRunner.layerNoop));

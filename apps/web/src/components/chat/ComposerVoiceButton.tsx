@@ -1,8 +1,7 @@
-import { msg, T, useGT } from "gt-react";
+import { getMessages, msg, T, useGT } from "gt-react";
 import { MicIcon, RotateCcwIcon, SquareIcon, XIcon } from "lucide-react";
 import { memo, useEffect, useRef, useState, type PointerEvent } from "react";
 
-import { m } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
 import {
   VOICE_GESTURE_IDLE,
@@ -125,11 +124,13 @@ export const ComposerVoiceButton = memo(function ComposerVoiceButton(props: {
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- failures arrive from the shared voice session, not a handler here
   useEffect(() => {
     if (failureMessage) {
-      toastManager.add({
-        type: "error",
-        title: m(msg("Voice input")),
-        description: failureMessage,
-      });
+      void getMessages().then((m) =>
+        toastManager.add({
+          type: "error",
+          title: m(msg("Voice input")),
+          description: failureMessage,
+        }),
+      );
     }
   }, [failureMessage]);
 

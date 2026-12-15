@@ -1,7 +1,6 @@
 import * as Schema from "effect/Schema";
+import { type Marked, MarkedText, translatableMessage } from "@t3tools/client-runtime/errors";
 import { msg } from "gt-react";
-
-import { m } from "../i18n/messages";
 
 import { bytesToBase64, encodeMonoWav, VOICE_WAV_SAMPLE_RATE } from "./wavEncoding";
 
@@ -14,27 +13,30 @@ export type MicrophoneFailure = typeof MicrophoneFailure.Type;
 class MicrophoneError extends Schema.TaggedError<MicrophoneError>()("MicrophoneError", {
   reason: MicrophoneFailure,
   message: Schema.String,
+  i18nMessage: Schema.optionalKey(MarkedText),
   cause: Schema.optional(Schema.Defect()),
 }) {}
 
 function microphoneError(reason: MicrophoneFailure, cause?: unknown): MicrophoneError {
-  return new MicrophoneError({ reason, message: microphoneFailureMessage(reason), cause });
+  return new MicrophoneError({
+    reason,
+    ...translatableMessage(microphoneFailureMessage(reason)),
+    cause,
+  });
 }
 
-function microphoneFailureMessage(reason: MicrophoneFailure): string {
+function microphoneFailureMessage(reason: MicrophoneFailure): Marked {
   switch (reason) {
     case "unsupported":
-      return m(msg("This browser cannot record audio here."));
+      return msg("This browser cannot record audio here.");
     case "denied":
-      return m(
-        msg(
-          "Microphone access is blocked. Allow it for T3 Code in your browser or system settings.",
-        ),
+      return msg(
+        "Microphone access is blocked. Allow it for T3 Code in your browser or system settings.",
       );
     case "no-device":
-      return m(msg("No microphone was found."));
+      return msg("No microphone was found.");
     case "failed":
-      return m(msg("The microphone could not start."));
+      return msg("The microphone could not start.");
   }
 }
 
