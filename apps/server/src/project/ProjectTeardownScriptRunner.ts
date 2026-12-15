@@ -126,3 +126,8 @@ export const make = Effect.gen(function* () {
 });
 
 export const layer = Layer.effect(ProjectTeardownScriptRunner, make);
+
+/** Runs no teardown scripts, for workflows that never remove a project's worktrees. */
+export const layerNoop = Layer.succeed(ProjectTeardownScriptRunner, {
+  runBeforeRemoval: Effect.fn("ProjectTeardownScriptRunner.noop")(() => Effect.succeed(null)),
+});

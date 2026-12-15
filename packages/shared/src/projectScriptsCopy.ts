@@ -1,12 +1,12 @@
 import type { ProjectScript } from "@t3tools/contracts";
-import { mFallback, msg } from "gt-i18n";
+import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 
 /** @public */
 export function projectScriptMenuLabel(
   script: ProjectScript,
   options?: { readonly running?: boolean },
-  resolve: M = mFallback,
+  resolve: M = mSource,
 ): string {
   const roles = [
     ...(options?.running ? [resolve(msg({ context: "project script role" })`running`)] : []),

@@ -193,8 +193,9 @@ export function acceptsTrackSwitchRelease(
 export function cliReleaseIndexPageUrl(
   page: number,
   source: ReleaseSource = UPSTREAM_RELEASE_SOURCE,
+  pageSize = 100,
 ): string {
-  return `https://api.github.com/repos/${source.repository}/releases?per_page=100&page=${page}`;
+  return `https://api.github.com/repos/${source.repository}/releases?per_page=${pageSize}&page=${page}`;
 }
 
 /**

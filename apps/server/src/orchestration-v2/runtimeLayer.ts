@@ -187,6 +187,7 @@ const layerProviderTurnStartServiceProvided = ProviderTurnStartService.layer.pip
       ContextHandoffSummary.layer,
       layerEventSink,
       IdAllocator.layer,
+      ProjectStore.layer,
       layerProviderSessionManagerProvided,
       layerProviderAuthServiceProvided,
       layerRunExecutionServiceProvided,
