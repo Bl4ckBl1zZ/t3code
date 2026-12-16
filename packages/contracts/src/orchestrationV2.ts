@@ -52,7 +52,7 @@ import {
 import { AuthMcpClientAccess } from "./auth.ts";
 import { AssetImageDimensions } from "./assets.ts";
 import { ChatAttachment } from "./chatAttachment.ts";
-import { ThreadGuestShare } from "./guestShare.ts";
+import { GuestAuthor, ThreadGuestShare } from "./guestShare.ts";
 import { StoredThreadTags, ThreadTag } from "./threadTags.ts";
 import { ThreadTitleRegenerationOutcome } from "./threadTitle.ts";
 import { ThreadToolOverrides } from "./agentTools.ts";
@@ -4098,7 +4098,8 @@ const OrchestrationV2InternalCommand = Schema.Union([
     threadId: ThreadId,
     shareId: GuestShareId,
     host: TrimmedNonEmptyString,
-    expiresAt: IsoDateTime,
+    directSend: Schema.optional(Schema.Boolean),
+    expiresAt: Schema.NullOr(IsoDateTime),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.guest-share.redeem"),
@@ -4112,6 +4113,7 @@ const OrchestrationV2InternalCommand = Schema.Union([
     commandId: CommandId,
     threadId: ThreadId,
     shareId: GuestShareId,
+    author: Schema.optional(GuestAuthor),
     guestMessageId: GuestMessageId,
     text: Schema.String,
     attachments: Schema.optional(Schema.Array(ChatAttachment)),

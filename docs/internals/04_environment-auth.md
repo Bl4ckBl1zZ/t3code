@@ -12,8 +12,9 @@ model.
 - **`access:write` hands out what the session holds and revokes anything.** Every route that
   returns a credential to the caller requires `access:write` and every scope that credential
   carries: a pairing link, an MCP sign-in approval, a link code from a linked environment, and a
-  guest link (which reads a thread). Revoking is not capped by the caller's scopes. Admitting a
-  T3 Connect device is not delegation; see [T3 Connect](./06_t3-connect.md).
+  guest link (which reads a thread and requires `orchestration:operate` for direct sends).
+  Revoking is not capped by the caller's scopes. See [T3 Connect](./06_t3-connect.md) for why
+  admitting a T3 Connect device is separate from delegation.
 - **Why the default grant includes management scopes.** `terminal:operate` and
   `orchestration:operate` already grant OS-user execution (which can invoke `t3 auth session issue`),
   so withholding access or relay management from the default grant would not be a real boundary.
@@ -49,7 +50,14 @@ model.
   issues HMAC tokens bound to one share in the thread projection—never `SessionStore` rows—so no
   RPC, WebSocket, or MCP route can accept one. Closing, replacing, or archiving the share revokes
   every token. Guest routes also require T3 Connect to still serve the link's hostname (never rely
-  on the request `Host` header alone).
+  on the request `Host` header alone). Direct send is a property of the owner's share. The
+  orchestrator checks it and commits the attributed turn together with the guest message.
+  Reusable links issue each visitor a signed guest identity. Display names can repeat. The
+  guest stream must omit the owner's share record in snapshots and events because it includes
+  other guests' pending messages. Only the guest-specific view carries those requests.
+  A saved guest thread uses an account bookmark plus a separate key derived by the relay for
+  that account, hostname and share. Neither alone can resume a guest session. The app exchanges
+  them for a single-use ticket so the guest site can set its own cookie in an isolated window.
 - **MCP clients (`mcp-client`) are a separate audience.** Outside agents authenticate on `/mcp` via
   PKCE OAuth ([McpOAuth](../../apps/server/src/auth/McpOAuth.ts)), with stateless client
   registration so unauthenticated callers cannot grow server state. Users grant read-only access or

@@ -1,4 +1,5 @@
 import {
+  GuestAppLink,
   GUEST_MESSAGE_MAX_LENGTH,
   GUEST_HISTORY_ROUTE,
   GUEST_NAME_MAX_LENGTH,
@@ -13,6 +14,7 @@ import {
   type ThreadGuestMessage,
   type ThreadGuestMessageStatus,
 } from "@t3tools/contracts";
+import { buildGuestAppLink } from "@t3tools/shared/remote";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
@@ -69,8 +71,9 @@ import {
 import { guestTurnItemSource } from "./guestTurnItemSource";
 
 interface GuestEntry {
-  /** Unspent invite from the URL hash, if this load came from a link. */
+  /** Invite from the URL hash, if this load came from a link. */
   readonly credential: string | null;
+  readonly resume?: () => Promise<boolean>;
   readonly shareId: string | null;
 }
 
@@ -111,6 +114,8 @@ function takeGuestEntry(): GuestEntry {
     try {
       credential = decodeURIComponent(window.location.hash.slice(1)).trim();
     } catch {}
+    const ticket = credential.startsWith("resume=") ? credential.slice(7) : null;
+    if (ticket !== null) credential = "";
     const shareId =
       credential !== ""
         ? inviteShareId(credential)
@@ -123,7 +128,24 @@ function takeGuestEntry(): GuestEntry {
         ? window.location.pathname
         : `${window.location.pathname}?${GUEST_SHARE_PARAM}=${encodeURIComponent(shareId)}`,
     );
-    capturedEntry = { credential: credential === "" ? null : credential, shareId };
+    let exchange: Promise<boolean> | undefined;
+    capturedEntry = {
+      credential: credential === "" ? null : credential,
+      shareId,
+      ...(ticket === null
+        ? {}
+        : {
+            resume: () =>
+              (exchange ??= fetch(`${GUEST_ROUTE_PREFIX}/resume`, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({ ticket }),
+              }).then(
+                (response) => response.ok,
+                () => false,
+              )),
+          }),
+    };
   }
   return capturedEntry;
 }
@@ -198,15 +220,19 @@ type GuestAccess = "checking" | "session" | "name" | "none";
 
 export function GuestPage() {
   const gt = useGT();
-  const [{ credential, shareId }] = useState(takeGuestEntry);
-  // A browser that already joined this share goes straight back in, even from the spent link.
+  const [{ credential, shareId, resume }] = useState(takeGuestEntry);
+  // A browser that already joined this share goes straight back in.
   // Sessions are per share, so one for another link never stands in for this one.
   const [access, setAccess] = useState<GuestAccess>(shareId === null ? "none" : "checking");
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- fetches whether this browser already has a guest session and ignores the answer after cleanup
   useEffect(() => {
     if (shareId === null) return;
     let live = true;
-    void fetch(`${GUEST_ROUTE_PREFIX}/session?${GUEST_SHARE_PARAM}=${encodeURIComponent(shareId)}`)
+    void (
+      resume
+        ? resume().then((ok) => ({ ok }))
+        : fetch(`${GUEST_ROUTE_PREFIX}/session?${GUEST_SHARE_PARAM}=${encodeURIComponent(shareId)}`)
+    )
       .then(
         (response): GuestAccess =>
           response.ok ? "session" : credential !== null ? "name" : "none",
@@ -220,7 +246,7 @@ export function GuestPage() {
     return () => {
       live = false;
     };
-  }, [credential, shareId]);
+  }, [credential, shareId, resume]);
   // Pasting another guest link into this tab changes only the hash, which does not reload the
   // page; reload so the new invite is read instead of the one already captured.
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- hashchange listener reloads the page when another guest link is pasted into this tab
@@ -240,7 +266,6 @@ export function GuestPage() {
         <NameForm
           credential={credential}
           onJoined={() => {
-            // The invite is spent; a remount must open the session, not the name form again.
             capturedEntry = { credential: null, shareId };
             setAccess("session");
           }}
@@ -250,7 +275,7 @@ export function GuestPage() {
       ) : (
         <Notice
           title={gt`This link has ended or is not valid`}
-          detail={gt`Ask the owner for a new link. Each link works in one browser.`}
+          detail={gt`Reopen the thread in T3 Code or ask the owner for a new link.`}
         />
       )}
     </div>
@@ -370,7 +395,7 @@ function GuestSession({ shareId }: { readonly shareId: string }) {
   return (
     <Notice
       title={gt`This link has ended or is not valid`}
-      detail={gt`Ask the owner for a new link. Each link works in one browser.`}
+      detail={gt`Reopen the thread in T3 Code or ask the owner for a new link.`}
     />
   );
 }
@@ -431,15 +456,50 @@ function NameForm({
         <T context="verb, join a shared thread">Join</T>
       </Button>
       <p className="text-xs text-muted-foreground">
-        <T>The owner sees your name and approves each message before the agent gets it.</T>
+        <T>The owner sees your name next to your messages.</T>
       </p>
     </form>
   );
 }
 
+const decodeLink = Schema.decodeSync(GuestAppLink);
+
+function AddToApp({ shareId }: { readonly shareId: GuestShareView["shareId"] }) {
+  const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  const gt = useGT();
+  const open = async () => {
+    setState("busy");
+    try {
+      const response = await fetch(
+        `${GUEST_ROUTE_PREFIX}/handoff?share=${encodeURIComponent(shareId)}`,
+        { method: "POST" },
+      );
+      if (!response.ok) {
+        setState("failed");
+        return;
+      }
+      const { code } = await response.json();
+      const link = decodeLink({
+        host: window.location.hostname,
+        shareId,
+        code,
+      });
+      window.location.assign(buildGuestAppLink(link));
+      setState("idle");
+    } catch {
+      setState("failed");
+    }
+  };
+  return (
+    <Button size="sm" variant="outline" disabled={state === "busy"} onClick={() => void open()}>
+      {state === "failed" ? gt`Try again` : gt`Add to T3 Code`}
+    </Button>
+  );
+}
+
 /** The owner's timeline, read-only, with the guest's own messages and composer below it. */
 function GuestThread({
-  view: { shareId, title, expiresAt, messages, model },
+  view: { shareId, title, expiresAt, messages, model, directSend },
   projection,
   awaitingRowIds,
   historyControls,
@@ -468,7 +528,8 @@ function GuestThread({
         <h1 className="min-w-0 flex-1 truncate text-sm font-medium" dir={textDirection(title)}>
           {title}
         </h1>
-        <ExpiryLabel expiresAt={expiresAt} />
+        {expiresAt !== null ? <ExpiryLabel expiresAt={expiresAt} /> : null}
+        {capturedEntry?.resume === undefined ? <AddToApp shareId={shareId} /> : null}
       </header>
       <HostImageUrlContext value={hostImageUrl}>
         <ReadOnlyThreadTimeline
@@ -496,7 +557,12 @@ function GuestThread({
         >
           {({ scrollToEnd }) => (
             <div className={cn(LANE, "shrink-0 pb-4")}>
-              <GuestComposer shareId={shareId} model={model} onSent={scrollToEnd} />
+              <GuestComposer
+                directSend={directSend === true}
+                shareId={shareId}
+                model={model}
+                onSent={scrollToEnd}
+              />
             </div>
           )}
         </ReadOnlyThreadTimeline>
@@ -610,11 +676,13 @@ function StagedImage({ file }: { readonly file: File }) {
 }
 
 function GuestComposer({
+  directSend,
   shareId,
   model,
   onSent,
 }: {
   readonly shareId: GuestShareView["shareId"];
+  readonly directSend: boolean;
   readonly model: GuestThreadModel;
   /** The guest's own message comes into view even if they had scrolled up, as the owner's does. */
   readonly onSent: () => void;
@@ -782,7 +850,11 @@ function GuestComposer({
           </p>
         ) : (
           <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
-            <T>The owner approves each message</T>
+            {directSend ? (
+              <T>Sent directly to the agent</T>
+            ) : (
+              <T>The owner approves each message</T>
+            )}
           </p>
         )}
         <button

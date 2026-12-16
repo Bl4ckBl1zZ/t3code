@@ -15,6 +15,7 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
 } from "./baseSchemas.ts";
+import { GuestAppTarget } from "./guestShare.ts";
 import { ExecutionEnvironmentDescriptor } from "./environment.ts";
 import {
   RelayVoiceInputErrorCode,
@@ -1218,6 +1219,12 @@ const RelayClientGroup = HttpApiGroup.make("client")
         OpenApi.Description,
         "Deletes the provisioned Cloudflare tunnel while keeping the environment link and its hostname reservation, so a later link re-provisions the tunnel under the same URL. Environments call this when they shut down; Cloudflare bills per provisioned tunnel, so idle tunnels should not outlive their environment.",
       ),
+    HttpApiEndpoint.post("guestAccountKey", "/v1/client/guest-account-key", {
+      headers: RelayBearerRequestHeaders,
+      payload: GuestAppTarget,
+      success: Schema.Struct({ accountKey: TrimmedNonEmptyString }),
+      error: RelayAuthAndInternalErrors,
+    }).annotate(OpenApi.Summary, "Derive a key for one account and guest link"),
     HttpApiEndpoint.get("listHostRequests", "/v1/client/host-requests", {
       headers: RelayBearerRequestHeaders,
       success: RelayListHostRequestsResponse,

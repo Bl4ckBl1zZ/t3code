@@ -11,14 +11,15 @@ import {
 } from "./baseSchemas.ts";
 
 /**
- * A guest share lets one unauthenticated browser watch a thread over T3 Connect and propose
- * messages the owner must send or dismiss. The thread projection holds this public state; the
+ * A guest share lets guests watch a thread over T3 Connect and send
+ * messages directly or for review. The thread projection holds this public state; the
  * credentials are derived from the share id with a server key and never stored.
  */
-export const GUEST_SHARE_TTL_MS = 24 * 60 * 60 * 1000;
 export const GUEST_MESSAGE_MAX_LENGTH = 4_000;
 export const GUEST_NAME_MAX_LENGTH = 40;
 export const GUEST_PENDING_MESSAGE_LIMIT = 3;
+/** Bound the thread projection even when guests join with fresh sessions. */
+export const GUEST_SHARE_PENDING_MESSAGE_LIMIT = 20;
 /** Resolved messages kept so the guest can see what happened to what they sent. */
 export const GUEST_RESOLVED_MESSAGE_LIMIT = 20;
 /** Files a guest can attach to one message, and their total size. */
@@ -30,8 +31,15 @@ export const GUEST_PENDING_ATTACHMENT_BYTES_LIMIT = 20 * 1024 * 1024;
 export const ThreadGuestMessageStatus = Schema.Literals(["pending", "sent", "dismissed"]);
 export type ThreadGuestMessageStatus = typeof ThreadGuestMessageStatus.Type;
 
+export const GuestAuthor = Schema.Struct({
+  id: Schema.String.check(Schema.isUUID()),
+  name: TrimmedNonEmptyString.check(Schema.isMaxLength(GUEST_NAME_MAX_LENGTH)),
+});
+export type GuestAuthor = typeof GuestAuthor.Type;
+
 export const ThreadGuestMessage = Schema.Struct({
   id: GuestMessageId,
+  author: Schema.optional(GuestAuthor),
   text: Schema.String,
   status: ThreadGuestMessageStatus,
   submittedAt: IsoDateTime,
@@ -44,9 +52,10 @@ export const ThreadGuestShare = Schema.Struct({
   id: GuestShareId,
   /** The T3 Connect tunnel hostname the link points at. Guest routes require it to still serve. */
   host: TrimmedNonEmptyString,
+  directSend: Schema.optional(Schema.Boolean),
   createdAt: IsoDateTime,
-  expiresAt: IsoDateTime,
-  /** Set once, when the guest redeems the link. */
+  /** Legacy one-time invitations retain their original deadline and single guest. */
+  expiresAt: Schema.NullOr(IsoDateTime),
   guestName: Schema.NullOr(TrimmedNonEmptyString),
   messages: Schema.Array(ThreadGuestMessage),
 });
@@ -55,7 +64,11 @@ export type ThreadGuestShare = typeof ThreadGuestShare.Type;
 export const pendingGuestMessageCount = (share: ThreadGuestShare | null | undefined): number =>
   share?.messages.filter((message) => message.status === "pending").length ?? 0;
 
-export const GuestShareCreateInput = Schema.Struct({ threadId: ThreadId });
+export const GuestShareCreateInput = Schema.Struct({
+  threadId: ThreadId,
+  existingShareId: Schema.optional(GuestShareId),
+  directSend: Schema.optional(Schema.Boolean),
+});
 export type GuestShareCreateInput = typeof GuestShareCreateInput.Type;
 
 export const GuestShareCreateResult = Schema.Struct({
@@ -115,6 +128,41 @@ export const GuestSubmitRequest = Schema.Struct({
   text: TrimmedString.check(Schema.isMaxLength(GUEST_MESSAGE_MAX_LENGTH)),
 });
 export type GuestSubmitRequest = typeof GuestSubmitRequest.Type;
+
+const GuestTransferCode = Schema.String.check(Schema.isPattern(/^[a-zA-Z0-9_-]{43}$/));
+export const GuestAppTarget = Schema.Struct({
+  host: Schema.String.check(
+    Schema.isMaxLength(253),
+    Schema.isPattern(/^(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}$/),
+  ),
+  shareId: GuestShareId.check(Schema.isPattern(/^[a-zA-Z0-9_-]{22}$/)),
+});
+export const GuestAppLink = Schema.Struct({ ...GuestAppTarget.fields, code: GuestTransferCode });
+export type GuestAppLink = typeof GuestAppLink.Type;
+
+export const GuestBookmark = Schema.Struct({
+  ...GuestAppTarget.fields,
+  bookmark: GuestTransferCode,
+  title: Schema.String.check(Schema.isMaxLength(100)),
+  expiresAt: Schema.NullOr(IsoDateTime),
+  author: Schema.optional(GuestAuthor),
+});
+export type GuestBookmark = typeof GuestBookmark.Type;
+
+export const GuestAppRequest = Schema.Struct({
+  shareId: GuestShareId,
+  accountKey: Schema.String.check(Schema.isPattern(/^[a-zA-Z0-9_-]{86}$/)),
+  access: Schema.Union([
+    Schema.Struct({ code: GuestTransferCode }),
+    Schema.Struct({ bookmark: GuestTransferCode, author: Schema.optional(GuestAuthor) }),
+  ]),
+});
+export type GuestAppRequest = typeof GuestAppRequest.Type;
+export const GuestAppResponse = Schema.Struct({
+  saved: GuestBookmark,
+  ticket: GuestTransferCode,
+});
+export const GuestResumeRequest = Schema.Struct({ ticket: GuestTransferCode });
 
 export const GUEST_ROUTE_PREFIX = "/api/guest";
 /** The guest page and guest routes name the share they mean with this query parameter. */

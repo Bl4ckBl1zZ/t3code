@@ -1,3 +1,5 @@
+import { GuestAppLink } from "@t3tools/contracts";
+import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { parseUrl } from "./url.ts";
@@ -188,6 +190,31 @@ export const readHostedPairingRequest = (url: URL): HostedPairingRequest | null 
     label,
   };
 };
+
+const decodeGuestLink = Schema.decodeUnknownOption(GuestAppLink);
+
+export function readGuestAppLink(value: string): GuestAppLink | null {
+  const url = parseUrl(value);
+  if (
+    !url ||
+    !APP_LINK_PROTOCOL.test(url.protocol) ||
+    url.host !== "guest" ||
+    url.username ||
+    url.password ||
+    (url.pathname !== "" && url.pathname !== "/")
+  )
+    return null;
+  return Option.getOrNull(
+    decodeGuestLink({
+      host: url.searchParams.get("host"),
+      shareId: url.searchParams.get("share"),
+      code: url.hash.slice(1),
+    }),
+  );
+}
+
+export const buildGuestAppLink = ({ host, shareId, code }: GuestAppLink) =>
+  `t3code://guest?host=${encodeURIComponent(host)}&share=${encodeURIComponent(shareId)}#${code}`;
 
 /** Wraps a pairing URL in the `t3code://pair` link that desktop opens and mobile scans. */
 export const buildPairingAppLink = (pairingUrl: string): string =>

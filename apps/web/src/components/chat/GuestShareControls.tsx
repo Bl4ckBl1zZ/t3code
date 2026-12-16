@@ -34,6 +34,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from "../ui/dialog";
+import { Switch } from "../ui/switch";
 import { Input } from "../ui/input";
 import { useAssetUrls } from "~/assets/assetUrls";
 import { type ChatFileAttachment, isImageAttachment } from "../../types";
@@ -60,7 +61,7 @@ export function GuestShareDialogHost() {
 type CreateState =
   | { readonly status: "idle" }
   | { readonly status: "creating" }
-  | { readonly status: "created"; readonly url: string }
+  | { readonly status: "created"; readonly url: string; readonly directSend: boolean }
   | { readonly status: "failed"; readonly message: string };
 
 function GuestShareDialog({
@@ -71,7 +72,13 @@ function GuestShareDialog({
   readonly onClose: () => void;
 }) {
   const gt = useGT();
-  const activeShare = useThreadGuestShare(threadRef);
+  const canOperate = useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope);
+  const [direct, setDirect] = useState(false);
+  const thread = useQuietThreadProjection(threadRef);
+  const activeShare = thread?.projection.thread.guestShare ?? null;
+  const [replacing, setReplacing] = useState(false);
+  const current = !replacing && activeShare?.expiresAt === null ? activeShare : null;
+  const directSend = current ? Boolean(current.directSend) : canOperate && direct;
   const canCreate = useAtomValue(
     serverEnvironment.createGuestShare.permissionAtom(threadRef.environmentId),
   );
@@ -91,10 +98,18 @@ function GuestShareDialog({
     setState({ status: "creating" });
     const result = await createGuestShare({
       environmentId: threadRef.environmentId,
-      input: { threadId: threadRef.threadId },
+      input: {
+        threadId: threadRef.threadId,
+        directSend,
+        ...(current ? { existingShareId: current.id } : {}),
+      },
     });
     if (result._tag === "Success") {
-      setState({ status: "created", url: result.value.url });
+      setState({
+        status: "created",
+        url: result.value.url,
+        directSend: result.value.share.directSend === true,
+      });
       return;
     }
     if (isAtomCommandInterrupted(result)) {
@@ -123,11 +138,29 @@ function GuestShareDialog({
           <DialogDescription>
             <T>
               The guest sees the thread as you do, including command output and the agent&apos;s
-              reasoning. Each message they send waits for you.
+              reasoning.
             </T>
           </DialogDescription>
         </DialogHeader>
         <DialogPanel>
+          {!current && canOperate && state.status !== "created" ? (
+            <label className="mb-3 flex items-center justify-between gap-4 text-sm font-medium">
+              <T>Allow direct messages to the agent</T>
+              <Switch
+                checked={directSend}
+                onCheckedChange={setDirect}
+                disabled={state.status === "creating"}
+              />
+            </label>
+          ) : null}
+          <p className="mb-3 text-sm text-muted-foreground">
+            {(state.status === "created" ? state.directSend : directSend)
+              ? gt`Only share with someone you trust. Messages and files go straight to the agent with this thread’s permissions.`
+              : gt`You approve each message before it reaches the agent.`}
+          </p>
+          <p className="mb-3 text-sm text-muted-foreground">
+            <T>Anyone with this link can join until you stop sharing.</T>
+          </p>
           {state.status === "created" ? (
             <div className="flex items-center gap-2">
               <Input
@@ -141,13 +174,9 @@ function GuestShareDialog({
                 {isCopied ? gt`Copied` : gt({ context: "verb, copy the link" })`Copy`}
               </Button>
             </div>
-          ) : (
-            <p className="text-muted-foreground text-sm">
-              {activeShare !== null
-                ? gt`A new link ends the current one.`
-                : gt`The link works once and expires in 24 hours.`}
-            </p>
-          )}
+          ) : activeShare && !current ? (
+            <p className="text-muted-foreground text-sm">{gt`A new link ends the current one.`}</p>
+          ) : null}
           {state.status === "failed" ? (
             <p role="alert" className="text-destructive text-xs">
               {state.message}
@@ -169,12 +198,31 @@ function GuestShareDialog({
               >
                 <T>Cancel</T>
               </Button>
+              {current ? (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={state.status === "creating" || !canCreate}
+                  onClick={() => setReplacing(true)}
+                >
+                  <T>Create new link</T>
+                </Button>
+              ) : null}
               <Button
                 size="sm"
                 onClick={() => void create()}
-                disabled={!canCreate || state.status === "creating"}
+                disabled={
+                  !thread ||
+                  !canCreate ||
+                  (directSend && !canOperate) ||
+                  state.status === "creating"
+                }
               >
-                {state.status === "creating" ? gt`Creating...` : gt`Create link`}
+                {state.status === "creating"
+                  ? gt`Creating...`
+                  : current
+                    ? gt`Show current link`
+                    : gt`Create link`}
               </Button>
             </>
           )}
@@ -217,7 +265,7 @@ export function GuestShareIndicator({ threadRef }: { readonly threadRef: ScopedT
 
 function GuestShareStatus({ share }: { readonly share: ThreadGuestShare }) {
   const gt = useGT();
-  const expired = useDeadlinePassed(Date.parse(share.expiresAt));
+  const expired = useDeadlinePassed(share.expiresAt === null ? null : Date.parse(share.expiresAt));
   // The share stays on the thread after it expires, until the owner clears it.
   if (expired) {
     return (
@@ -231,6 +279,12 @@ function GuestShareStatus({ share }: { readonly share: ThreadGuestShare }) {
       {share.guestName !== null
         ? gt`${{ guestName: share.guestName }} is a guest`
         : gt`Guest link active`}
+      {share.directSend ? (
+        <>
+          {" "}
+          · <T>Direct send</T>
+        </>
+      ) : null}
     </span>
   );
 }
@@ -269,7 +323,6 @@ export function GuestPendingMessages({
     }),
   );
   if (share === null || pending.length === 0) return null;
-  const guestName = share.guestName ?? gt`Guest`;
   const openImage = (attachment: ChatAttachment) => {
     const preview = buildExpandedImagePreview(
       images.map((image) => ({ ...image, previewUrl: imageUrlById.get(image.id) ?? "" })),
@@ -304,6 +357,7 @@ export function GuestPendingMessages({
       aria-live="polite"
     >
       {pending.map((message) => {
+        const guestName = message.author?.name ?? share.guestName ?? gt`Guest`;
         const busy = busyIds.has(message.id);
         return (
           <li key={message.id} className="flex flex-col items-end gap-1">

@@ -1,6 +1,6 @@
 # Guest links
 
-Share a single thread with a teammate in their browser—no account required. Guests see messages and agent activity stream live, and any message they send waits for your approval before running.
+Share a live thread with multiple guests. Anyone with the link can join in a browser without an account. You choose whether to review their messages or let them send directly to the agent.
 
 ## Prerequisites and sharing
 
@@ -8,13 +8,23 @@ Share a single thread with a teammate in their browser—no account required. Gu
 - Link the host to [T3 Connect](./remote-access.md) and keep it online while the guest uses the link.
 
 1. Open the thread's menu (or command palette / mobile long-press) and choose **Share with guest**.
-2. Send the copied link to one person (works in one browser and expires after 24 hours).
-3. Guest messages appear at the end of the thread (**Request** in the sidebar). Choose **Send** to run as a normal turn (in the thread's current permission mode—review text and files first) or **Dismiss**.
+2. Leave **Allow direct messages to the agent** off to review each message. Turn it on only if you trust everyone with the link. Their messages and attachments can start work using your provider account and the thread’s current permissions, including Full access if enabled.
+3. Choose **Create link** and send the same link to each guest. It has no time limit. To invite more people later, open **Share with guest → Show current link**.
+4. With review on, choose **Send** or **Dismiss** for each request at the end of the thread. With direct send on, messages run immediately or queue behind the current turn. Each guest chooses a display name. Everyone sees the name on sent messages. Only the sender and owner see pending requests.
 
-Choose **Stop sharing** anytime to revoke immediately. Archiving the thread, generating a new link, or unlinking T3 Connect also ends the link.
+**Stop sharing** revokes access for everyone, including guests who saved the thread. Archiving the thread also ends the link. To change permissions or limit who can return, choose **Create new link** and send it only to the people you want to keep. This replaces the previous link.
+
+Older one-time invitations still expire after 24 hours. Create a new link to switch to reusable access.
+
+## Save a thread shared with you
+
+Join in your browser and choose **Add to T3 Code**. Sign in if prompted and confirm the host in the app. The thread appears under **Shared with me** in the desktop and web sidebar. On iOS, open **T3 Account → T3 Connect**. You can reopen or remove it there.
+
+Saving a thread stores its title, your guest identity and a shortcut in your account. The owner can still end access. Removing the shortcut leaves the original browser session open.
 
 ## What guests can see and attach
 
 - **Visible**: Thread messages, files, agent replies, images, reasoning, plans, questions, and command output. Anything the agent printed is visible—only share threads you're comfortable exposing.
 - **Restricted**: No diffs, file browser, model switching, forking, reverting, or answering approvals/questions.
+- **Review limits**: Up to three requests per guest and 20 across the thread can wait for approval.
 - **Attachments**: Up to 4 files (10 MB total) per message (PNG, JPEG, GIF, WebP images + other files), up to 20 MB total across pending unapproved messages. Dismissing or ending the link deletes pending files.

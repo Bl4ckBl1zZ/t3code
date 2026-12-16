@@ -72,7 +72,7 @@ export function ThreadGuestShareBar(props: {
   const expiresAt = share?.expiresAt;
 
   useEffect(() => {
-    if (expiresAt === undefined) return;
+    if (!expiresAt) return;
     const timer = setTimeout(
       () => setExpiredAt(expiresAt),
       Math.max(0, Date.parse(expiresAt) - Date.now()),
@@ -87,7 +87,7 @@ export function ThreadGuestShareBar(props: {
     if (disabled) return;
     const confirmed = await confirm({
       title: m(msg("Stop sharing?")),
-      message: m(msg("The guest loses access and the link stops working.")),
+      message: m(msg("All guests lose access and the link stops working.")),
       confirmText: m(msg("Stop sharing")),
       destructive: true,
     });
@@ -122,11 +122,14 @@ export function ThreadGuestShareBar(props: {
         iosRenderer="label"
         layout={{ flex: 1, minWidth: 0 }}
       >
-        {expiredAt === share.expiresAt
+        {share.expiresAt !== null && expiredAt === share.expiresAt
           ? m(msg("Guest link expired"))
           : share.guestName === null
             ? m(msg("Guest link active"))
             : m(msg`${{ guestName: share.guestName }} is a guest`)}
+        {share.directSend && (share.expiresAt === null || expiredAt !== share.expiresAt)
+          ? ` · ${m(msg("Direct send"))}`
+          : ""}
       </Text>
       <Button
         label={m(msg("Stop sharing"))}

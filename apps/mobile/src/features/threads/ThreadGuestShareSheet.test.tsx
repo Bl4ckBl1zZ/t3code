@@ -33,6 +33,8 @@ vi.mock("@effect/atom-react", () => ({
         ? { projection: { thread: { updatedAt: DateTime.makeUnsafe(created.updatedAt) } } }
         : atom.value,
 }));
+vi.mock("../../state/session", () => ({ useEnvironmentScope: () => true }));
+vi.mock("../../components/ui/ThemedSwitch", () => ({ ThemedSwitch: () => null }));
 vi.mock("../../state/server", () => ({
   serverEnvironment: { createGuestShare: { permissionAtom: () => ({ value: true }) } },
   environmentServerConfigsAtom: {},

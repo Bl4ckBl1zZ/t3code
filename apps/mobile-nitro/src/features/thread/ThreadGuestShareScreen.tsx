@@ -5,6 +5,7 @@ import {
   runAtomCommand,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope } from "@t3tools/contracts";
 import type { EnvironmentId, ScopedThreadRef, ThreadGuestShare } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-i18n";
@@ -15,7 +16,8 @@ import { Text, View } from "nitro-ui-renderer";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { serverEnvironment } from "../../state/server.ts";
+import { Switch } from "../settings/controls.tsx";
+import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
 import { environmentServerConfigsAtom } from "../../state/threadList.ts";
 import { environmentThreadDetails } from "../../state/threads.ts";
 import { Button } from "../../ui/Button.tsx";
@@ -57,7 +59,7 @@ function useDeadlinePassed(deadlineMs: number | null): boolean {
   return deadlineMs !== null && deadlineMs <= now;
 }
 
-/** apps/mobile's ThreadGuestShareSheet: a one-time guest link for the thread. */
+/** apps/mobile's ThreadGuestShareSheet: a guest link for the thread. */
 export function ThreadGuestShareScreen() {
   const theme = useTheme();
   const m = useMessages();
@@ -73,11 +75,16 @@ export function ThreadGuestShareScreen() {
   const threadLoadError = useAtomValue(environmentThreadDetails.errorAtom(threadRef));
   const guestShare = thread?.projection.thread.guestShare ?? null;
   const shareExpired = useDeadlinePassed(
-    guestShare === null ? null : Date.parse(guestShare.expiresAt),
+    guestShare?.expiresAt ? Date.parse(guestShare.expiresAt) : null,
   );
   const activeShare = shareExpired ? null : guestShare;
   const hasPendingMessages =
     guestShare?.messages.some((message) => message.status === "pending") ?? false;
+  const canOperate = useEnvironmentScope(environmentId, AuthOrchestrationOperateScope);
+  const [direct, setDirect] = useState(false);
+  const [replacing, setReplacing] = useState(false);
+  const current = !replacing && activeShare?.expiresAt === null ? activeShare : null;
+  const directSend = current ? Boolean(current.directSend) : canOperate && direct;
   const canCreate = useAtomValue(serverEnvironment.createGuestShare.permissionAtom(environmentId));
   const [state, setState] = useState<CreateState>({ status: "idle" });
   const [copiedAt, setCopiedAt] = useState<number | null>(null);
@@ -87,7 +94,7 @@ export function ThreadGuestShareScreen() {
   const threadLoaded = thread !== null;
 
   const create = async () => {
-    if (hasPendingMessages) {
+    if (hasPendingMessages && !current) {
       void showAlert(m(msg("Guest messages are waiting")), m(PENDING_MESSAGES_NOTICE));
       return;
     }
@@ -95,7 +102,10 @@ export function ThreadGuestShareScreen() {
     const result = await runAtomCommand(
       appAtomRegistry,
       serverEnvironment.createGuestShare,
-      { environmentId, input: { threadId } },
+      {
+        environmentId,
+        input: { threadId, directSend, ...(current ? { existingShareId: current.id } : {}) },
+      },
       { reportFailure: false },
     );
     if (result._tag === "Success") {
@@ -114,9 +124,8 @@ export function ThreadGuestShareScreen() {
   };
 
   const createdExpired = useDeadlinePassed(
-    state.status === "created" ? Date.parse(state.share.expiresAt) : null,
+    state.status === "created" && state.share.expiresAt ? Date.parse(state.share.expiresAt) : null,
   );
-  // A link stays shown until the thread moves on past it, or a guest redeems it.
   const createdLink =
     state.status === "created" &&
     !createdExpired &&
@@ -124,7 +133,8 @@ export function ThreadGuestShareScreen() {
     (thread === null ||
       DateTime.toEpochMillis(thread.projection.thread.updatedAt) <
         Date.parse(state.share.createdAt) ||
-      (activeShare?.id === state.share.id && activeShare.guestName === null))
+      (activeShare?.id === state.share.id &&
+        (activeShare.expiresAt === null || activeShare.guestName === null)))
       ? state
       : null;
 
@@ -147,7 +157,7 @@ export function ThreadGuestShareScreen() {
                 </Text>
               </View>
               <Text fontSize={12} color={theme.muted} layout={{ paddingLeft: 4 }}>
-                {m(msg("Send it to one person. It works once and expires in 24 hours."))}
+                {m(msg("Anyone with this link can join until you stop sharing."))}
               </Text>
             </View>
             <View key="actions" layout={{ flexDirection: "row", gap: 12 }}>
@@ -191,11 +201,28 @@ export function ThreadGuestShareScreen() {
               <Text fontSize={14} color={theme.secondary} numberOfLines={0} layout={{ flex: 1 }}>
                 {m(
                   msg(
-                    "The guest sees the thread as you do, including command output and the agent's reasoning. Each message they send waits for you.",
+                    "The guest sees the thread as you do, including command output and the agent's reasoning.",
                   ),
                 )}
               </Text>
             </View>
+            {!current && canOperate ? (
+              <View key="mode" layout={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
+                <Text fontSize={15} color={theme.foreground} layout={{ flex: 1 }} numberOfLines={0}>
+                  {m(msg("Allow direct messages to the agent"))}
+                </Text>
+                <Switch value={directSend} disabled={creating} onChange={setDirect} />
+              </View>
+            ) : null}
+            <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
+              {directSend
+                ? m(
+                    msg(
+                      "Only share with someone you trust. Messages and files go straight to the agent with this thread’s permissions.",
+                    ),
+                  )
+                : m(msg("You approve each message before it reaches the agent."))}
+            </Text>
             <View key="status" layout={{ gap: 6 }}>
               <Text
                 fontSize={14}
@@ -206,15 +233,15 @@ export function ThreadGuestShareScreen() {
                   ? threadDeleted
                     ? m(msg("This thread was deleted."))
                     : (threadLoadError ?? m(msg("Checking for an active link…")))
-                  : activeShare !== null
+                  : !current && activeShare !== null
                     ? activeShare.guestName !== null
                       ? m(
                           msg`${{ name: activeShare.guestName }} is a guest. A new link ends their access.`,
                         )
                       : m(msg("A guest link is active. A new link ends the current one."))
-                    : m(msg("The link works once and expires in 24 hours."))}
+                    : m(msg("Anyone with this link can join until you stop sharing."))}
               </Text>
-              {hasPendingMessages ? (
+              {hasPendingMessages && !current ? (
                 <Text fontSize={14} color={theme.muted} numberOfLines={0}>
                   {m(PENDING_MESSAGES_NOTICE)}
                 </Text>
@@ -225,6 +252,15 @@ export function ThreadGuestShareScreen() {
                 </Text>
               ) : null}
             </View>
+            {current ? (
+              <Button
+                key="replace"
+                label={m(msg("Create new link"))}
+                fullWidth
+                disabled={creating || !canCreate}
+                onPress={() => setReplacing(true)}
+              />
+            ) : null}
             <Button
               key="create"
               label={
@@ -232,13 +268,21 @@ export function ThreadGuestShareScreen() {
                   ? m(msg("Creating link…"))
                   : state.status === "failed"
                     ? m(msg("Try again"))
-                    : activeShare !== null
-                      ? m(msg("Create new link"))
-                      : m(msg("Create link"))
+                    : current
+                      ? m(msg("Show current link"))
+                      : activeShare !== null
+                        ? m(msg("Create new link"))
+                        : m(msg("Create link"))
               }
               tone="primary"
               fullWidth
-              disabled={creating || !canCreate || !threadLoaded || hasPendingMessages}
+              disabled={
+                creating ||
+                !canCreate ||
+                !threadLoaded ||
+                (hasPendingMessages && !current) ||
+                (directSend && !canOperate)
+              }
               onPress={() => void create()}
             />
           </>

@@ -1,4 +1,5 @@
 import type {
+  GuestAuthor,
   GuestShareView,
   GuestThreadModel,
   OrchestrationV2AppThread,
@@ -24,15 +25,18 @@ export function guestThreadModel(
 export function guestShareView(
   thread: OrchestrationV2AppThread,
   model: GuestThreadModel,
+  author?: GuestAuthor,
 ): GuestShareView | null {
   const share = thread.guestShare;
-  if (!share || share.guestName === null) return null;
+  const guestName = author?.name ?? share?.guestName;
+  if (!share || !guestName) return null;
   return {
     shareId: share.id,
+    ...(share.directSend ? { directSend: true } : {}),
     title: thread.title,
-    guestName: share.guestName,
+    guestName,
     expiresAt: share.expiresAt,
-    messages: share.messages,
+    messages: share.messages.filter((message) => message.author?.id === author?.id),
     model,
   };
 }
