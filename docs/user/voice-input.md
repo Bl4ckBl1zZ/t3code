@@ -39,7 +39,8 @@ The **Model** line downloads the selected model. To pick another, open **Advance
 
 ## Dictate and shortcuts
 
-- Press the microphone button or `mod+shift+d` to start (`Esc` discards; T3 Connect dictation uses `mod+alt+v` and its own clip limit). While you record, the microphone becomes **Stop**: press it or the shortcut again to put the transcript in your draft without sending.
+- You can keep typing, paste text, or mention files in the chat composer while you dictate. Cancelling dictation keeps your edits.
+- Press the microphone button or `mod+shift+d` to start (`Esc` discards; max recording length: **5 minutes**; T3 Connect dictation uses `mod+alt+v` and its own clip limit). While you record, the microphone becomes **Stop**: press it or the shortcut again to put the transcript in your draft without sending.
 - Configure tap vs. hold behavior in **Settings → Voice → Advanced → Dictation shortcut** (**Auto**, **Hold**, or **Toggle**), or remap the chord in [Keybindings](./keybindings.md).
 - Pressing **Send** (or Save/Comment/Submit) while recording finishes transcription and submits automatically.
 
