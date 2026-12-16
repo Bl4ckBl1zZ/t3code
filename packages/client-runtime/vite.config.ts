@@ -6,7 +6,7 @@ export default defineConfig({
     environment: "node",
     // Megabyte-sized string tests take 4-5 s on fork CI runners.
     testTimeout: 15_000,
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "stories/**/*.story.ts", "benchmarks/**/*.test.ts"],
     setupFiles: [
       "../shared/src/testing/i18n.ts",
       "../shared/src/testing/longTempDir.ts",
