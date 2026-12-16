@@ -12,7 +12,6 @@ import { useGT } from "gt-react-native";
 import { useEffect, useRef } from "react";
 import * as Dialog from "../../components/ui/Dialog";
 import { appAtomRegistry } from "../../state/atom-registry";
-import { openAccount } from "../layout/account-presentation";
 import { resolveRelayClerkTokenOptions, resolveCloudPublicConfig } from "./publicConfig";
 
 export function useOpenGuestThread() {
@@ -37,7 +36,7 @@ export function useOpenGuestThread() {
   };
 }
 
-export function GuestAppPrompt() {
+export function GuestAppPrompt({ onSignIn }: { readonly onSignIn: () => void }) {
   const incoming = useAtomValue(incomingGuestLink);
   const { isLoaded, user } = useUser();
   const open = useOpenGuestThread();
@@ -57,13 +56,13 @@ export function GuestAppPrompt() {
       onCancel: clear,
       onConfirm: () => {
         if (!user) {
-          openAccount();
+          onSignIn();
           return;
         }
         clear();
         void open(incoming);
       },
     });
-  }, [incoming, isLoaded, user, open, gt]);
+  }, [incoming, isLoaded, user, open, gt, onSignIn]);
   return null;
 }

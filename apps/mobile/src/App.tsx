@@ -31,7 +31,7 @@ import { incomingGuestLink } from "@t3tools/client-runtime/state/guest-share";
 import { GuestAppPrompt } from "./features/cloud/GuestAppPrompt";
 import { useAuth } from "@clerk/expo";
 import { environmentCatalog } from "./connection/catalog";
-import { AccountSheetHost } from "./features/layout/account-presentation";
+import { AccountSheetHost, openAccount } from "./features/layout/account-presentation";
 import { CloudAuthProvider } from "./features/cloud/CloudAuthProvider";
 import { prepareNativeShowcaseCapture } from "./features/showcase/nativeShowcaseScene";
 import { installShowcaseCapture } from "./features/showcase/ShowcaseCaptureCoordinator";
@@ -369,7 +369,7 @@ export default function App() {
         <AppearancePreferencesProvider>
           <I18nProvider>
             <AppContent />
-            {hasCloudPublicConfig() ? <GuestAppPrompt /> : null}
+            {hasCloudPublicConfig() ? <GuestAppPrompt onSignIn={openAccount} /> : null}
           </I18nProvider>
         </AppearancePreferencesProvider>
       </CloudAuthProvider>
