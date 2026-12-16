@@ -16,6 +16,7 @@ export const REVEAL_WINDOW_CHANNEL = "desktop:reveal-window";
 export const ALLOW_THREAD_POPOUT_CHANNEL = "desktop:allow-thread-popout";
 export const REVEAL_THREAD_POPOUT_CHANNEL = "desktop:reveal-thread-popout";
 export const SNAP_SHOT_EVENT_CHANNEL = "desktop:snap-shot-event";
+export const OPEN_GUEST_CHANNEL = "desktop:open-guest";
 export const WEB_LINK_OPEN_CHANNEL = "desktop:web-link-open";
 export const WEB_LINK_READY_CHANNEL = "desktop:web-link-ready";
 export const QUIT_SHORTCUT_CHANNEL = "desktop:quit-shortcut";

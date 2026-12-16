@@ -14,6 +14,36 @@ import * as Story from "../testkit/story/Story.ts";
 describe("Spec: Auth, Linking, DPoP, and Headless Host Enrollment", () => {
   const story = Story.make({ name: "auth-and-linking" });
 
+  it.effect("derives the same guest key only for the same account, host and share", () =>
+    story(
+      Story.expect("guest key scope", (state) =>
+        Effect.gen(function* () {
+          const get = (user: string, host = "guest.t3.test", shareId = "g".repeat(22)) =>
+            state
+              .http("POST", "/v1/client/guest-account-key", {
+                headers: {
+                  "content-type": "application/json",
+                  authorization: `Bearer ${state.ensureUser(Story.User.ref(user)).sessionToken}`,
+                },
+                body: JSON.stringify({ host, shareId }),
+              })
+              .pipe(
+                Effect.map((response) => {
+                  expect(response.status).toBe(200);
+                  return (response.body as { accountKey: string }).accountKey;
+                }),
+              );
+          const key = yield* get("user_alice");
+          expect(key).toMatch(/^[a-zA-Z0-9_-]{86}$/);
+          expect(yield* get("user_alice")).toBe(key);
+          expect(yield* get("user_bob")).not.toBe(key);
+          expect(yield* get("user_alice", "other.t3.test")).not.toBe(key);
+          expect(yield* get("user_alice", "guest.t3.test", "b".repeat(22))).not.toBe(key);
+        }),
+      ),
+    ),
+  );
+
   it.effect(
     "authenticates via session JWT or OAuth fallback and surfaces Cloudflare pauses with Retry-After",
     () => {

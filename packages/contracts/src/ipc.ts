@@ -1287,6 +1287,7 @@ export interface DesktopBridge {
     addToPath: () => Promise<DesktopCliCommandState>;
   };
   webLinks: {
+    openGuest?: (input: { host: string; shareId: string; ticket: string }) => Promise<boolean>;
     setReady: (ready: boolean) => Promise<void>;
     onOpen: (listener: (url: string) => void) => () => void;
   };

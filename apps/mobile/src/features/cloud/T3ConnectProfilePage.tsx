@@ -1,3 +1,7 @@
+import { useNowMinuteMs } from "../../lib/clock";
+import { useUser } from "@clerk/expo";
+import { guestBookmarks, saveGuestBookmarks } from "@t3tools/client-runtime/state/guest-share";
+import { useOpenGuestThread } from "./GuestAppPrompt";
 import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { findErrorTraceId } from "@t3tools/client-runtime/errors";
@@ -68,6 +72,10 @@ export function T3ConnectProfilePage() {
   const gt = useGT();
   const m = useMessages();
   const locale = useFormattingLocale();
+  const { user } = useUser();
+  const openGuest = useOpenGuestThread();
+  const now = useNowMinuteMs();
+  const bookmarks = user ? guestBookmarks(user.unsafeMetadata, now) : [];
   const environmentsState = useManagedRelayEnvironments();
   const hostRequests = useManagedRelayHostRequests();
   const deregisterEnvironment = useAtomCommand(deregisterManagedRelayEnvironmentCommand, {
@@ -177,6 +185,30 @@ Trace ID: ${{ traceId }}`
       }
     >
       <HostRequestsSection />
+      {bookmarks.length ? <ClerkSectionHeader>{gt`Shared with me`}</ClerkSectionHeader> : null}
+      {bookmarks.map((entry) => (
+        <ClerkButtonRow
+          key={entry.shareId}
+          label={entry.title || entry.host}
+          onPress={() => {
+            void Dialog.choose(entry.host, [
+              { text: gt`Open`, onPress: () => void openGuest(entry) },
+              {
+                text: gt`Remove shared thread`,
+                style: "destructive",
+                onPress: () => {
+                  if (user)
+                    void saveGuestBookmarks(
+                      user,
+                      bookmarks.filter((other) => other !== entry),
+                    ).catch(() => Dialog.alert(gt`Could not remove the shared thread.`));
+                },
+              },
+            ]);
+          }}
+        />
+      ))}
+
       <ClerkSectionHeader>{gt`Registered servers`}</ClerkSectionHeader>
 
       {environmentsState.error ? (

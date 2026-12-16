@@ -77,6 +77,7 @@ import * as EnvironmentLinks from "../environments/EnvironmentLinks.ts";
 import * as HeldHooks from "../hooks/HeldHooks.ts";
 import * as HookInbox from "../hooks/HookInbox.ts";
 import * as LiveActivities from "../agentActivity/LiveActivities.ts";
+import * as CloudMintSigner from "../auth/CloudMintSigner.ts";
 import * as RelayConfiguration from "../Config.ts";
 import * as AgentActivityPublisher from "../agentActivity/AgentActivityPublisher.ts";
 import * as EnvironmentConnector from "../environments/EnvironmentConnector.ts";
@@ -1097,7 +1098,23 @@ export const layerClientApi = HttpApiBuilder.group(
     const t3Chat = yield* T3ChatAccounts.T3ChatAccounts;
     const tunnelLimits = yield* ManagedTunnelLimits.ManagedTunnelLimits;
     const hostRequests = yield* HostRequests.HostRequests;
+    const signer = yield* CloudMintSigner.CloudMintSigner;
     return handlers
+      .handle(
+        "guestAccountKey",
+        Effect.fn("relay.api.client.guestAccountKey")(function* ({ payload }) {
+          const { userId } = yield* RelayClientPrincipal;
+          // Ed25519 signatures are deterministic. Only this share's opaque key leaves the
+          // relay, so a guest host learns neither the account id nor a reusable login.
+          const signed = yield* signer
+            .sign({
+              typ: "t3-guest-bookmark",
+              payload: { sub: userId, host: payload.host, shareId: payload.shareId },
+            })
+            .pipe(Effect.catch(() => relayInternalErrorResponse("internal_error")));
+          return { accountKey: signed.slice(signed.lastIndexOf(".") + 1) };
+        }, mapRelayCommonApiErrors("not_authorized")),
+      )
       .handle(
         "listHostRequests",
         Effect.fn("relay.api.client.listHostRequests")(

@@ -9,7 +9,8 @@ import {
   GUEST_SHARE_PARAM,
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
-  GUEST_SHARE_TTL_MS,
+  GuestAppRequest,
+  GuestResumeRequest,
   GuestRedeemRequest,
   GuestStreamEvent,
   GuestSubmitRequest,
@@ -105,6 +106,57 @@ const readJson = Effect.gen(function* () {
   );
 });
 
+const setGuestCookie = ({ token, shareId }: { token: string; shareId: string }) =>
+  HttpServerResponse.empty({ status: 204, headers: NO_STORE }).pipe(
+    HttpServerResponse.setCookie(guestSessionCookieName(shareId), token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      path: GUEST_ROUTE_PREFIX,
+      maxAge: Duration.days(400),
+    }),
+  );
+
+const handoffRoute = HttpRouter.add(
+  "POST",
+  `${GUEST_ROUTE_PREFIX}/handoff`,
+  Effect.gen(function* () {
+    const request = yield* HttpServerRequest.HttpServerRequest;
+    if (request.headers["sec-fetch-site"] !== "same-origin") return yield* badRequest;
+    const shares = yield* GuestShareService;
+    const code = yield* shares.handoff(yield* sessionToken);
+    return yield* HttpServerResponse.json({ code }, { headers: NO_STORE });
+  }).pipe(Effect.catchTags({ GuestShareAccessError: errorResponse })),
+);
+
+const openAppRoute = HttpRouter.add(
+  "POST",
+  `${GUEST_ROUTE_PREFIX}/app`,
+  Effect.gen(function* () {
+    const body = yield* readJson.pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(GuestAppRequest)),
+      Effect.option,
+    );
+    if (body._tag === "None") return yield* badRequest;
+    const shares = yield* GuestShareService;
+    return yield* HttpServerResponse.json(yield* shares.openApp(body.value), { headers: NO_STORE });
+  }).pipe(Effect.catchTags({ GuestShareAccessError: errorResponse })),
+);
+
+const resumeRoute = HttpRouter.add(
+  "POST",
+  `${GUEST_ROUTE_PREFIX}/resume`,
+  Effect.gen(function* () {
+    const body = yield* readJson.pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(GuestResumeRequest)),
+      Effect.option,
+    );
+    if (body._tag === "None") return yield* badRequest;
+    const shares = yield* GuestShareService;
+    return yield* setGuestCookie(yield* shares.resume(body.value.ticket));
+  }).pipe(Effect.catchTags({ GuestShareAccessError: errorResponse })),
+);
+
 const redeemRoute = HttpRouter.add(
   "POST",
   `${GUEST_ROUTE_PREFIX}/redeem`,
@@ -112,20 +164,12 @@ const redeemRoute = HttpRouter.add(
     const body = yield* readJson.pipe(Effect.flatMap(decodeRedeem), Effect.option);
     if (body._tag === "None") return yield* badRequest;
     const guestShares = yield* GuestShareService;
-    return yield* guestShares.redeem(body.value).pipe(
-      Effect.flatMap(({ token, shareId }) =>
-        HttpServerResponse.empty({ status: 204, headers: NO_STORE }).pipe(
-          HttpServerResponse.setCookie(guestSessionCookieName(shareId), token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: "strict",
-            path: GUEST_ROUTE_PREFIX,
-            maxAge: Duration.millis(GUEST_SHARE_TTL_MS),
-          }),
-        ),
-      ),
-      Effect.catchTags({ GuestShareAccessError: errorResponse }),
-    );
+    return yield* guestShares
+      .redeem(body.value)
+      .pipe(
+        Effect.flatMap(setGuestCookie),
+        Effect.catchTags({ GuestShareAccessError: errorResponse }),
+      );
   }),
 );
 
@@ -363,6 +407,9 @@ const mediaRoute = HttpRouter.add(
 
 export const layer = Layer.mergeAll(
   redeemRoute,
+  handoffRoute,
+  openAppRoute,
+  resumeRoute,
   sessionRoute,
   submitRoute,
   streamRoute,

@@ -4872,6 +4872,29 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         ]);
   };
 
+  const dispatchUserMessage = Effect.fnUntraced(function* (
+    command: Extract<OrchestrationV2Command, { readonly type: "message.dispatch" }>,
+    thread: OrchestrationV2AppThread,
+    events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
+    effects: Ref.Ref<Array<PendingOrchestrationEffectV2>>,
+  ) {
+    const guestSend =
+      command.guestMessageId === undefined
+        ? undefined
+        : yield* emitGuestMessageSent(command, command.guestMessageId, thread, events);
+    const dispatched =
+      guestSend === undefined
+        ? withoutGuestAttribution(command)
+        : {
+            ...command,
+            text: guestSend.text,
+            context: { version: 1 as const, records: [], guest: guestSend.guest },
+          };
+    const cancelUnsettledEffects = yield* dispatchMessage(dispatched, events, effects);
+    yield* recordSubagentFollowup(dispatched, events).pipe(mapDispatchError(command));
+    return cancelUnsettledEffects;
+  });
+
   const dispatchGuestShare = Effect.fn("orchestrationV2.dispatch.guestShare")(function* (
     command: GuestShareCommand,
     events: Ref.Ref<Array<OrchestrationV2DomainEvent>>,
@@ -4902,6 +4925,28 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       });
     }
     if (decided.success === thread) return;
+    // Resolve in the same commit, so no client sees an approval request or can send it twice.
+    if (command.type === "thread.guest-message.submit" && thread.guestShare?.directSend) {
+      yield* refuseNativeSubagentMessage(command);
+      yield* refuseMovedThread(command, thread.handoff);
+      return yield* dispatchUserMessage(
+        {
+          type: "message.dispatch",
+          commandId: command.commandId,
+          threadId: command.threadId,
+          messageId: MessageId.make(command.commandId),
+          guestMessageId: command.guestMessageId,
+          text: "",
+          attachments: command.attachments ?? [],
+          dispatchMode: { type: "queue_after_active" },
+          createdBy: "user",
+          creationSource: "web",
+        },
+        decided.success,
+        events,
+        effects,
+      );
+    }
     yield* emit(
       events,
       command,
@@ -18400,7 +18445,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       case "thread.guest-share.close":
       case "thread.guest-message.submit":
       case "thread.guest-message.dismiss":
-        yield* dispatchGuestShare(command, events, effects);
+        cancelUnsettledEffects = yield* dispatchGuestShare(command, events, effects);
         break;
       case "provider-session.detach":
         yield* dispatchProviderSessionDetach(command, events, effects);
@@ -18411,20 +18456,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       case "message.dispatch": {
         const thread = yield* refuseNativeSubagentMessage(command);
         yield* refuseMovedThread(command, thread.handoff);
-        const guestSend =
-          command.guestMessageId === undefined
-            ? undefined
-            : yield* emitGuestMessageSent(command, command.guestMessageId, thread, events);
-        const dispatched =
-          guestSend === undefined
-            ? withoutGuestAttribution(command)
-            : {
-                ...command,
-                text: guestSend.text,
-                context: { version: 1 as const, records: [], guest: guestSend.guest },
-              };
-        cancelUnsettledEffects = yield* dispatchMessage(dispatched, events, effects);
-        yield* recordSubagentFollowup(dispatched, events).pipe(mapDispatchError(command));
+        cancelUnsettledEffects = yield* dispatchUserMessage(command, thread, events, effects);
         break;
       }
       case "notification.delivery.accept":

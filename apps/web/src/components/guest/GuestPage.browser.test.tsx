@@ -113,7 +113,7 @@ const view: GuestShareView = {
   shareId: GuestShareId.make(SHARE_ID),
   title: "Fix login",
   guestName: "Sam",
-  expiresAt: "2026-10-24T10:00:00.000Z",
+  expiresAt: null,
   messages: [],
   model: { driver: ProviderDriverKind.make("codex"), name: "GPT-5.4", shortName: "5.4" },
 };
@@ -204,6 +204,7 @@ describe("GuestPage", () => {
     await using screen = await render(<GuestPage />, { container });
 
     await expect.element(screen.getByText("All checks pass.")).toBeVisible();
+    await expect.element(screen.getByRole("button", { name: "Add to T3 Code" })).toBeVisible();
     // A finished turn folds its work, as it does for the owner; the command is inside.
     await userEvent.click(screen.getByRole("button", { name: /Worked for/ }));
     await expect.element(screen.getByText("vp run check:changed")).toBeVisible();
@@ -228,11 +229,18 @@ describe("GuestPage", () => {
     using fetchSpy = vi
       .spyOn(window, "fetch")
       .mockImplementation(async () => new Response(null, { status: 204 }));
+    const events = opening([run("run-1", 1, "completed")], items);
     using _stream = vi
       .spyOn(window, "EventSource")
-      .mockImplementation(fakeEventSource(opening([run("run-1", 1, "completed")], items)) as never);
+      .mockImplementation(
+        fakeEventSource([
+          { type: "view", view: { ...view, directSend: true } },
+          ...events.slice(1),
+        ]) as never,
+      );
     await using screen = await render(<GuestPage />);
 
+    await expect.element(screen.getByText("Sent directly to the agent")).toBeVisible();
     await expect.element(screen.getByLabelText("Attach files")).toBeVisible();
     const notes = new File(["hello"], "notes.txt", { type: "text/plain" });
     await userEvent.upload(screen.getByLabelText("Files to attach"), notes);

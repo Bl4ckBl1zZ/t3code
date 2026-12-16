@@ -52,6 +52,15 @@ Deployment and Clerk configuration live in the [Connect setup runbook](../operat
   under a different key until unlinked, resolves endpoints only from its own managed allocations,
   and never follows redirects on health or mint requests.
 
+## Guest bookmarks
+
+The account holds guest thread titles and bookmarks. To reopen one, the client asks the relay
+for an opaque per-share key using its own login. The relay derives the same key on every device
+from a domain-separated deterministic Ed25519 signature. Changing the signing key invalidates
+saved bookmarks. The client sends only the share-specific key and bookmark to the guest host.
+The host checks both and the live share before issuing a guest ticket. A bookmark never adds the
+host to the account’s environments.
+
 ## Link, allocation, and tunnel lifetimes
 
 - CLI authorization, desired exposure, and a running connector have separate lifetimes: linking can

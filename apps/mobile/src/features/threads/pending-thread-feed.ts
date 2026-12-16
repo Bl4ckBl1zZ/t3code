@@ -130,7 +130,7 @@ export function appendGuestPendingMessages(
       type: "guest-pending",
       id: `guest-pending:${message.id}`,
       createdAt: message.submittedAt,
-      guestName,
+      guestName: message.author?.name ?? guestName,
       message,
     })),
   ];

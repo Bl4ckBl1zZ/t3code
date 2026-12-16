@@ -26,9 +26,12 @@ import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { ProjectChipIconRasterizer } from "./native/ProjectChipIconImages";
 import { ThreadArrangementHost } from "./features/threads/ThreadArrangementSheet";
 import * as Dialog from "./components/ui/Dialog";
+import { readGuestAppLink } from "@t3tools/shared/remote";
+import { incomingGuestLink } from "@t3tools/client-runtime/state/guest-share";
+import { GuestAppPrompt } from "./features/cloud/GuestAppPrompt";
 import { useAuth } from "@clerk/expo";
 import { environmentCatalog } from "./connection/catalog";
-import { AccountSheetHost } from "./features/layout/account-presentation";
+import { AccountSheetHost, openAccount } from "./features/layout/account-presentation";
 import { CloudAuthProvider } from "./features/cloud/CloudAuthProvider";
 import { prepareNativeShowcaseCapture } from "./features/showcase/nativeShowcaseScene";
 import { installShowcaseCapture } from "./features/showcase/ShowcaseCaptureCoordinator";
@@ -161,7 +164,12 @@ const appLinking = {
     DEFAULT_HOSTED_APP_URL,
   ],
   config: { initialRouteName: "Home" },
-  filter: (url: string) => shouldHandleAppLink(url, hasCloudPublicConfig()),
+  filter: (url: string) => {
+    const guest = readGuestAppLink(url);
+    if (!guest) return shouldHandleAppLink(url, hasCloudPublicConfig());
+    appAtomRegistry.set(incomingGuestLink, guest);
+    return false;
+  },
   getInitialURL: async () =>
     (await consumeInitialAppURL({
       getInitialURL: () => Linking.getInitialURL(),
@@ -361,6 +369,7 @@ export default function App() {
         <AppearancePreferencesProvider>
           <I18nProvider>
             <AppContent />
+            {hasCloudPublicConfig() ? <GuestAppPrompt onSignIn={openAccount} /> : null}
           </I18nProvider>
         </AppearancePreferencesProvider>
       </CloudAuthProvider>

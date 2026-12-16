@@ -211,6 +211,12 @@ describe("applyGuestStreamEvent", () => {
         },
       ],
     };
+    const direct = apply([
+      { type: "view", view: { ...view, directSend: true } },
+      snapshot(),
+      { type: "view", view: { ...sentView, directSend: true } },
+    ]);
+    expect([...direct.awaitingRowIds]).toEqual([guestMessageId]);
     const opened = apply([{ type: "view", view: sentView }, queuedSnapshot]);
     expect([...opened.awaitingRowIds]).toEqual([guestMessageId]);
     const placed = apply([itemEvent(2, guestMessageRow("u1", guestMessageId))], opened);
