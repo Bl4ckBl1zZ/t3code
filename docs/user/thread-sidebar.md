@@ -14,7 +14,7 @@ Threads don't require a project. Pick **No project** (or press `mod+alt+n` on we
 
 - Deleting a scratch thread deletes its folder while **Delete worktrees with deleted threads** is on, which it is by default ([Storage cleanup](./project-settings.md#storage-cleanup)).
 - Git branch, worktree, and diff controls are hidden (and scratch threads are unavailable if your T3 data directory itself is inside a Git repo).
-- Choose **Turn into project** from the thread menu to promote the folder into a real project in place, then **Initialize Git** if needed.
+- Choose **Turn into project** from the thread menu to make the folder a project in place. To start a repository, choose **Initialize Git** in [Git actions](./source-control.md#show-git-actions).
 
 ### Start in the background and multi-model runs
 
@@ -119,7 +119,7 @@ Merging or closing a PR can settle the thread if you opened it there, checked it
 - **Background work**: When a turn ends while work it started keeps running (a dev server, a monitor, or a subagent), the banner above the composer names it and offers **Stop**. On web/desktop, thread details list it under **Background** with how long each item has run; Claude and Codex commands also show the last line they printed and how long ago, so you can tell a stuck command from a working one. A Claude monitor shows when it gives up waiting. Hover a thread in the sidebar to see what it is still running.
 - **Ports** (web/desktop): Thread details list the dev servers the thread's terminals run under **Ports**, at the address they print (such as `http://localhost:5173/app/`). Select one to open it in the preview, or open it in your browser or copy its address. From another device on the same network, the address points at the environment's machine. A `"previewUrl"` in the project's `t3.json` is pinned at the top for every thread, even while nothing serves it, and can name a remote address such as a staging site.
 - **Running dev servers** (web/desktop): The thread details card lists local servers started by the thread's terminals or Claude agent with their ports. Click one to open it in the browser panel, or **Stop** to end it (macOS/Linux only).
-- **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show/hide rows.
+- **Customize thread details**: Right-click the thread details card or open **Settings → Appearance → Thread details** to show or hide rows. [Git actions](./source-control.md#show-git-actions) is hidden by default on web and desktop.
 
 ## Open a thread beside the one you are in
 
