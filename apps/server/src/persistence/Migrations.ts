@@ -576,7 +576,14 @@ export const runMigrations = Effect.fn("runMigrations")(function* ({
   // The desktop waits past its readiness budget until the finished line follows this one.
   const includesV2 =
     toMigrationInclusive === undefined || toMigrationInclusive >= FIRST_V2_MIGRATION_ID;
-  const forkMigrations = includesV2 ? yield* upgradeForkDatabase(migrationEntries) : [];
+  const forkMigrations = includesV2
+    ? yield* upgradeForkDatabase(
+        migrationEntries.map(
+          ([id, name, load]) =>
+            [id, name, Effect.flatMap(Effect.promise(load), (module) => module.default)] as const,
+        ),
+      )
+    : [];
   const { latest: latestRecordedId, preview } = yield* checkMigrations(toMigrationInclusive);
   if (
     forkMigrations.length > 0 ||

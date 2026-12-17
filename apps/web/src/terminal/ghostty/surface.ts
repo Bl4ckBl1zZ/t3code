@@ -1346,13 +1346,11 @@ export class GhosttyTerminalSurface {
       }
     }
     const copyShortcut = isTerminalCopyShortcut(event);
-    const selection = !copyShortcut
-      ? ""
-      : this.hasSelection()
-        ? this.getSelection()
-        : isTerminalCopyAllShortcut(event)
-          ? this.scrollbackText()
-          : "";
+    const selected = copyShortcut ? this.getSelection() : "";
+    const selection =
+      selected.length > 0 || !copyShortcut || !isTerminalCopyAllShortcut(event)
+        ? selected
+        : this.scrollbackText();
     if (selection.length > 0) {
       // WebKit can omit copy without DOM selection. Ctrl+Shift+C and Ctrl+Insert need synthesized
       // copy events. Without a selection the primed textarea carries the scrollback to onCopyEvent.

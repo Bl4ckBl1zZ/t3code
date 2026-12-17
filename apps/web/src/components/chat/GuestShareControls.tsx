@@ -47,6 +47,7 @@ import { guestShareDialog } from "./guestShareDialogState";
 const NO_THREAD = Atom.make(null);
 const selectGuestShare = (thread: EnvironmentThreadStructure | null) =>
   thread?.projection.thread.guestShare ?? null;
+const selectThreadLoaded = (thread: EnvironmentThreadStructure | null) => thread !== null;
 
 function useThreadGuestShare(threadRef: ScopedThreadRef | null): ThreadGuestShare | null {
   return useAtomValue(
@@ -82,8 +83,11 @@ function GuestShareDialog({
   const gt = useGT();
   const canOperate = useEnvironmentScope(threadRef.environmentId, AuthOrchestrationOperateScope);
   const [direct, setDirect] = useState(false);
-  const thread = useQuietThreadProjection(threadRef);
-  const activeShare = thread?.projection.thread.guestShare ?? null;
+  const threadLoaded = useAtomValue(
+    environmentThreadDetails.quietThreadAtom(threadRef),
+    selectThreadLoaded,
+  );
+  const activeShare = useThreadGuestShare(threadRef);
   const [replacing, setReplacing] = useState(false);
   const current = !replacing && activeShare?.expiresAt === null ? activeShare : null;
   const directSend = current ? Boolean(current.directSend) : canOperate && direct;
@@ -220,7 +224,7 @@ function GuestShareDialog({
                 size="sm"
                 onClick={() => void create()}
                 disabled={
-                  !thread ||
+                  !threadLoaded ||
                   !canCreate ||
                   (directSend && !canOperate) ||
                   state.status === "creating"

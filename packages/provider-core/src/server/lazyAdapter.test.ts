@@ -300,6 +300,7 @@ it.effect(
             generateReviewGuide: () => unsupported("generateReviewGuide"),
             generateTranscriptionPostProcessing: () =>
               unsupported("generateTranscriptionPostProcessing"),
+            generateHandoffSummary: () => unsupported("generateHandoffSummary"),
           } satisfies ProviderTextGeneration;
         }),
       }).pipe(

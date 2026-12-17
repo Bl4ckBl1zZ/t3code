@@ -21,6 +21,7 @@ import * as Persistence from "../platform/persistence.ts";
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
 import type { RpcSession } from "../rpc/session.ts";
 import { createVcsEnvironmentAtoms } from "./vcs.ts";
+import type * as VcsStatuses from "./vcsStatuses.ts";
 
 const TARGET = new PrimaryConnectionTarget({
   environmentId: EnvironmentId.make("environment-1"),
@@ -85,7 +86,9 @@ describe("refreshLocalStatus", () => {
         const runtime = Atom.runtime(
           Layer.succeed(EnvironmentRegistry.EnvironmentRegistry, environmentRegistry),
         ) as unknown as Atom.AtomRuntime<
-          EnvironmentRegistry.EnvironmentRegistry | Persistence.EnvironmentCacheStore,
+          | EnvironmentRegistry.EnvironmentRegistry
+          | Persistence.EnvironmentCacheStore
+          | VcsStatuses.VcsStatuses,
           never
         >;
         const atoms = createVcsEnvironmentAtoms(runtime);

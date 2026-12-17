@@ -2593,14 +2593,22 @@ describe("deleted thread worktrees", () => {
       );
       expect(yield* fixture.fs.exists(folder)).toBe(false);
     }).pipe(Effect.provide(cleanupTestLayer), Effect.scoped),
+  );
 
-  it.effect("inspects a dirty worktree shared by deleted threads once per sweep", () =>
+  // A manual delete discards local changes, so only auto-deleted threads inspect them.
+  it.effect("inspects a dirty worktree shared by auto-deleted threads once per sweep", () =>
     Effect.gen(function* () {
       yield* TestClock.setTime(NOW_MS);
       const fixture = yield* cleanupFixture();
       const owner = parent(fixture.worktree);
       fixture.setThreads([]);
-      fixture.setDeletedThreads([owner, subagent(owner, { deletedAt: at(-DAY_MS) })]);
+      fixture.setDeletedRows(
+        [owner, subagent(owner, { deletedAt: at(-DAY_MS) })].map((thread) => ({
+          payload_json: JSON.stringify(thread),
+          workspaceRoot: fixture.repo,
+          autoDeleted: 1,
+        })),
+      );
       yield* fixture.fs.writeFileString(`${fixture.worktree}/tracked.txt`, "uncommitted\n");
 
       const report = yield* fixture.service.runNow;
