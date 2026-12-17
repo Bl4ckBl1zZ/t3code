@@ -20,6 +20,15 @@ window. It can point to a date or time problem on either device, but it can also
 delayed request. The client uses this category, and the absence of a category from an older relay,
 to decide whether clock skew is confirmed or only one possible cause.
 
+Expired managed tunnels are cleaned up in two steps: the 5-minute cron sweep lists them and
+queues their deletion on `RelayTunnelReleaseQueue`, and the queue consumer deletes them. The
+`relay.managed_endpoint_reaper.sweep` span records how many it enqueued and how long listing took;
+`relay.managed_endpoint_reaper.release_batch` records `deleted`, `failed`, and `rateLimited`. Jobs
+that keep failing land in `RelayTunnelReleaseDeadLetterQueue`. To pause cleanup during an incident,
+set `RELAY_TUNNEL_CLEANUP_MODE=off` and `RELAY_LEGACY_TUNNEL_CLEANUP_MODE=off`, then redeploy the
+relay (see [Managed tunnel cleanup rollout](./03_release.md#managed-tunnel-cleanup-rollout)); the
+consumer then drops jobs already queued.
+
 Account deletion runs as `relay.account_deletion.process_pending` sweeps every 5 minutes after a
 Clerk `user.deleted` webhook (`CLERK_WEBHOOK_SIGNING_SECRET`). If a deletion keeps failing,
 `select * from relay_account_deletions where completed_at is null order by attempts desc` shows
