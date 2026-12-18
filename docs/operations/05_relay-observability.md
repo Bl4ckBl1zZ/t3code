@@ -20,7 +20,7 @@ window. It can point to a date or time problem on either device, but it can also
 delayed request. The client uses this category, and the absence of a category from an older relay,
 to decide whether clock skew is confirmed or only one possible cause.
 
-Expired managed tunnels are cleaned up in two steps: the 5-minute cron sweep lists them and
+Expired managed tunnels are cleaned up in two steps: the 1-minute cron sweep lists them and
 queues their deletion on `RelayTunnelReleaseQueue`, and the queue consumer deletes them. The
 `relay.managed_endpoint_reaper.sweep` span records how many it enqueued and how long listing took;
 `relay.managed_endpoint_reaper.release_batch` records `deleted`, `failed`, and `rateLimited`. Jobs
