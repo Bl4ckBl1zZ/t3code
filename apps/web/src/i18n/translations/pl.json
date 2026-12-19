@@ -3352,6 +3352,18 @@
   "fa8574804caba656": ["Uśpione przy kroku ", ["step"]],
   "2f83677044ff3a39": ["W kolejce dla ", ["pool"]],
   "9857884318f5d36c": ["Uruchomienia: ", ["run"]],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "few": [["count"], " uruchomienia w toku"],
+        "many": [["count"], " uruchomień w toku"],
+        "one": [["count"], " uruchomienie w toku"],
+        "other": [["count"], " uruchomienia w toku"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Oczekuje",
   "3f4c4394275ba960": ["Oczekuje na ", ["step"]],
   "96e261ec462ae465": "Zakończone",
@@ -3791,6 +3803,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' przekracza limit załącznika ", ["size"], "."],
+  "b4761d662bed1fc9": "Nie można utworzyć forka z ostatniej odpowiedzi.",
   "7a852a806bf97a90": "Nie udało się dotrzeć do tego środowiska przez T3 Connect z tego konta.",
   "2cab5cc58b8bf952": "Wersje narzędzi urządzenia nie zostały sprawdzone.",
   "faf9a54c3da0cfa0": "Hub urządzeń",
@@ -4146,6 +4159,8 @@
     "."
   ],
   "bea831d808c58a30": "Aktualizacja serwera nie powiodła się:",
+  "806f44c2bf6a1aa6": "Narzędzia T3 Code",
+  "4794fd5ae2302a97": ["Zawsze dozwolone: ", ["count"]],
   "7d58eea9b7b3617b": "Nie udało się zsynchronizować danych środowiska.",
   "1f18ce565b54190e": [
     [
@@ -4355,6 +4370,7 @@
     ]
   ],
   "a413c99814db28ad": "Zatwierdzanie hooków push",
+  "c28f422543af48ca": "Zawsze zezwalaj w tym projekcie",
   "a27e1df3756e7612": "Uruchomić hooki push tego repozytorium?",
   "cd0fd292769f4198": "Plik hooka",
   "86fd5e56fce46f08": "Skonfigurowany hook",
@@ -4610,11 +4626,19 @@
   "9993eae2878cea04": "Kompaktowanie kontekstu",
   "652d49a870f94e28": ["Kompaktowanie kontekstu: ", ["before"], " → ", ["after"], " tokenów"],
   "16c02d4e869171fd": "Kontekst skompaktowany",
+  "5ef0f0c490befdec": ["Odrzucono · ", ["label"]],
+  "dd7a0e610bf902ea": ["Zatrzymano · ", ["label"]],
+  "9853fc48123a72bc": ["Niepowodzenie · ", ["label"]],
   "72161971be7a78f6": "Wykonywanie polecenia",
   "0ab0a23e9ef2d537": "Nieudane polecenie",
   "f1a5c9265c6696b0": "Odrzucone polecenie",
   "0e2fac3a29f00795": "Zatrzymane polecenie",
   "88a050751d858e0e": "Wykonano polecenie",
+  "07376fb60aafbb40": ["Odrzucono · ", ["path"]],
+  "fab434b13ad60559": ["Zatrzymano · ", ["path"]],
+  "ab679a5ba95bf9b2": ["Nie udało się utworzyć ", ["label"]],
+  "ff98175d9ea0ed3b": ["Nie udało się edytować ", ["label"]],
+  "2c35be7a859941f0": ["Tworzenie ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -8080,6 +8104,7 @@
   "f1f3d81d2a97f0ed": "Inicjalizowanie...",
   "463a465f7da99e88": "Zainicjalizuj git",
   "f138b297bd462725": "Opcje działań git",
+  "2f138fe15b316411": "Wczytywanie sum",
   "52a49c91029053f0": "Folder",
   "49ab62abc64e7594": "Domyślna gałąź",
   "105f99a4e5b6c362": "Pliki",
@@ -8679,6 +8704,7 @@
   "58be89b53188dea6": "To trwale czyści historię konwersacji tego wątku.",
   "2713f967f437f01d": "Nie udało się usunąć wątku",
   "2a75a0477e58f02c": ["Projekty: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Szukaj projektów",
   "c5411f9b4e5753a8": "Szukaj projektów...",
   "a39800db88f2d5c6": ["Ustawienia projektu dla ", ["project"]],
@@ -9345,6 +9371,8 @@
   "455a49ba1fb24aef": "Nowy terminal",
   "cbbd08753f9cc234": ["Zamknij terminal (", ["shortcut"], ")"],
   "c058cbab7f260701": "Zamknij terminal",
+  "f438fadd0a448d3c": ["Ukryj terminal (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Ukryj terminal",
   "9b1326a11cfe3308": "Nie ma jeszcze sesji terminala dla tego wątku.",
   "f49a87f1d9610d58": "Uruchamia się podczas uruchamiania wątku worktree i przy przywracaniu jego folderu",
   "98afc858aabb8604": "Uruchamia się podczas usuwania worktree wątku",
@@ -10391,6 +10419,8 @@
   "d3287679a6193a80": "Uruchomione",
   "2188eee8f81b0f51": "Otwórz subagenta",
   "b90e87f4b7125237": "Szczegóły",
+  "d95c0ec500affcbd": "Ukryj",
+  "a3a757da09429992": "Praca w tle",
   "cd4d7b3556bc9fdf": "Wklejony obraz nie został jeszcze w pełni skopiowany. Wklej go ponownie za chwilę.",
   "3a630343c380cc91": "Wyjścia terminala nie można dodać do odpowiedzi na pytanie.",
   "f18898795b277134": "Najpierw odpowiedz na pytanie albo je odrzuć, a następnie dodaj je do czatu.",
@@ -10839,13 +10869,10 @@
   "63f75ec36920cae5": "Clipboard API jest niedostępne podczas kopiowania linku gościa.",
   "c7ba48a2a49be332": "Nie udało się skopiować linku gościa do schowka.",
   "8d28dd7db37deb81": "Nie udało się utworzyć linku gościa.",
-  "1d55f26f887d2938": "Udostępniaj tylko zaufanym osobom. Wiadomości i pliki trafiają bezpośrednio do agenta z uprawnieniami tego wątku.",
-  "b3440a73617aa6bb": "Zatwierdzasz każdą wiadomość, zanim trafi do agenta.",
   "f6c27c57a1184b52": "Link gościa",
   "f6d06308dde2a062": "Kopiuj",
   "738d62a1279097dd": "Nowy link kończy bieżący.",
   "22b64f4a5b05269d": "Tworzenie...",
-  "2f9d95163a0e4431": "Pokaż aktualny link",
   "ec5e89ce54bc1048": "Utwórz link",
   "e2b5f170e6809236": [["guestName"], " jest gościem"],
   "012e3236dca5e881": "Link gościa aktywny",
@@ -10865,14 +10892,9 @@
   "ff14af278ec777a8": ["Zamknij wiadomość od ", ["guestName"]],
   "8f08cbfce09b2162": ["Wyślij wiadomość od ", ["guestName"]],
   "1b8e5125412bfefb": "Udostępnij gościowi",
-  "971bc05a59c0fbf3": "Gość widzi wątek tak jak Ty, łącznie z wynikami poleceń i rozumowaniem agenta.",
-  "4d554395d1ad89b9": "Zezwól na wiadomości bezpośrednio do agenta",
-  "df339b74e0fa096d": "Każdy, kto ma ten link, może dołączyć, dopóki nie zakończysz udostępniania.",
   "abd89e9eefedf11b": "Gotowe",
-  "22922bbdd21604ec": "Utwórz nowy link",
   "18d166056c1ab6ff": "Przestań udostępniać",
   "7a2d510eac9e4587": "Link gościa wygasł",
-  "cdcb87fe80e36c7e": "Wysyłanie bezpośrednie",
   "a43197fc01c3931b": "Nie udało się przenieść wątku.",
   "f8aff030f772cdeb": "Komputer, na którym kontynuować",
   "95aa1ee493ef0d9d": "Odpytywanie powiązanych komputerów…",
@@ -11006,7 +11028,6 @@
   "1b701d046029f013": "Nie można otworzyć pliku w przeglądarce",
   "e302f2ff8b95e12b": "Nie udało się skopiować ścieżki względnej",
   "62464c2e857ca14f": "Nie udało się skopiować pełnej ścieżki",
-  "b0f0eb1ac68d5dc8": "Clipboard API jest niedostępne.",
   "c0da2587fc795ced": "Podejrzyj multimedia",
   "ca22903258f8a238": "Otwórz w zintegrowanej przeglądarce",
   "46377bad527326ed": "Pobierz",
@@ -12389,6 +12410,8 @@
   "8adb8d5bf0dd8021": "Obciążenie maszyny",
   "65ffeb57c792abf4": "Pochodzenie i czaty poboczne",
   "be81ceabbb653b72": ["Edytowanie ", ["label"]],
+  "0f8f5455c3cd666f": ["Utworzono ", ["label"]],
+  "e33b2780c2056117": ["Edytowano ", ["label"]],
   "42f51f3ddf0d05fa": ["Wyszukiwanie ", ["label"], " w internecie"],
   "d5e49858274cf431": ["Wyszukiwanie ", ["label"]],
   "d68b45e475008816": [["text"], " Więcej w wątku."],
@@ -12508,6 +12531,7 @@
   "9b9e4718603d7ee4": "Zmień model odpowiedzi dla tego wątku",
   "7622fc5f36567f48": "Zadaj pytanie poboczne w nowym czacie bocznym",
   "fc03ea4f0b8998b7": "To samo co /side",
+  "18617c48ad63b6fb": "Forkuj z ostatniej odpowiedzi",
   "cdba0f49a3696806": "Rozpocznij nową sesję; wcześniejsze wiadomości pozostają widoczne",
   "5b64e8bec77304dd": "Uruchom polecenie dostawcy",
   "e9be2b28ba668425": ["umiejętność ", ["scope"]],
@@ -13445,6 +13469,7 @@
   "56d3f4a265db57b9": "Odświeżanie…",
   "17b6d4a362afabc4": "Odśwież pliki",
   "3e7ac644de5ef747": "Szukaj plików",
+  "fa7de5b27d4622aa": "Otwórz w nowej karcie",
   "c505637f45050dc1": "Otwórz podgląd",
   "9b06e8601b5b3727": "Skopiuj wzmiankę",
   "b0e67819483ba238": "Nie udało się skopiować wzmianki",
@@ -13795,16 +13820,16 @@
   "6040bfe66c32b5d2": "Zapytanie do obszaru roboczego nie powiodło się.",
   "ba30c99f384b47e2": ["'", ["path"], "' nie istnieje."],
   "889dc706634b035f": "Nie udało się wczytać folderu.",
+  "fd0322cdd77dacec": "Przygotowywanie pobierania pliku…",
   "5b1c5de444b1e917": "Nie udało się pobrać pliku",
   "d498e8e9a32fe62b": "Nie udało się połączyć z serwerem.",
   "0f6d03b1323bca27": "Coś poszło nie tak. Spróbuj ponownie.",
   "7227c80299491e90": "Wysłano",
   "480022a9b9a61408": "Ten link wygasł lub jest nieprawidłowy",
-  "f7c11eed11569c4b": "Otwórz ponownie wątek w T3 Code lub poproś właściciela o nowy link.",
   "df5572b5037fcc00": "Ten link wygasł",
   "b9c414af6d2a3ed0": "Właściciel zakończył udostępnianie tego wątku.",
   "f6edcb17e2af24fe": "Twoje imię",
-  "20a4002e71fd1ea9": "Dodaj do T3 Code",
+  "04251538afa1eaf4": "Właściciel",
   "f5506b73a24c8877": "Ty",
   "9133aab202ae40be": ["Model: ", ["model"]],
   "d850daf1b6b2ef12": "Załączone pliki",
@@ -13813,13 +13838,7 @@
   "da213f610a6cea88": "Wyślij",
   "cca4308fd3271348": "Dołącz do udostępnionego wątku",
   "5ff008032f77bf33": "Dołącz",
-  "ee1fe6e425f872ab": "Właściciel widzi Twoje imię obok Twoich wiadomości.",
-  "7b696fc0235c5130": "Wysłano bezpośrednio do agenta",
   "dc1543f009a27f50": "Właściciel zatwierdza każdą wiadomość",
-  "64d03c47a6e19382": "Nie udało się otworzyć udostępnionego wątku. Spróbuj ponownie na stronie gościa.",
-  "3a0cf36e5269fdc9": "Usuń udostępniony wątek",
-  "d5c67d96c8b0bcd8": "Nie udało się usunąć udostępnionego wątku.",
-  "c1acfaedce3033a6": ["Zapisać udostępniony wątek z ", ["host"], " na koncie?"],
   "adbd941b0bcc0657": ["Pozostało ", ["hours"], " h"],
   "ef237bd6b17dbad7": ["Pozostało ", ["minutes"], " min"],
   "9c9580fffa6eb6c2": ["Możesz załączyć do wiadomości maksymalnie ", ["count"], " plików."],
@@ -14266,8 +14285,6 @@
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Włącz: ", ["agent"]],
   "d2c60c72dce56502": "Zaloguj się",
-  "777bcd512498bc96": "Udostępnione mi",
-  "11d647aba8edc375": "Dodaj do T3 Code",
   "c3d8d2c3bec5635f": "Skonfiguruj",
   "5efc72c86adec3f5": "To połączenie nie może sterować terminalami.",
   "441292fac46ad155": "To połączenie nie może zarządzać agentami.",
@@ -16751,6 +16768,7 @@
   "7b11edc242a29002": "Recenzowanie",
   "5fdab46eb9ca236f": "Autorstwo",
   "bfe64d19a9ab2aa8": "Gotowość do scalenia",
+  "414c9ade40857df8": "Numer",
   "b6edb2d330721604": "Czekające na mnie",
   "331f9006b4859f9c": "Najnowsze",
   "982b7558f3bba684": "Najstarsze",
@@ -18933,6 +18951,9 @@
   "7e162f5e585f704e": "Wątek: Zatrzymaj",
   "fc6b079f314157b8": "Wątek: Poprzedni",
   "1c49865d3474a6fc": "Wątek: Następny",
+  "b81f5fc9003057ee": "Wątek: Poprzednia tura",
+  "173fd40dfa216f55": "Wątek: Następna tura",
+  "30d79ff11cedf981": "Wątek: Przełącz stan przeczytania",
   "f3d8f81de0f3f663": "Wątek: Dokończ",
   "81af34b9e2bb4ed7": "Wątek: Przypnij",
   "8298dd9ebe225f36": "Wątek: Wygeneruj ponownie tytuł",
@@ -18988,6 +19009,7 @@
   "7654e172ff3b2511": "Nie udało się usunąć skrótu klawiszowego",
   "f8c163a469780599": "Skrót klawiszowy nie został usunięty.",
   "0d1271defa812dae": "Otwórz keybindings.json",
+  "7baeba88b961ec4c": "Ustawienie dla całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "ba861fd9cbf4595e": "Połącz środowisko, aby zmieniać skróty klawiszowe.",
   "d2579ef5c9a5da83": "To połączenie może wyświetlać skróty klawiszowe, ale nie może ich zmieniać.",
   "64b7e0256ef5677d": "T3 Code nie rozpoznaje jeszcze tego warunku. Da się go zapisać, ale może nie pasować, dopóki nie zapewni go środowisko uruchomieniowe.",
@@ -20428,7 +20450,7 @@
     " i zarządzaj jego dostawcami sekretów."
   ],
   "13d4f258e93f1dc1": "Połącz środowisko, aby zarządzać dostawcami sekretów, które odczytują jego zmienne dostawcy.",
-  "88466f5a03be2419": "Ustawienie dla całego środowiska. Wybierz środowisko, aby je zmienić.",
+  "613ad09677b05c45": "Ustawienie dla całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
   "086f5a6d6476d383": [
     "Usunąć ",
     {
@@ -22235,6 +22257,10 @@
   "c8d5543577ecec87": "Zresetuj instrukcje tytułów wątków do domyślnych",
   "4a1a459e284d0d3e": "Ograniczaj tytuły do kilku słów. Zaczynaj od głównego tematu.",
   "66029954dc3532cb": "Serwery MCP",
+  "1ed037385c0ab77b": "Serwery tego projektu",
+  "c05d6d0dace18dc4": "Dostają je tylko agenci pracujący w tym projekcie.",
+  "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
+  "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
   "f0636125267e255b": ["Nie udało się wylogować z ", ["server"]],
   "7f29049c25857579": ["Wylogowano z ", ["server"]],
   "50c4ca8304c74866": ["Nie udało się usunąć ", ["server"]],
@@ -22272,8 +22298,10 @@
   "56f2dbd498ad43c7": "Nie udało się z nim połączyć, aby sprawdzić logowanie.",
   "6e26e63dc5feafca": "Używa nagłówków",
   "f32721eb9465ffc3": "Używa ustawionych tu nagłówków. Każdy agent go dostaje.",
+  "2c61b7165fa9c4bb": "Używa ustawionych tu nagłówków. Każdy agent w tym projekcie go dostaje.",
   "599789f783e8fee1": "Bez logowania",
   "9eac33b5dfe37339": "Nie wymaga logowania. Każdy agent go dostaje.",
+  "c81395b5770debd2": "Nie wymaga logowania. Każdy agent w tym projekcie go dostaje.",
   "df44fd2648fe2216": "Działa na tym komputerze; agenci uruchamiają go sami.",
   "9707bea3eb79cb1a": "Nieszyfrowane HTTP do innego komputera; T3 Code nie wyśle tam logowania.",
   "87f474254f5564fe": "Wyłączony w ustawieniach.",
@@ -22402,6 +22430,7 @@
   "635dac88b4f0e978": ["Anuluj pobieranie ", ["name"]],
   "0387aace40c65bee": ["Przestań używać swojego pliku ", ["name"], "; plik zostaje na dysku"],
   "d810ec7c6078968a": ["Usuń ", ["name"]],
+  "929573e3cfc82ae9": "Jednocześnie można pobierać lub zmieniać tylko jeden model. Poczekaj na zakończenie bieżącej operacji i spróbuj ponownie.",
   "07eef13e9bd59a25": "Dodaj słowa oddzielone przecinkami",
   "79bd76f73cb78738": ["Dodaj słowo lub frazę do ", ["label"]],
   "77c7740b0f77268b": ["Alias dla ", ["term"]],
@@ -22680,7 +22709,6 @@
   "e84e6c201ab89df1": "Zresetuj do wartości dziedziczonej",
   "ee3a7b625ec7399d": "To połączenie nie ma uprawnień do zmiany ustawień w głównym środowisku.",
   "68449937bfdab97c": "Połącz ponownie wybrane środowisko, aby zmienić to ustawienie.",
-  "2e31de228d8d4aa6": "Ustawienie dla całego środowiska. Wybierz środowisko, aby je zmienić.",
   "ef28651b439c7ef2": "Zapisane na tym urządzeniu. Wybierz Wszystkie projekty, aby to zmienić.",
   "4bec371d2bc40155": "Mieszane na wybranych środowiskach",
   "3e5dfaef8d5cc08a": "Nadpisane dla tego projektu",
@@ -23937,6 +23965,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filtruj środowiska",
   "05df841368f3c7ec": "Niektóre środowiska nie mogły raportować użycia",
   "d66fb5526257009b": "Skanowanie…",
   "9e0cde6ba449c59f": "Gotowe",
@@ -25026,7 +25055,6 @@
   "33f48a29f21532b7": "Wątek: Otwórz w osobnym oknie",
   "4d8fc9313e363b2d": "Otwórz wątek w osobnym oknie z menu jego tytułu lub menu pod prawym przyciskiem myszy.",
   "d5955ff43dc976f4": "Osobne okna wątków",
-  "3e333249b5870d70": "Goście mogą śledzić wątek na żywo i wysyłać wiadomości bezpośrednio lub do zatwierdzenia. Zaloguj się do T3 Connect, aby używać linków dla gości.",
   "0419a86dcbff1088": "beta popout odłącz pływające osobne wątek okno",
   "1157f537c401b4c1": "Pokaż subagentów",
   "812a2837be6f89a7": "Ten wątek nie ma jeszcze żadnych subagentów.",
@@ -25193,16 +25221,6 @@
   "66825eec862c9c1c": "Włącz tylko to, co chcesz wypróbować. Każdą z nich możesz później wyłączyć tutaj.",
   "454bb336dd9f898e": "Wróć",
   "0cba1f5dd57f69fe": "Rozumiem",
-  "897563729f3cfe9f": [
-    "Goście mogą śledzić wątek na żywo i wysyłać wiadomości bezpośrednio lub do zatwierdzenia. Wymaga T3 Connect: zaloguj się i powiąż ten komputer w",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "Udostępnianie i dostęp"
-    },
-    ". Wyłączenie kończy wszystkie linki gości."
-  ],
   "7fb7ec3e37bcad13": "Nie udało się zapisać. Spróbuj ponownie.",
   "a1cf50ddc345b7f3": "Przeszukaj zarchiwizowane wątki",
   "7396d44bd1e6a2d7": "Wyczyść wyszukiwanie",
@@ -25314,6 +25332,181 @@
         "stopped": "Zatrzymano przeszukiwanie narzędzi T3"
       }
     ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"],
+        "many": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"],
+        "one": ["Ustawiono widżet ekranu początkowego ", ["count"], " raz"],
+        "other": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"],
+        "many": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"],
+        "one": ["Próbowano ustawić widżet ekranu początkowego ", ["count"], " raz"],
+        "other": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"],
+        "many": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"],
+        "one": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " raz"],
+        "other": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
+        "many": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
+        "one": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " raz"],
+        "other": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"],
+        "many": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"],
+        "one": ["Usunięto widżet ekranu początkowego ", ["count"], " raz"],
+        "other": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"],
+        "many": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"],
+        "one": ["Próbowano usunąć widżet ekranu początkowego ", ["count"], " raz"],
+        "other": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Widżet ekranu głównego",
+  "f50e3d0a2b067ba7": "Widżety ekranu głównego nie są obsługiwane na tej platformie. Następna wersja aplikacji T3 Code na telefon pozwoli dodać ten widżet.",
+  "a0a40e4f3b7652dd": [["label"], ": wpisy"],
+  "6bfbb7478e35f0f6": "słownik",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
+  "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
+  "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",
+  "3f03e263cdc77407": "Wyślij ponownie, gdy pojawią się w wersji roboczej.",
+  "1774ab1bf4f8947d": "Wspólna szerokość panelu",
+  "0a29678f5952bd2d": "prawy boczny panel diff zmiany przeglądarka zmiana rozmiaru rozmiar każdy wszystkie wątki",
+  "b782e83d7a9d58a7": "Używaj jednej szerokości prawego panelu w każdym wątku. Po wyłączeniu każdy wątek zachowuje własną szerokość.",
+  "73002d07c97d5cdf": "Przywróć domyślną wspólną szerokość panelu",
+  "7617d40445b3d64c": "Używaj tej samej szerokości prawego panelu w każdym wątku",
+  "ecc1823f3b7b99dc": ["Konto ", ["label"], " dla ", ["owner"], " na ", ["host"]],
+  "371d90deafc56de4": ["Konto ", ["label"], " dla ", ["repository"], " na ", ["host"]],
+  "54603e12d94d2b7d": ["Konto ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Konto ", ["label"]],
+  "639231705b9eebf8": "Wybrany login nie jest już zalogowany, więc używane jest konto domyślne.",
+  "cdea84304882e4b6": [
+    "Login, jako który odczytywane i zapisywane są pull requesty w ",
+    ["repository"],
+    ". Domyślne podąża za właścicielem ",
+    ["owner"],
+    " w ustawieniach Kontroli wersji."
+  ],
+  "a21254b9f28477f8": ["Konto ", ["label"], " dla ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Domyślne (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Domyślne",
+  "9074ac3bf0bf490a": [
+    "Ten login nie jest już zalogowany, więc ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " używa konta domyślnego."
+  ],
+  "4e1b110c75783939": "Usuń nadpisanie",
+  "8c55d525001ecbb6": "Właściciele repozytoriów",
+  "4e15e440ba9dc3f5": "Repozytoria",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " jest ustawione na serwerze, więc zastępuje ten wybór, dopóki nie zostanie usunięte."
+  ],
+  "aaa9c9ba42349d8f": ["Usuń nadpisanie dla ", ["name"]],
+  "a53fb5c2c4ea1862": "Konto domyślne",
+  "db7510b9fd01d062": "Nadpisania",
+  "4b0d04596075e4c8": "Każde repozytorium używa konta domyślnego. Dodaj nadpisanie, aby użyć innego loginu dla właściciela lub repozytorium.",
+  "1c62629150f90c20": "Wszystkie repozytoria tego właściciela",
+  "d474542c17ada902": "Dodaj nadpisanie",
+  "8077d6efcae6cf94": "Wczytywanie zgłoszeń",
+  "1d55f26f887d2938": "Udostępniaj tylko zaufanym osobom. Wiadomości i pliki trafiają bezpośrednio do agenta z uprawnieniami tego wątku.",
+  "b3440a73617aa6bb": "Zatwierdzasz każdą wiadomość, zanim trafi do agenta.",
+  "2f9d95163a0e4431": "Pokaż aktualny link",
+  "971bc05a59c0fbf3": "Gość widzi wątek tak jak Ty, łącznie z wynikami poleceń i rozumowaniem agenta.",
+  "4d554395d1ad89b9": "Zezwól na wiadomości bezpośrednio do agenta",
+  "df339b74e0fa096d": "Każdy, kto ma ten link, może dołączyć, dopóki nie zakończysz udostępniania.",
+  "22922bbdd21604ec": "Utwórz nowy link",
+  "cdcb87fe80e36c7e": "Wysyłanie bezpośrednie",
+  "f7c11eed11569c4b": "Otwórz ponownie wątek w T3 Code lub poproś właściciela o nowy link.",
+  "20a4002e71fd1ea9": "Dodaj do T3 Code",
+  "ee1fe6e425f872ab": "Właściciel widzi Twoje imię obok Twoich wiadomości.",
+  "7b696fc0235c5130": "Wysłano bezpośrednio do agenta",
+  "64d03c47a6e19382": "Nie udało się otworzyć udostępnionego wątku. Spróbuj ponownie na stronie gościa.",
+  "3a0cf36e5269fdc9": "Usuń udostępniony wątek",
+  "d5c67d96c8b0bcd8": "Nie udało się usunąć udostępnionego wątku.",
+  "c1acfaedce3033a6": ["Zapisać udostępniony wątek z ", ["host"], " na koncie?"],
+  "777bcd512498bc96": "Udostępnione mi",
+  "11d647aba8edc375": "Dodaj do T3 Code",
+  "3e333249b5870d70": "Goście mogą śledzić wątek na żywo i wysyłać wiadomości bezpośrednio lub do zatwierdzenia. Zaloguj się do T3 Connect, aby używać linków dla gości.",
+  "897563729f3cfe9f": [
+    "Goście mogą śledzić wątek na żywo i wysyłać wiadomości bezpośrednio lub do zatwierdzenia. Wymaga T3 Connect: zaloguj się i powiąż ten komputer w",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Udostępnianie i dostęp"
+    },
+    ". Wyłączenie kończy wszystkie linki gości."
   ],
   "3d799f1cb8173d21": [["minutes"], " min"],
   "b6ea58668f6f63ae": [["hours"], " godz."],
@@ -25472,7 +25665,6 @@
   "b2226fce546164b9": ["Przekieruj ", ["label"], " na ten komputer"],
   "e3fcd929eb8ea654": ["Zatrzymaj ", ["label"]],
   "0a59355a2d512a5a": "Kopiuj URL",
-  "a3a757da09429992": "Praca w tle",
   "16136a6d870d5b26": "Zainstaluj aplikację z zaproszenia TestFlight.",
   "84658f5cb40590a6": "Composer: Wprowadzanie głosowe",
   "53fdc4b78cdde1a8": "sprzątanie",
@@ -25529,147 +25721,5 @@
   "3fd0c35711e439ed": "wprowadzanie głosowe dyktowanie interpunkcja wypełniacze dosłownie",
   "a91f00d1d4b45815": "wprowadzanie głosowe dyktowanie nazwy terminy pisownia słownictwo",
   "ba12eac4d034922e": "Limit wprowadzania głosowego",
-  "fbe809bbd376a206": "wprowadzanie głosowe dyktowanie dzienny limit minuty użycie przydział",
-  "806f44c2bf6a1aa6": "Narzędzia T3 Code",
-  "4794fd5ae2302a97": ["Zawsze dozwolone: ", ["count"]],
-  "c28f422543af48ca": "Zawsze zezwalaj w tym projekcie",
-  "414c9ade40857df8": "Numer",
-  "30d79ff11cedf981": "Wątek: Przełącz stan przeczytania",
-  "1ed037385c0ab77b": "Serwery tego projektu",
-  "c05d6d0dace18dc4": "Dostają je tylko agenci pracujący w tym projekcie.",
-  "a9a28873cfcc18bd": "Te serwery dotyczą całego środowiska. Wybierz Wszystkie projekty, aby je zmienić.",
-  "87fb3f6be3f8e816": ["Cofnij zgodę na użycie ", ["tool"]],
-  "2c61b7165fa9c4bb": "Używa ustawionych tu nagłówków. Każdy agent w tym projekcie go dostaje.",
-  "c81395b5770debd2": "Nie wymaga logowania. Każdy agent w tym projekcie go dostaje.",
-  "929573e3cfc82ae9": "Jednocześnie można pobierać lub zmieniać tylko jeden model. Poczekaj na zakończenie bieżącej operacji i spróbuj ponownie.",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"],
-        "many": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"],
-        "one": ["Ustawiono widżet ekranu początkowego ", ["count"], " raz"],
-        "other": ["Ustawiono widżety ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"],
-        "many": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"],
-        "one": ["Próbowano ustawić widżet ekranu początkowego ", ["count"], " raz"],
-        "other": ["Próbowano ustawić widżety ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"],
-        "many": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"],
-        "one": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " raz"],
-        "other": ["Wyświetlono listę widżetów ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
-        "many": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"],
-        "one": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " raz"],
-        "other": ["Próbowano wyświetlić listę widżetów ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"],
-        "many": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"],
-        "one": ["Usunięto widżet ekranu początkowego ", ["count"], " raz"],
-        "other": ["Usunięto widżety ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "few": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"],
-        "many": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"],
-        "one": ["Próbowano usunąć widżet ekranu początkowego ", ["count"], " raz"],
-        "other": ["Próbowano usunąć widżety ekranu początkowego ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "c9dfe145a351c5d0": "Widżet ekranu głównego",
-  "f50e3d0a2b067ba7": "Widżety ekranu głównego nie są obsługiwane na tej platformie. Następna wersja aplikacji T3 Code na telefon pozwoli dodać ten widżet.",
-  "a0a40e4f3b7652dd": [["label"], ": wpisy"],
-  "6bfbb7478e35f0f6": "słownik",
-  "08af79b31299d04c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [
-        " przez ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ]
-    }
-  ],
-  "9be4e622660e62f6": [
-    [
-      "count",
-      "plural",
-      {
-        "few": [["count"], " uruchomienia w toku"],
-        "many": [["count"], " uruchomień w toku"],
-        "one": [["count"], " uruchomienie w toku"],
-        "other": [["count"], " uruchomienia w toku"]
-      }
-    ]
-  ],
-  "5ef0f0c490befdec": ["Odrzucono · ", ["label"]],
-  "dd7a0e610bf902ea": ["Zatrzymano · ", ["label"]],
-  "9853fc48123a72bc": ["Niepowodzenie · ", ["label"]],
-  "07376fb60aafbb40": ["Odrzucono · ", ["path"]],
-  "fab434b13ad60559": ["Zatrzymano · ", ["path"]],
-  "ab679a5ba95bf9b2": ["Nie udało się utworzyć ", ["label"]],
-  "ff98175d9ea0ed3b": ["Nie udało się edytować ", ["label"]],
-  "2c35be7a859941f0": ["Tworzenie ", ["label"]],
-  "f438fadd0a448d3c": ["Ukryj terminal (", ["shortcut"], ")"],
-  "e78f574e0e98f656": "Ukryj terminal",
-  "d95c0ec500affcbd": "Ukryj",
-  "0f8f5455c3cd666f": ["Utworzono ", ["label"]],
-  "e33b2780c2056117": ["Edytowano ", ["label"]],
-  "fa7de5b27d4622aa": "Otwórz w nowej karcie",
-  "b81f5fc9003057ee": "Wątek: Poprzednia tura",
-  "173fd40dfa216f55": "Wątek: Następna tura",
-  "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
-  "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
-  "215ec8bfe5df602c": "Nadal trwa wstawianie instrukcji umiejętności do tej wiadomości.",
-  "3f03e263cdc77407": "Wyślij ponownie, gdy pojawią się w wersji roboczej.",
-  "1774ab1bf4f8947d": "Wspólna szerokość panelu",
-  "0a29678f5952bd2d": "prawy boczny panel diff zmiany przeglądarka zmiana rozmiaru rozmiar każdy wszystkie wątki",
-  "b782e83d7a9d58a7": "Używaj jednej szerokości prawego panelu w każdym wątku. Po wyłączeniu każdy wątek zachowuje własną szerokość.",
-  "73002d07c97d5cdf": "Przywróć domyślną wspólną szerokość panelu",
-  "7617d40445b3d64c": "Używaj tej samej szerokości prawego panelu w każdym wątku"
+  "fbe809bbd376a206": "wprowadzanie głosowe dyktowanie dzienny limit minuty użycie przydział"
 }
