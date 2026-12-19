@@ -2668,6 +2668,16 @@
   "fa8574804caba656": ["Sleeping at ", ["step"]],
   "2f83677044ff3a39": ["Queued for ", ["pool"]],
   "9857884318f5d36c": ["Runs ", ["run"]],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " run under way"],
+        "other": [["count"], " runs under way"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Waiting",
   "3f4c4394275ba960": ["Waiting for ", ["step"]],
   "96e261ec462ae465": "Finished",
@@ -3074,6 +3084,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' exceeds the ", ["size"], " attachment limit."],
+  "b4761d662bed1fc9": "Cannot fork from the last response.",
   "7a852a806bf97a90": "Could not reach that environment through T3 Connect with this account.",
   "2cab5cc58b8bf952": "Device tool versions have not been checked.",
   "faf9a54c3da0cfa0": "Device hub",
@@ -3404,6 +3415,8 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
+  "806f44c2bf6a1aa6": "T3 Code tools",
+  "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
     [
@@ -3592,6 +3605,7 @@
     ]
   ],
   "a413c99814db28ad": "Push hooks approval",
+  "c28f422543af48ca": "Always allow in this project",
   "a27e1df3756e7612": "Run this repository's push hooks?",
   "cd0fd292769f4198": "Hook file",
   "86fd5e56fce46f08": "Configured hook",
@@ -3823,11 +3837,19 @@
   "9993eae2878cea04": "Compacting context",
   "652d49a870f94e28": ["Context compacted ", ["before"], " → ", ["after"], " tokens"],
   "16c02d4e869171fd": "Context compacted",
+  "5ef0f0c490befdec": ["Declined · ", ["label"]],
+  "dd7a0e610bf902ea": ["Stopped · ", ["label"]],
+  "9853fc48123a72bc": ["Failed · ", ["label"]],
   "72161971be7a78f6": "Running command",
   "0ab0a23e9ef2d537": "Failed command",
   "f1a5c9265c6696b0": "Declined command",
   "0e2fac3a29f00795": "Stopped command",
   "88a050751d858e0e": "Ran command",
+  "07376fb60aafbb40": ["Declined · ", ["path"]],
+  "fab434b13ad60559": ["Stopped · ", ["path"]],
+  "ab679a5ba95bf9b2": ["Failed to create ", ["label"]],
+  "ff98175d9ea0ed3b": ["Failed to edit ", ["label"]],
+  "2c35be7a859941f0": ["Creating ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -7197,6 +7219,7 @@
   "f1f3d81d2a97f0ed": "Initializing...",
   "463a465f7da99e88": "Initialize Git",
   "f138b297bd462725": "Git action options",
+  "2f138fe15b316411": "Loading totals",
   "52a49c91029053f0": "Folder",
   "49ab62abc64e7594": "Default branch",
   "105f99a4e5b6c362": "Files",
@@ -7768,6 +7791,7 @@
   "58be89b53188dea6": "This permanently clears conversation history for this thread.",
   "2713f967f437f01d": "Failed to delete thread",
   "2a75a0477e58f02c": ["Projects: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Search projects",
   "c5411f9b4e5753a8": "Search projects...",
   "a39800db88f2d5c6": ["Project settings for ", ["project"]],
@@ -8284,6 +8308,8 @@
   "455a49ba1fb24aef": "New Terminal",
   "cbbd08753f9cc234": ["Close Terminal (", ["shortcut"], ")"],
   "c058cbab7f260701": "Close Terminal",
+  "f438fadd0a448d3c": ["Hide Terminal (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Hide Terminal",
   "9b1326a11cfe3308": "No terminal sessions for this thread yet.",
   "f49a87f1d9610d58": "Runs when a worktree thread starts, and when its folder is restored",
   "98afc858aabb8604": "Runs when a thread's worktree is removed",
@@ -9262,6 +9288,8 @@
   "d3287679a6193a80": "Running",
   "2188eee8f81b0f51": "Open subagent",
   "b90e87f4b7125237": "Details",
+  "d95c0ec500affcbd": "Hide",
+  "a3a757da09429992": "Background work",
   "cd4d7b3556bc9fdf": "The pasted image has not finished copying. Paste again in a moment.",
   "3a630343c380cc91": "Terminal output can't be added to a question answer.",
   "f18898795b277134": "Answer or dismiss the question first, then add it to chat.",
@@ -9678,13 +9706,10 @@
   "63f75ec36920cae5": "Clipboard API is unavailable while copying guest link.",
   "c7ba48a2a49be332": "Failed to copy guest link to the clipboard.",
   "8d28dd7db37deb81": "Could not create a guest link.",
-  "1d55f26f887d2938": "Only share with someone you trust. Messages and files go straight to the agent with this thread’s permissions.",
-  "b3440a73617aa6bb": "You approve each message before it reaches the agent.",
   "f6c27c57a1184b52": "Guest link",
   "f6d06308dde2a062": "Copy",
   "738d62a1279097dd": "A new link ends the current one.",
   "22b64f4a5b05269d": "Creating...",
-  "2f9d95163a0e4431": "Show current link",
   "ec5e89ce54bc1048": "Create link",
   "e2b5f170e6809236": [["guestName"], " is a guest"],
   "012e3236dca5e881": "Guest link active",
@@ -9702,14 +9727,9 @@
   "ff14af278ec777a8": ["Dismiss message from ", ["guestName"]],
   "8f08cbfce09b2162": ["Send message from ", ["guestName"]],
   "1b8e5125412bfefb": "Share with guest",
-  "971bc05a59c0fbf3": "The guest sees the thread as you do, including command output and the agent's reasoning.",
-  "4d554395d1ad89b9": "Allow direct messages to the agent",
-  "df339b74e0fa096d": "Anyone with this link can join until you stop sharing.",
   "abd89e9eefedf11b": "Done",
-  "22922bbdd21604ec": "Create new link",
   "18d166056c1ab6ff": "Stop sharing",
   "7a2d510eac9e4587": "Guest link expired",
-  "cdcb87fe80e36c7e": "Direct send",
   "a43197fc01c3931b": "The thread could not be moved.",
   "f8aff030f772cdeb": "Machine to continue on",
   "95aa1ee493ef0d9d": "Asking linked machines…",
@@ -9843,7 +9863,6 @@
   "1b701d046029f013": "Unable to open file in browser",
   "e302f2ff8b95e12b": "Failed to copy relative path",
   "62464c2e857ca14f": "Failed to copy full path",
-  "b0f0eb1ac68d5dc8": "Clipboard API unavailable.",
   "c0da2587fc795ced": "Preview media",
   "ca22903258f8a238": "Open in integrated browser",
   "46377bad527326ed": "Download",
@@ -11176,6 +11195,8 @@
   "8adb8d5bf0dd8021": "Machine load",
   "65ffeb57c792abf4": "Lineage and side chats",
   "be81ceabbb653b72": ["Editing ", ["label"]],
+  "0f8f5455c3cd666f": ["Created ", ["label"]],
+  "e33b2780c2056117": ["Edited ", ["label"]],
   "42f51f3ddf0d05fa": ["Searching the web for ", ["label"]],
   "d5e49858274cf431": ["Searching for ", ["label"]],
   "d68b45e475008816": [["text"], " More in the thread."],
@@ -11279,6 +11300,7 @@
   "9b9e4718603d7ee4": "Switch response model for this thread",
   "7622fc5f36567f48": "Ask a side question in a new side chat",
   "fc03ea4f0b8998b7": "Same as /side",
+  "18617c48ad63b6fb": "Fork from the last response",
   "cdba0f49a3696806": "Start a fresh session; earlier messages stay visible",
   "5b64e8bec77304dd": "Run provider command",
   "e9be2b28ba668425": [["scope"], " skill"],
@@ -12169,6 +12191,7 @@
   "56d3f4a265db57b9": "Refreshing…",
   "17b6d4a362afabc4": "Refresh files",
   "3e7ac644de5ef747": "Search files",
+  "fa7de5b27d4622aa": "Open in new tab",
   "c505637f45050dc1": "Open preview",
   "9b06e8601b5b3727": "Copy mention",
   "b0e67819483ba238": "Failed to copy mention",
@@ -12489,16 +12512,16 @@
   "6040bfe66c32b5d2": "Workspace query failed.",
   "ba30c99f384b47e2": ["'", ["path"], "' does not exist."],
   "889dc706634b035f": "Unable to load folder.",
+  "fd0322cdd77dacec": "Preparing file download…",
   "5b1c5de444b1e917": "Could not download file",
   "d498e8e9a32fe62b": "Could not reach the server.",
   "0f6d03b1323bca27": "Something went wrong. Try again.",
   "7227c80299491e90": "Sent",
   "480022a9b9a61408": "This link has ended or is not valid",
-  "f7c11eed11569c4b": "Reopen the thread in T3 Code or ask the owner for a new link.",
   "df5572b5037fcc00": "This link has ended",
   "b9c414af6d2a3ed0": "The owner stopped sharing this thread.",
   "f6edcb17e2af24fe": "Your name",
-  "20a4002e71fd1ea9": "Add to T3 Code",
+  "04251538afa1eaf4": "Owner",
   "f5506b73a24c8877": "You",
   "9133aab202ae40be": ["Model: ", ["model"]],
   "d850daf1b6b2ef12": "Attached files",
@@ -12507,13 +12530,7 @@
   "da213f610a6cea88": "Send",
   "cca4308fd3271348": "Join a shared thread",
   "5ff008032f77bf33": "Join",
-  "ee1fe6e425f872ab": "The owner sees your name next to your messages.",
-  "7b696fc0235c5130": "Sent directly to the agent",
   "dc1543f009a27f50": "The owner approves each message",
-  "64d03c47a6e19382": "Could not open the shared thread. Try again from the guest page.",
-  "3a0cf36e5269fdc9": "Remove shared thread",
-  "d5c67d96c8b0bcd8": "Could not remove the shared thread.",
-  "c1acfaedce3033a6": ["Save the shared thread from ", ["host"], " to your account?"],
   "adbd941b0bcc0657": [["hours"], "h left"],
   "ef237bd6b17dbad7": [["minutes"], "m left"],
   "9c9580fffa6eb6c2": ["Attach up to ", ["count"], " files to a message."],
@@ -12937,8 +12954,6 @@
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Turn on: ", ["agent"]],
   "d2c60c72dce56502": "Sign in",
-  "777bcd512498bc96": "Shared with me",
-  "11d647aba8edc375": "Add to T3 Code",
   "c3d8d2c3bec5635f": "Set up",
   "5efc72c86adec3f5": "This connection cannot control terminals.",
   "441292fac46ad155": "This connection cannot manage agents.",
@@ -15212,6 +15227,7 @@
   "7b11edc242a29002": "Reviewing",
   "5fdab46eb9ca236f": "Authored",
   "bfe64d19a9ab2aa8": "Merge readiness",
+  "414c9ade40857df8": "Number",
   "b6edb2d330721604": "Blocked on me",
   "331f9006b4859f9c": "Newest shown",
   "982b7558f3bba684": "Oldest shown",
@@ -17276,6 +17292,9 @@
   "7e162f5e585f704e": "Thread: Stop",
   "fc6b079f314157b8": "Thread: Previous",
   "1c49865d3474a6fc": "Thread: Next",
+  "b81f5fc9003057ee": "Thread: Previous Turn",
+  "173fd40dfa216f55": "Thread: Next Turn",
+  "30d79ff11cedf981": "Thread: Toggle Read/Unread",
   "f3d8f81de0f3f663": "Thread: Settle",
   "81af34b9e2bb4ed7": "Thread: Pin",
   "8298dd9ebe225f36": "Thread: Regenerate Title",
@@ -17331,6 +17350,7 @@
   "7654e172ff3b2511": "Unable to remove keybinding",
   "f8c163a469780599": "The keybinding was not removed.",
   "0d1271defa812dae": "Open keybindings.json",
+  "7baeba88b961ec4c": "Environment-wide setting. Select All projects to change it.",
   "ba861fd9cbf4595e": "Connect an environment to change keybindings.",
   "d2579ef5c9a5da83": "This connection can view keybindings but cannot change them.",
   "64b7e0256ef5677d": "T3 Code does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
@@ -18735,7 +18755,7 @@
     " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Connect an environment to manage the secret providers its provider variables read from.",
-  "88466f5a03be2419": "Environment-wide setting. Select an environment to change it.",
+  "613ad09677b05c45": "Environment-wide setting. Select All projects to change it.",
   "086f5a6d6476d383": [
     "Remove ",
     {
@@ -20464,6 +20484,10 @@
   "c8d5543577ecec87": "Reset thread title instructions to default",
   "4a1a459e284d0d3e": "Keep titles to a few words. Lead with the main subject.",
   "66029954dc3532cb": "MCP servers",
+  "1ed037385c0ab77b": "This project's servers",
+  "c05d6d0dace18dc4": "Only agents working in this project get these.",
+  "a9a28873cfcc18bd": "These servers apply to the whole environment. Select All projects to change them.",
+  "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
   "f0636125267e255b": ["Couldn't sign out of ", ["server"]],
   "7f29049c25857579": ["Signed out of ", ["server"]],
   "50c4ca8304c74866": ["Couldn't remove ", ["server"]],
@@ -20499,8 +20523,10 @@
   "56f2dbd498ad43c7": "Couldn't reach it to check for a sign-in.",
   "6e26e63dc5feafca": "Uses headers",
   "f32721eb9465ffc3": "Uses the headers set here. Every agent gets it.",
+  "2c61b7165fa9c4bb": "Uses the headers set here. Every agent in this project gets it.",
   "599789f783e8fee1": "No sign-in",
   "9eac33b5dfe37339": "Needs no sign-in. Every agent gets it.",
+  "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
   "df44fd2648fe2216": "Runs on this machine; agents start it themselves.",
   "9707bea3eb79cb1a": "Plain HTTP to another machine; T3 Code won't send it a sign-in.",
   "87f474254f5564fe": "Turned off in settings.",
@@ -20621,6 +20647,7 @@
   "635dac88b4f0e978": ["Cancel ", ["name"], " download"],
   "0387aace40c65bee": ["Stop using your ", ["name"], " file; the file stays on disk"],
   "d810ec7c6078968a": ["Delete ", ["name"]],
+  "929573e3cfc82ae9": "Only one model can be downloaded or changed at a time. Wait for the current one to finish, then try again.",
   "07eef13e9bd59a25": "Add words, separated by commas",
   "79bd76f73cb78738": ["Add a word or phrase to the ", ["label"]],
   "77c7740b0f77268b": ["Alias for ", ["term"]],
@@ -20880,7 +20907,6 @@
   "e84e6c201ab89df1": "Reset to inherited value",
   "ee3a7b625ec7399d": "This connection lacks permission to change settings on the primary environment.",
   "68449937bfdab97c": "Reconnect the selected environment to change this setting.",
-  "2e31de228d8d4aa6": "Environment-wide setting. Select an environment to change it.",
   "ef28651b439c7ef2": "Saved on this device. Select All projects to change it.",
   "4bec371d2bc40155": "Mixed across selected environments",
   "3e5dfaef8d5cc08a": "Overridden for this project",
@@ -21988,6 +22014,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filter environments",
   "05df841368f3c7ec": "Some environments could not report usage",
   "d66fb5526257009b": "Scanning…",
   "9e0cde6ba449c59f": "Ready",
@@ -23057,7 +23084,6 @@
   "33f48a29f21532b7": "Thread: Pop Out into Window",
   "4d8fc9313e363b2d": "Open a thread in its own window, from its title or right-click menu.",
   "d5955ff43dc976f4": "Thread pop-out windows",
-  "3e333249b5870d70": "Share a thread with a guest who watches it live in a browser and sends messages directly or for review. Sign in to T3 Connect to use guest links.",
   "0419a86dcbff1088": "beta popout pop out detach floating standalone thread window",
   "1157f537c401b4c1": "Show subagents",
   "812a2837be6f89a7": "This thread has no subagents yet.",
@@ -23218,16 +23244,6 @@
   "66825eec862c9c1c": "Turn on only what you want to try. You can turn any of them off here later.",
   "454bb336dd9f898e": "Go back",
   "0cba1f5dd57f69fe": "I understand",
-  "897563729f3cfe9f": [
-    "Guests can watch a thread live and send messages directly or for review. Needs T3 Connect: sign in and link this machine in",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "Sharing & access"
-    },
-    ". Turning it off stops every guest link."
-  ],
   "7fb7ec3e37bcad13": "Couldn't save. Try again.",
   "a1cf50ddc345b7f3": "Search archived threads",
   "7396d44bd1e6a2d7": "Clear search",
@@ -23327,6 +23343,171 @@
         "stopped": "Stopped searching T3 tools"
       }
     ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Set a Home Screen widget ", ["count"], " time"],
+        "other": ["Set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to set a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to set Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listed Home Screen widgets ", ["count"], " time"],
+        "other": ["Listed Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
+        "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Deleted a Home Screen widget ", ["count"], " time"],
+        "other": ["Deleted Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to delete a Home Screen widget ", ["count"], " time"],
+        "other": ["Tried to delete Home Screen widgets ", ["count"], " times"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Home Screen widget",
+  "f50e3d0a2b067ba7": "Home Screen widgets aren't supported on this platform. The next version of the T3 Code phone app can add this widget.",
+  "a0a40e4f3b7652dd": [["label"], " entries"],
+  "6bfbb7478e35f0f6": "dictionary",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " ",
+        "via",
+        " ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
+  "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
+  "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
+  "3f03e263cdc77407": "Send again once they appear in the draft.",
+  "b782e83d7a9d58a7": "Use one right panel width in every thread. When off, each thread keeps its own width.",
+  "73002d07c97d5cdf": "Reset shared panel width to default",
+  "7617d40445b3d64c": "Use the same right panel width in every thread",
+  "1774ab1bf4f8947d": "Shared panel width",
+  "0a29678f5952bd2d": "right side panel diff changes browser resize size every all threads",
+  "ecc1823f3b7b99dc": [["label"], " account for ", ["owner"], " on ", ["host"]],
+  "371d90deafc56de4": [["label"], " account for ", ["repository"], " on ", ["host"]],
+  "54603e12d94d2b7d": [["label"], " account · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " account"],
+  "639231705b9eebf8": "The chosen login is no longer signed in, so the default account is used.",
+  "cdea84304882e4b6": [
+    "The login pull requests in ",
+    ["repository"],
+    " are read and written as. Default follows the ",
+    ["owner"],
+    " owner in Source control settings."
+  ],
+  "a21254b9f28477f8": [["label"], " account for ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Default (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Default",
+  "9074ac3bf0bf490a": [
+    "This login is no longer signed in, so ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " uses the default account."
+  ],
+  "4e1b110c75783939": "Clear override",
+  "8c55d525001ecbb6": "Repository owners",
+  "4e15e440ba9dc3f5": "Repositories",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " is set on the server, so it overrides this choice until it is unset."
+  ],
+  "aaa9c9ba42349d8f": ["Remove override for ", ["name"]],
+  "a53fb5c2c4ea1862": "Default account",
+  "db7510b9fd01d062": "Overrides",
+  "4b0d04596075e4c8": "Every repository uses the default account. Add an override to use another login for one owner or repository.",
+  "1c62629150f90c20": "All of this owner's repositories",
+  "d474542c17ada902": "Add override",
+  "8077d6efcae6cf94": "Loading issues",
+  "1d55f26f887d2938": "Only share with someone you trust. Messages and files go straight to the agent with this thread’s permissions.",
+  "b3440a73617aa6bb": "You approve each message before it reaches the agent.",
+  "2f9d95163a0e4431": "Show current link",
+  "971bc05a59c0fbf3": "The guest sees the thread as you do, including command output and the agent's reasoning.",
+  "4d554395d1ad89b9": "Allow direct messages to the agent",
+  "df339b74e0fa096d": "Anyone with this link can join until you stop sharing.",
+  "22922bbdd21604ec": "Create new link",
+  "cdcb87fe80e36c7e": "Direct send",
+  "f7c11eed11569c4b": "Reopen the thread in T3 Code or ask the owner for a new link.",
+  "20a4002e71fd1ea9": "Add to T3 Code",
+  "ee1fe6e425f872ab": "The owner sees your name next to your messages.",
+  "7b696fc0235c5130": "Sent directly to the agent",
+  "64d03c47a6e19382": "Could not open the shared thread. Try again from the guest page.",
+  "3a0cf36e5269fdc9": "Remove shared thread",
+  "d5c67d96c8b0bcd8": "Could not remove the shared thread.",
+  "c1acfaedce3033a6": ["Save the shared thread from ", ["host"], " to your account?"],
+  "777bcd512498bc96": "Shared with me",
+  "11d647aba8edc375": "Add to T3 Code",
+  "3e333249b5870d70": "Share a thread with a guest who watches it live in a browser and sends messages directly or for review. Sign in to T3 Connect to use guest links.",
+  "897563729f3cfe9f": [
+    "Guests can watch a thread live and send messages directly or for review. Needs T3 Connect: sign in and link this machine in",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Sharing & access"
+    },
+    ". Turning it off stops every guest link."
   ],
   "3d799f1cb8173d21": [["minutes"], " min"],
   "b6ea58668f6f63ae": [["hours"], " h"],
@@ -23463,7 +23644,6 @@
   "b2226fce546164b9": ["Forward ", ["label"], " to this machine"],
   "e3fcd929eb8ea654": ["Stop ", ["label"]],
   "0a59355a2d512a5a": "Copy URL",
-  "a3a757da09429992": "Background work",
   "16136a6d870d5b26": "Install the app from your TestFlight invite.",
   "84658f5cb40590a6": "Composer: Voice Input",
   "53fdc4b78cdde1a8": "teardown",
@@ -23519,135 +23699,5 @@
   "3fd0c35711e439ed": "voice input dictation punctuation filler words verbatim",
   "a91f00d1d4b45815": "voice input dictation names terms spelling vocabulary",
   "ba12eac4d034922e": "Voice input allowance",
-  "fbe809bbd376a206": "voice input dictation daily limit minutes usage quota",
-  "806f44c2bf6a1aa6": "T3 Code tools",
-  "4794fd5ae2302a97": [["count"], " always allowed"],
-  "c28f422543af48ca": "Always allow in this project",
-  "414c9ade40857df8": "Number",
-  "30d79ff11cedf981": "Thread: Toggle Read/Unread",
-  "1ed037385c0ab77b": "This project's servers",
-  "c05d6d0dace18dc4": "Only agents working in this project get these.",
-  "a9a28873cfcc18bd": "These servers apply to the whole environment. Select All projects to change them.",
-  "87fb3f6be3f8e816": ["Revoke approval for ", ["tool"]],
-  "2c61b7165fa9c4bb": "Uses the headers set here. Every agent in this project gets it.",
-  "c81395b5770debd2": "Needs no sign-in. Every agent in this project gets it.",
-  "929573e3cfc82ae9": "Only one model can be downloaded or changed at a time. Wait for the current one to finish, then try again.",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Set a Home Screen widget ", ["count"], " time"],
-        "other": ["Set Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to set a Home Screen widget ", ["count"], " time"],
-        "other": ["Tried to set Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Listed Home Screen widgets ", ["count"], " time"],
-        "other": ["Listed Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to list Home Screen widgets ", ["count"], " time"],
-        "other": ["Tried to list Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Deleted a Home Screen widget ", ["count"], " time"],
-        "other": ["Deleted Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to delete a Home Screen widget ", ["count"], " time"],
-        "other": ["Tried to delete Home Screen widgets ", ["count"], " times"]
-      }
-    ]
-  ],
-  "c9dfe145a351c5d0": "Home Screen widget",
-  "f50e3d0a2b067ba7": "Home Screen widgets aren't supported on this platform. The next version of the T3 Code phone app can add this widget.",
-  "a0a40e4f3b7652dd": [["label"], " entries"],
-  "6bfbb7478e35f0f6": "dictionary",
-  "08af79b31299d04c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [
-        " ",
-        "via",
-        " ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ]
-    }
-  ],
-  "9be4e622660e62f6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " run under way"],
-        "other": [["count"], " runs under way"]
-      }
-    ]
-  ],
-  "5ef0f0c490befdec": ["Declined · ", ["label"]],
-  "dd7a0e610bf902ea": ["Stopped · ", ["label"]],
-  "9853fc48123a72bc": ["Failed · ", ["label"]],
-  "07376fb60aafbb40": ["Declined · ", ["path"]],
-  "fab434b13ad60559": ["Stopped · ", ["path"]],
-  "ab679a5ba95bf9b2": ["Failed to create ", ["label"]],
-  "ff98175d9ea0ed3b": ["Failed to edit ", ["label"]],
-  "2c35be7a859941f0": ["Creating ", ["label"]],
-  "f438fadd0a448d3c": ["Hide Terminal (", ["shortcut"], ")"],
-  "e78f574e0e98f656": "Hide Terminal",
-  "d95c0ec500affcbd": "Hide",
-  "0f8f5455c3cd666f": ["Created ", ["label"]],
-  "e33b2780c2056117": ["Edited ", ["label"]],
-  "fa7de5b27d4622aa": "Open in new tab",
-  "b81f5fc9003057ee": "Thread: Previous Turn",
-  "173fd40dfa216f55": "Thread: Next Turn",
-  "1d39176684bf17b3": "Couldn't insert skill instructions. Choose a complete, readable local skill file.",
-  "c626556267b04869": "Dictation wasn’t sent. Secure or remove the keys in the original draft, then send again.",
-  "215ec8bfe5df602c": "Still inserting skill instructions into this message.",
-  "3f03e263cdc77407": "Send again once they appear in the draft.",
-  "b782e83d7a9d58a7": "Use one right panel width in every thread. When off, each thread keeps its own width.",
-  "73002d07c97d5cdf": "Reset shared panel width to default",
-  "7617d40445b3d64c": "Use the same right panel width in every thread",
-  "1774ab1bf4f8947d": "Shared panel width",
-  "0a29678f5952bd2d": "right side panel diff changes browser resize size every all threads"
+  "fbe809bbd376a206": "voice input dictation daily limit minutes usage quota"
 }

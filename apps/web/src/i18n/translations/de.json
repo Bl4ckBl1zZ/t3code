@@ -2719,6 +2719,16 @@
   "fa8574804caba656": ["Schläft bei ", ["step"]],
   "2f83677044ff3a39": ["Wartet auf ", ["pool"]],
   "9857884318f5d36c": ["Führt ", ["run"], " aus"],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " Ausführung läuft"],
+        "other": [["count"], " Ausführungen laufen"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Wartet",
   "3f4c4394275ba960": ["Wartet auf ", ["step"]],
   "96e261ec462ae465": "Abgeschlossen",
@@ -3177,6 +3187,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["„", ["name"], "“ überschreitet das Anhanglimit von ", ["size"], "."],
+  "b4761d662bed1fc9": "Ab der letzten Antwort kann kein Fork erstellt werden.",
   "7a852a806bf97a90": "Diese Umgebung war mit diesem Konto über T3 Connect nicht erreichbar.",
   "2cab5cc58b8bf952": "Die Versionen der Geräte-Tools wurden nicht geprüft.",
   "faf9a54c3da0cfa0": "Geräte-Hub",
@@ -3526,6 +3537,8 @@
     " erneut zu versuchen."
   ],
   "bea831d808c58a30": "Server-Update fehlgeschlagen:",
+  "806f44c2bf6a1aa6": "T3 Code-Tools",
+  "4794fd5ae2302a97": [["count"], " immer erlaubt"],
   "7d58eea9b7b3617b": "Die Umgebungsdaten konnten nicht synchronisiert werden.",
   "1f18ce565b54190e": [
     [
@@ -3714,6 +3727,7 @@
     ]
   ],
   "a413c99814db28ad": "Genehmigung für Push-Hooks",
+  "c28f422543af48ca": "In diesem Projekt immer erlauben",
   "a27e1df3756e7612": "Push-Hooks dieses Repositorys ausführen?",
   "cd0fd292769f4198": "Hook-Datei",
   "86fd5e56fce46f08": "Konfigurierter Hook",
@@ -3959,11 +3973,19 @@
   "9993eae2878cea04": "Kontext wird komprimiert",
   "652d49a870f94e28": ["Kontext komprimiert: ", ["before"], " → ", ["after"], " Tokens"],
   "16c02d4e869171fd": "Kontext komprimiert",
+  "5ef0f0c490befdec": ["Abgelehnt · ", ["label"]],
+  "dd7a0e610bf902ea": ["Gestoppt · ", ["label"]],
+  "9853fc48123a72bc": ["Fehlgeschlagen · ", ["label"]],
   "72161971be7a78f6": "Befehl läuft",
   "0ab0a23e9ef2d537": "Befehl fehlgeschlagen",
   "f1a5c9265c6696b0": "Befehl abgelehnt",
   "0e2fac3a29f00795": "Befehl gestoppt",
   "88a050751d858e0e": "Befehl ausgeführt",
+  "07376fb60aafbb40": ["Abgelehnt · ", ["path"]],
+  "fab434b13ad60559": ["Gestoppt · ", ["path"]],
+  "ab679a5ba95bf9b2": [["label"], " konnte nicht erstellt werden"],
+  "ff98175d9ea0ed3b": [["label"], " konnte nicht bearbeitet werden"],
+  "2c35be7a859941f0": [["label"], " wird erstellt"],
   "c86bded629290a45": [
     [
       "count",
@@ -7400,6 +7422,7 @@
   "f1f3d81d2a97f0ed": "Wird initialisiert...",
   "463a465f7da99e88": "Git initialisieren",
   "f138b297bd462725": "Optionen für Git-Aktionen",
+  "2f138fe15b316411": "Summen werden geladen",
   "52a49c91029053f0": "Ordner",
   "49ab62abc64e7594": "Standard-Branch",
   "105f99a4e5b6c362": "Dateien",
@@ -7969,6 +7992,7 @@
   "58be89b53188dea6": "Dadurch wird der Gesprächsverlauf dieses Threads dauerhaft gelöscht.",
   "2713f967f437f01d": "Thread konnte nicht gelöscht werden",
   "2a75a0477e58f02c": ["Projekte: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Projekte durchsuchen",
   "c5411f9b4e5753a8": "Projekte durchsuchen...",
   "a39800db88f2d5c6": ["Projekteinstellungen für ", ["project"]],
@@ -8466,6 +8490,8 @@
   "455a49ba1fb24aef": "Neues Terminal",
   "cbbd08753f9cc234": ["Terminal schließen (", ["shortcut"], ")"],
   "c058cbab7f260701": "Terminal schließen",
+  "f438fadd0a448d3c": ["Terminal ausblenden (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Terminal ausblenden",
   "9b1326a11cfe3308": "Noch keine Terminal-Sitzungen für diesen Thread.",
   "f49a87f1d9610d58": "Läuft, wenn ein Worktree-Thread startet und wenn sein Ordner wiederhergestellt wird",
   "98afc858aabb8604": "Läuft, wenn der Worktree eines Threads entfernt wird",
@@ -9491,6 +9517,8 @@
   "d3287679a6193a80": "Läuft",
   "2188eee8f81b0f51": "Subagent öffnen",
   "b90e87f4b7125237": "Details",
+  "d95c0ec500affcbd": "Ausblenden",
+  "a3a757da09429992": "Hintergrundarbeit",
   "cd4d7b3556bc9fdf": "Das eingefügte Bild ist noch nicht vollständig kopiert. Füge es gleich noch einmal ein.",
   "3a630343c380cc91": "Terminal-Ausgabe kann nicht zu einer Antwort auf eine Frage hinzugefügt werden.",
   "f18898795b277134": "Beantworte oder verwirf zuerst die Frage und füge sie dann zum Chat hinzu.",
@@ -9924,13 +9952,10 @@
   "63f75ec36920cae5": "Die Zwischenablage-API ist beim Kopieren des Gast-Links nicht verfügbar.",
   "c7ba48a2a49be332": "Der Gast-Link konnte nicht in die Zwischenablage kopiert werden.",
   "8d28dd7db37deb81": "Gastlink konnte nicht erstellt werden.",
-  "1d55f26f887d2938": "Teile den Link nur mit Personen, denen du vertraust. Nachrichten und Dateien gehen direkt an den Agenten mit den Berechtigungen dieses Threads.",
-  "b3440a73617aa6bb": "Du genehmigst jede Nachricht, bevor sie den Agenten erreicht.",
   "f6c27c57a1184b52": "Gastlink",
   "f6d06308dde2a062": "Kopieren",
   "738d62a1279097dd": "Ein neuer Link beendet den aktuellen.",
   "22b64f4a5b05269d": "Wird erstellt...",
-  "2f9d95163a0e4431": "Aktuellen Link anzeigen",
   "ec5e89ce54bc1048": "Link erstellen",
   "e2b5f170e6809236": [["guestName"], " ist Gast"],
   "012e3236dca5e881": "Gastlink aktiv",
@@ -9948,14 +9973,9 @@
   "ff14af278ec777a8": ["Nachricht von ", ["guestName"], " verwerfen"],
   "8f08cbfce09b2162": ["Nachricht von ", ["guestName"], " senden"],
   "1b8e5125412bfefb": "Mit Gast teilen",
-  "971bc05a59c0fbf3": "Der Gast sieht den Thread wie du, einschließlich Befehlsausgabe und Überlegungen des Agenten.",
-  "4d554395d1ad89b9": "Direkte Nachrichten an den Agenten erlauben",
-  "df339b74e0fa096d": "Jeder mit diesem Link kann beitreten, bis du die Freigabe beendest.",
   "abd89e9eefedf11b": "Fertig",
-  "22922bbdd21604ec": "Neuen Link erstellen",
   "18d166056c1ab6ff": "Freigabe beenden",
   "7a2d510eac9e4587": "Gastlink abgelaufen",
-  "cdcb87fe80e36c7e": "Direktversand",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",
   "f8aff030f772cdeb": "Rechner, auf dem fortgesetzt wird",
   "95aa1ee493ef0d9d": "Verknüpfte Rechner werden abgefragt…",
@@ -10089,7 +10109,6 @@
   "1b701d046029f013": "Datei kann nicht im Browser geöffnet werden",
   "e302f2ff8b95e12b": "Relativer Pfad konnte nicht kopiert werden",
   "62464c2e857ca14f": "Vollständiger Pfad konnte nicht kopiert werden",
-  "b0f0eb1ac68d5dc8": "Zwischenablage-API nicht verfügbar.",
   "c0da2587fc795ced": "Medienvorschau",
   "ca22903258f8a238": "Im integrierten Browser öffnen",
   "46377bad527326ed": "Herunterladen",
@@ -11468,6 +11487,8 @@
   "8adb8d5bf0dd8021": "Rechnerauslastung",
   "65ffeb57c792abf4": "Herkunft und Nebenchats",
   "be81ceabbb653b72": ["Bearbeitet ", ["label"]],
+  "0f8f5455c3cd666f": [["label"], " erstellt"],
+  "e33b2780c2056117": [["label"], " bearbeitet"],
   "42f51f3ddf0d05fa": ["Sucht im Web nach ", ["label"]],
   "d5e49858274cf431": ["Sucht nach ", ["label"]],
   "d68b45e475008816": [["text"], " Mehr im Thread."],
@@ -11575,6 +11596,7 @@
   "9b9e4718603d7ee4": "Antwortmodell für diesen Thread wechseln",
   "7622fc5f36567f48": "Eine Nebenfrage in einem neuen Nebenchat stellen",
   "fc03ea4f0b8998b7": "Wie /side",
+  "18617c48ad63b6fb": "Ab der letzten Antwort forken",
   "cdba0f49a3696806": "Eine neue Sitzung starten; frühere Nachrichten bleiben sichtbar",
   "5b64e8bec77304dd": "Anbieterbefehl ausführen",
   "e9be2b28ba668425": [["scope"], "-Skill"],
@@ -12485,6 +12507,7 @@
   "56d3f4a265db57b9": "Wird aktualisiert…",
   "17b6d4a362afabc4": "Dateien aktualisieren",
   "3e7ac644de5ef747": "Dateien durchsuchen",
+  "fa7de5b27d4622aa": "In neuem Tab öffnen",
   "c505637f45050dc1": "Vorschau öffnen",
   "9b06e8601b5b3727": "Erwähnung kopieren",
   "b0e67819483ba238": "Erwähnung konnte nicht kopiert werden",
@@ -12813,16 +12836,16 @@
   "6040bfe66c32b5d2": "Abfrage des Arbeitsbereichs fehlgeschlagen.",
   "ba30c99f384b47e2": ["'", ["path"], "' existiert nicht."],
   "889dc706634b035f": "Ordner kann nicht geladen werden.",
+  "fd0322cdd77dacec": "Dateidownload wird vorbereitet…",
   "5b1c5de444b1e917": "Datei konnte nicht heruntergeladen werden",
   "d498e8e9a32fe62b": "Der Server ist nicht erreichbar.",
   "0f6d03b1323bca27": "Etwas ist schiefgelaufen. Versuche es erneut.",
   "7227c80299491e90": "Gesendet",
   "480022a9b9a61408": "Dieser Link ist abgelaufen oder ungültig",
-  "f7c11eed11569c4b": "Öffne den Thread erneut in T3 Code oder bitte den Besitzer um einen neuen Link.",
   "df5572b5037fcc00": "Dieser Link ist abgelaufen",
   "b9c414af6d2a3ed0": "Der Besitzer hat die Freigabe dieses Threads beendet.",
   "f6edcb17e2af24fe": "Dein Name",
-  "20a4002e71fd1ea9": "Zu T3 Code hinzufügen",
+  "04251538afa1eaf4": "Besitzer",
   "f5506b73a24c8877": "Du",
   "9133aab202ae40be": ["Modell: ", ["model"]],
   "d850daf1b6b2ef12": "Angehängte Dateien",
@@ -12831,13 +12854,7 @@
   "da213f610a6cea88": "Senden",
   "cca4308fd3271348": "Einem geteilten Thread beitreten",
   "5ff008032f77bf33": "Beitreten",
-  "ee1fe6e425f872ab": "Der Besitzer sieht deinen Namen neben deinen Nachrichten.",
-  "7b696fc0235c5130": "Direkt an den Agenten gesendet",
   "dc1543f009a27f50": "Der Besitzer genehmigt jede Nachricht",
-  "64d03c47a6e19382": "Der geteilte Thread konnte nicht geöffnet werden. Versuche es auf der Gastseite erneut.",
-  "3a0cf36e5269fdc9": "Geteilten Thread entfernen",
-  "d5c67d96c8b0bcd8": "Der geteilte Thread konnte nicht entfernt werden.",
-  "c1acfaedce3033a6": ["Den geteilten Thread von ", ["host"], " in deinem Konto speichern?"],
   "adbd941b0bcc0657": ["Noch ", ["hours"], " Std."],
   "ef237bd6b17dbad7": ["Noch ", ["minutes"], " Min."],
   "9c9580fffa6eb6c2": ["Hänge bis zu ", ["count"], " Dateien an eine Nachricht an."],
@@ -13284,8 +13301,6 @@
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Aktivieren: ", ["agent"]],
   "d2c60c72dce56502": "Anmelden",
-  "777bcd512498bc96": "Mit mir geteilt",
-  "11d647aba8edc375": "Zu T3 Code hinzufügen",
   "c3d8d2c3bec5635f": "Einrichten",
   "5efc72c86adec3f5": "Diese Verbindung kann keine Terminals steuern.",
   "441292fac46ad155": "Diese Verbindung kann keine Agenten verwalten.",
@@ -15465,6 +15480,7 @@
   "7b11edc242a29002": "Im Review",
   "5fdab46eb9ca236f": "Verfasst",
   "bfe64d19a9ab2aa8": "Merge-Bereitschaft",
+  "414c9ade40857df8": "Nummer",
   "b6edb2d330721604": "Wartet auf mich",
   "331f9006b4859f9c": "Neueste angezeigt",
   "982b7558f3bba684": "Älteste angezeigt",
@@ -17563,6 +17579,9 @@
   "7e162f5e585f704e": "Thread: Stoppen",
   "fc6b079f314157b8": "Thread: Vorheriger",
   "1c49865d3474a6fc": "Thread: Nächster",
+  "b81f5fc9003057ee": "Thread: Vorherige Runde",
+  "173fd40dfa216f55": "Thread: Nächste Runde",
+  "30d79ff11cedf981": "Thread: Zwischen gelesen und ungelesen wechseln",
   "f3d8f81de0f3f663": "Thread: Erledigen",
   "81af34b9e2bb4ed7": "Thread: Anheften",
   "8298dd9ebe225f36": "Thread: Titel neu erzeugen",
@@ -17618,6 +17637,7 @@
   "7654e172ff3b2511": "Tastenkürzel konnte nicht entfernt werden",
   "f8c163a469780599": "Das Tastenkürzel wurde nicht entfernt.",
   "0d1271defa812dae": "keybindings.json öffnen",
+  "7baeba88b961ec4c": "Umgebungsweite Einstellung. Wähle „Alle Projekte“, um sie zu ändern.",
   "ba861fd9cbf4595e": "Verbinde eine Umgebung, um Tastenkürzel zu ändern.",
   "d2579ef5c9a5da83": "Diese Verbindung kann Tastenkürzel anzeigen, aber nicht ändern.",
   "64b7e0256ef5677d": "T3 Code erkennt diese Bedingung noch nicht. Sie kann trotzdem gespeichert werden, greift aber möglicherweise nicht, sofern die Laufzeit sie nicht bereitstellt.",
@@ -19021,7 +19041,7 @@
     ", um seine Geheimnisanbieter zu verwalten."
   ],
   "13d4f258e93f1dc1": "Verbinde eine Umgebung, um die Geheimnisanbieter zu verwalten, aus denen ihre Anbietervariablen lesen.",
-  "88466f5a03be2419": "Umgebungsweite Einstellung. Wähle eine Umgebung, um sie zu ändern.",
+  "613ad09677b05c45": "Umgebungsweite Einstellung. Wähle „Alle Projekte“, um sie zu ändern.",
   "086f5a6d6476d383": [
     {
       "i": 1,
@@ -20777,6 +20797,10 @@
   "c8d5543577ecec87": "Anweisungen für Thread-Titel auf Standard zurücksetzen",
   "4a1a459e284d0d3e": "Titel auf wenige Wörter beschränken. Mit dem Hauptthema beginnen.",
   "66029954dc3532cb": "MCP-Server",
+  "1ed037385c0ab77b": "Server dieses Projekts",
+  "c05d6d0dace18dc4": "Nur Agenten, die in diesem Projekt arbeiten, erhalten diese.",
+  "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
+  "87fb3f6be3f8e816": ["Genehmigung für ", ["tool"], " widerrufen"],
   "f0636125267e255b": ["Abmelden fehlgeschlagen: ", ["server"]],
   "7f29049c25857579": ["Abgemeldet von ", ["server"]],
   "50c4ca8304c74866": [["server"], " konnte nicht entfernt werden"],
@@ -20812,8 +20836,10 @@
   "56f2dbd498ad43c7": "Konnte ihn nicht erreichen, um eine Anmeldung zu prüfen.",
   "6e26e63dc5feafca": "Nutzt Header",
   "f32721eb9465ffc3": "Nutzt die hier gesetzten Header. Jeder Agent erhält ihn.",
+  "2c61b7165fa9c4bb": "Nutzt die hier gesetzten Header. Jeder Agent in diesem Projekt erhält ihn.",
   "599789f783e8fee1": "Keine Anmeldung",
   "9eac33b5dfe37339": "Braucht keine Anmeldung. Jeder Agent erhält ihn.",
+  "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
   "df44fd2648fe2216": "Läuft auf diesem Rechner; Agenten starten ihn selbst.",
   "9707bea3eb79cb1a": "Unverschlüsseltes HTTP zu einem anderen Rechner; T3 Code sendet keine Anmeldung dorthin.",
   "87f474254f5564fe": "In den Einstellungen deaktiviert.",
@@ -20945,6 +20971,7 @@
     " nicht mehr verwenden; die Datei bleibt auf der Festplatte"
   ],
   "d810ec7c6078968a": [["name"], " löschen"],
+  "929573e3cfc82ae9": "Es kann immer nur ein Modell gleichzeitig heruntergeladen oder geändert werden. Warten Sie, bis der aktuelle Vorgang abgeschlossen ist, und versuchen Sie es dann erneut.",
   "07eef13e9bd59a25": "Wörter hinzufügen, durch Kommas getrennt",
   "79bd76f73cb78738": ["Ein Wort oder eine Phrase zu ", ["label"], " hinzufügen"],
   "77c7740b0f77268b": ["Alias für ", ["term"]],
@@ -21214,7 +21241,6 @@
   "e84e6c201ab89df1": "Auf übernommenen Wert zurücksetzen",
   "ee3a7b625ec7399d": "Dieser Verbindung fehlt die Berechtigung, Einstellungen in der primären Umgebung zu ändern.",
   "68449937bfdab97c": "Verbinde die ausgewählte Umgebung erneut, um diese Einstellung zu ändern.",
-  "2e31de228d8d4aa6": "Umgebungsweite Einstellung. Wähle eine Umgebung, um sie zu ändern.",
   "ef28651b439c7ef2": "Auf diesem Gerät gespeichert. Wähle „Alle Projekte“, um sie zu ändern.",
   "4bec371d2bc40155": "Unterschiedlich in den ausgewählten Umgebungen",
   "3e5dfaef8d5cc08a": "Für dieses Projekt überschrieben",
@@ -22349,6 +22375,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Umgebungen filtern",
   "05df841368f3c7ec": "Einige Umgebungen konnten keine Nutzung melden",
   "d66fb5526257009b": "Wird gescannt…",
   "9e0cde6ba449c59f": "Bereit",
@@ -23422,7 +23449,6 @@
   "33f48a29f21532b7": "Thread: In eigenem Fenster öffnen",
   "4d8fc9313e363b2d": "Öffne einen Thread in einem eigenen Fenster, über sein Titel- oder Rechtsklickmenü.",
   "d5955ff43dc976f4": "Thread-Pop-out-Fenster",
-  "3e333249b5870d70": "Gäste können einen Thread live verfolgen und Nachrichten direkt oder zur Prüfung senden. Melde dich für Gastlinks bei T3 Connect an.",
   "0419a86dcbff1088": "beta popout ablösen schwebend eigenständig thread fenster",
   "1157f537c401b4c1": "Subagenten anzeigen",
   "812a2837be6f89a7": "Dieser Thread hat noch keine Subagenten.",
@@ -23589,16 +23615,6 @@
   "66825eec862c9c1c": "Schalte nur ein, was du ausprobieren möchtest. Du kannst alles hier später wieder ausschalten.",
   "454bb336dd9f898e": "Zurück",
   "0cba1f5dd57f69fe": "Verstanden",
-  "897563729f3cfe9f": [
-    "Gäste können einen Thread live verfolgen und Nachrichten direkt oder zur Prüfung senden. Erfordert T3 Connect: Melde dich an und verknüpfe diesen Rechner unter",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "Freigabe & Zugriff"
-    },
-    ". Beim Ausschalten werden alle Gastlinks beendet."
-  ],
   "7fb7ec3e37bcad13": "Speichern fehlgeschlagen. Versuch es noch einmal.",
   "a1cf50ddc345b7f3": "Archivierte Threads durchsuchen",
   "7396d44bd1e6a2d7": "Suche leeren",
@@ -23698,6 +23714,169 @@
         "stopped": "Durchsuchen von T3-Tools abgebrochen"
       }
     ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal festgelegt"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal festgelegt"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal festzulegen"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal festzulegen"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal gelöscht"],
+        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal gelöscht"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal zu löschen"],
+        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal zu löschen"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Home-Bildschirm-Widget",
+  "f50e3d0a2b067ba7": "Home-Bildschirm-Widgets werden auf dieser Plattform nicht unterstützt. Die nächste Version der T3 Code-App für Handys kann dieses Widget hinzufügen.",
+  "a0a40e4f3b7652dd": [["label"], ": Einträge"],
+  "6bfbb7478e35f0f6": "Wörterbuch",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " über ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
+  "c626556267b04869": "Das Diktat wurde nicht gesendet. Sichere oder entferne die Schlüssel im ursprünglichen Entwurf und sende ihn erneut.",
+  "215ec8bfe5df602c": "Die Skill-Anweisungen werden noch in diese Nachricht eingefügt.",
+  "3f03e263cdc77407": "Sende erneut, sobald sie im Entwurf erscheinen.",
+  "1774ab1bf4f8947d": "Gemeinsame Panelbreite",
+  "0a29678f5952bd2d": "rechts Seite Panel Diff Änderungen Browser Größe anpassen alle jeder Threads",
+  "b782e83d7a9d58a7": "In jedem Thread dieselbe Breite für das rechte Panel verwenden. Wenn deaktiviert, behält jeder Thread seine eigene Breite.",
+  "73002d07c97d5cdf": "Gemeinsame Panelbreite auf Standard zurücksetzen",
+  "7617d40445b3d64c": "In jedem Thread dieselbe Breite für das rechte Panel verwenden",
+  "ecc1823f3b7b99dc": [["label"], " Konto für ", ["owner"], " auf ", ["host"]],
+  "371d90deafc56de4": [["label"], " Konto für ", ["repository"], " auf ", ["host"]],
+  "54603e12d94d2b7d": [["label"], " Konto · ", ["environment"]],
+  "d9d03bb9f1e156ab": [["label"], " Konto"],
+  "639231705b9eebf8": "Die gewählte Anmeldung ist nicht mehr angemeldet, daher wird das Standardkonto verwendet.",
+  "cdea84304882e4b6": [
+    "Die Anmeldung, mit der Pull Requests in ",
+    ["repository"],
+    " gelesen und geschrieben werden. Standard folgt dem Besitzer ",
+    ["owner"],
+    " in den Versionskontrolle-Einstellungen."
+  ],
+  "a21254b9f28477f8": [["label"], " Konto für ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Standard (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Standard",
+  "9074ac3bf0bf490a": [
+    "Diese Anmeldung ist nicht mehr angemeldet, daher verwendet ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " das Standardkonto."
+  ],
+  "4e1b110c75783939": "Überschreibung entfernen",
+  "8c55d525001ecbb6": "Repository-Besitzer",
+  "4e15e440ba9dc3f5": "Repositorys",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " ist auf dem Server gesetzt und überschreibt diese Auswahl, bis es entfernt wird."
+  ],
+  "aaa9c9ba42349d8f": ["Überschreibung entfernen für ", ["name"]],
+  "a53fb5c2c4ea1862": "Standardkonto",
+  "db7510b9fd01d062": "Überschreibungen",
+  "4b0d04596075e4c8": "Jedes Repository verwendet das Standardkonto. Füge eine Überschreibung hinzu, um für einen Besitzer oder ein Repository eine andere Anmeldung zu verwenden.",
+  "1c62629150f90c20": "Alle Repositorys dieses Besitzers",
+  "d474542c17ada902": "Überschreibung hinzufügen",
+  "8077d6efcae6cf94": "Issues werden geladen",
+  "1d55f26f887d2938": "Teile den Link nur mit Personen, denen du vertraust. Nachrichten und Dateien gehen direkt an den Agenten mit den Berechtigungen dieses Threads.",
+  "b3440a73617aa6bb": "Du genehmigst jede Nachricht, bevor sie den Agenten erreicht.",
+  "2f9d95163a0e4431": "Aktuellen Link anzeigen",
+  "971bc05a59c0fbf3": "Der Gast sieht den Thread wie du, einschließlich Befehlsausgabe und Überlegungen des Agenten.",
+  "4d554395d1ad89b9": "Direkte Nachrichten an den Agenten erlauben",
+  "df339b74e0fa096d": "Jeder mit diesem Link kann beitreten, bis du die Freigabe beendest.",
+  "22922bbdd21604ec": "Neuen Link erstellen",
+  "cdcb87fe80e36c7e": "Direktversand",
+  "f7c11eed11569c4b": "Öffne den Thread erneut in T3 Code oder bitte den Besitzer um einen neuen Link.",
+  "20a4002e71fd1ea9": "Zu T3 Code hinzufügen",
+  "ee1fe6e425f872ab": "Der Besitzer sieht deinen Namen neben deinen Nachrichten.",
+  "7b696fc0235c5130": "Direkt an den Agenten gesendet",
+  "64d03c47a6e19382": "Der geteilte Thread konnte nicht geöffnet werden. Versuche es auf der Gastseite erneut.",
+  "3a0cf36e5269fdc9": "Geteilten Thread entfernen",
+  "d5c67d96c8b0bcd8": "Der geteilte Thread konnte nicht entfernt werden.",
+  "c1acfaedce3033a6": ["Den geteilten Thread von ", ["host"], " in deinem Konto speichern?"],
+  "777bcd512498bc96": "Mit mir geteilt",
+  "11d647aba8edc375": "Zu T3 Code hinzufügen",
+  "3e333249b5870d70": "Gäste können einen Thread live verfolgen und Nachrichten direkt oder zur Prüfung senden. Melde dich für Gastlinks bei T3 Connect an.",
+  "897563729f3cfe9f": [
+    "Gäste können einen Thread live verfolgen und Nachrichten direkt oder zur Prüfung senden. Erfordert T3 Connect: Melde dich an und verknüpfe diesen Rechner unter",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Freigabe & Zugriff"
+    },
+    ". Beim Ausschalten werden alle Gastlinks beendet."
   ],
   "3d799f1cb8173d21": [["minutes"], " Min."],
   "b6ea58668f6f63ae": [["hours"], " Std."],
@@ -23846,7 +24025,6 @@
   "b2226fce546164b9": [["label"], " an diesen Rechner weiterleiten"],
   "e3fcd929eb8ea654": [["label"], " stoppen"],
   "0a59355a2d512a5a": "URL kopieren",
-  "a3a757da09429992": "Hintergrundarbeit",
   "16136a6d870d5b26": "Installiere die App über deine TestFlight-Einladung.",
   "84658f5cb40590a6": "Eingabefeld: Spracheingabe",
   "53fdc4b78cdde1a8": "Teardown",
@@ -23902,133 +24080,5 @@
   "3fd0c35711e439ed": "spracheingabe diktat zeichensetzung füllwörter wörtlich",
   "a91f00d1d4b45815": "spracheingabe diktat namen begriffe schreibweise vokabular",
   "ba12eac4d034922e": "Spracheingabe-Kontingent",
-  "fbe809bbd376a206": "spracheingabe diktat tageslimit minuten nutzung kontingent",
-  "806f44c2bf6a1aa6": "T3 Code-Tools",
-  "4794fd5ae2302a97": [["count"], " immer erlaubt"],
-  "c28f422543af48ca": "In diesem Projekt immer erlauben",
-  "414c9ade40857df8": "Nummer",
-  "30d79ff11cedf981": "Thread: Zwischen gelesen und ungelesen wechseln",
-  "1ed037385c0ab77b": "Server dieses Projekts",
-  "c05d6d0dace18dc4": "Nur Agenten, die in diesem Projekt arbeiten, erhalten diese.",
-  "a9a28873cfcc18bd": "Diese Server gelten für die gesamte Umgebung. Wähle „Alle Projekte“, um sie zu ändern.",
-  "87fb3f6be3f8e816": ["Genehmigung für ", ["tool"], " widerrufen"],
-  "2c61b7165fa9c4bb": "Nutzt die hier gesetzten Header. Jeder Agent in diesem Projekt erhält ihn.",
-  "c81395b5770debd2": "Braucht keine Anmeldung. Jeder Agent in diesem Projekt erhält ihn.",
-  "929573e3cfc82ae9": "Es kann immer nur ein Modell gleichzeitig heruntergeladen oder geändert werden. Warten Sie, bis der aktuelle Vorgang abgeschlossen ist, und versuchen Sie es dann erneut.",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal festgelegt"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal festgelegt"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal festzulegen"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal festzulegen"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal aufgelistet"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal aufzulisten"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Home-Bildschirm-Widget ", ["count"], "-mal gelöscht"],
-        "other": ["Home-Bildschirm-Widgets ", ["count"], "-mal gelöscht"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Versucht, ein Home-Bildschirm-Widget ", ["count"], "-mal zu löschen"],
-        "other": ["Versucht, Home-Bildschirm-Widgets ", ["count"], "-mal zu löschen"]
-      }
-    ]
-  ],
-  "c9dfe145a351c5d0": "Home-Bildschirm-Widget",
-  "f50e3d0a2b067ba7": "Home-Bildschirm-Widgets werden auf dieser Plattform nicht unterstützt. Die nächste Version der T3 Code-App für Handys kann dieses Widget hinzufügen.",
-  "a0a40e4f3b7652dd": [["label"], ": Einträge"],
-  "6bfbb7478e35f0f6": "Wörterbuch",
-  "08af79b31299d04c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [
-        " über ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ]
-    }
-  ],
-  "9be4e622660e62f6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " Ausführung läuft"],
-        "other": [["count"], " Ausführungen laufen"]
-      }
-    ]
-  ],
-  "5ef0f0c490befdec": ["Abgelehnt · ", ["label"]],
-  "dd7a0e610bf902ea": ["Gestoppt · ", ["label"]],
-  "9853fc48123a72bc": ["Fehlgeschlagen · ", ["label"]],
-  "07376fb60aafbb40": ["Abgelehnt · ", ["path"]],
-  "fab434b13ad60559": ["Gestoppt · ", ["path"]],
-  "ab679a5ba95bf9b2": [["label"], " konnte nicht erstellt werden"],
-  "ff98175d9ea0ed3b": [["label"], " konnte nicht bearbeitet werden"],
-  "2c35be7a859941f0": [["label"], " wird erstellt"],
-  "f438fadd0a448d3c": ["Terminal ausblenden (", ["shortcut"], ")"],
-  "e78f574e0e98f656": "Terminal ausblenden",
-  "d95c0ec500affcbd": "Ausblenden",
-  "0f8f5455c3cd666f": [["label"], " erstellt"],
-  "e33b2780c2056117": [["label"], " bearbeitet"],
-  "fa7de5b27d4622aa": "In neuem Tab öffnen",
-  "b81f5fc9003057ee": "Thread: Vorherige Runde",
-  "173fd40dfa216f55": "Thread: Nächste Runde",
-  "1d39176684bf17b3": "Die Skill-Anweisungen konnten nicht eingefügt werden. Wähle eine vollständige, lesbare lokale Skill-Datei.",
-  "c626556267b04869": "Das Diktat wurde nicht gesendet. Sichere oder entferne die Schlüssel im ursprünglichen Entwurf und sende ihn erneut.",
-  "215ec8bfe5df602c": "Die Skill-Anweisungen werden noch in diese Nachricht eingefügt.",
-  "3f03e263cdc77407": "Sende erneut, sobald sie im Entwurf erscheinen.",
-  "1774ab1bf4f8947d": "Gemeinsame Panelbreite",
-  "0a29678f5952bd2d": "rechts Seite Panel Diff Änderungen Browser Größe anpassen alle jeder Threads",
-  "b782e83d7a9d58a7": "In jedem Thread dieselbe Breite für das rechte Panel verwenden. Wenn deaktiviert, behält jeder Thread seine eigene Breite.",
-  "73002d07c97d5cdf": "Gemeinsame Panelbreite auf Standard zurücksetzen",
-  "7617d40445b3d64c": "In jedem Thread dieselbe Breite für das rechte Panel verwenden"
+  "fbe809bbd376a206": "spracheingabe diktat tageslimit minuten nutzung kontingent"
 }

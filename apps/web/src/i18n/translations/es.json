@@ -2704,6 +2704,16 @@
   "fa8574804caba656": ["Durmiendo en ", ["step"]],
   "2f83677044ff3a39": ["En cola para ", ["pool"]],
   "9857884318f5d36c": ["Ejecuta ", ["run"]],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " ejecución en curso"],
+        "other": [["count"], " ejecuciones en curso"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Esperando",
   "3f4c4394275ba960": ["Esperando a ", ["step"]],
   "96e261ec462ae465": "Finalizada",
@@ -3143,6 +3153,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' supera el límite de adjuntos de ", ["size"], "."],
+  "b4761d662bed1fc9": "No se puede bifurcar desde la última respuesta.",
   "7a852a806bf97a90": "No se pudo llegar a ese entorno a través de T3 Connect con esta cuenta.",
   "2cab5cc58b8bf952": "No se han comprobado las versiones de las herramientas del dispositivo.",
   "faf9a54c3da0cfa0": "Device hub",
@@ -3485,6 +3496,8 @@
     "."
   ],
   "bea831d808c58a30": "Falló la actualización del servidor:",
+  "806f44c2bf6a1aa6": "Herramientas de T3 Code",
+  "4794fd5ae2302a97": ["Siempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "No se pudieron sincronizar los datos del entorno.",
   "1f18ce565b54190e": [
     [
@@ -3673,6 +3686,7 @@
     ]
   ],
   "a413c99814db28ad": "Aprobación de hooks de push",
+  "c28f422543af48ca": "Permitir siempre en este proyecto",
   "a27e1df3756e7612": "¿Ejecutar los hooks de push de este repositorio?",
   "cd0fd292769f4198": "Archivo de hook",
   "86fd5e56fce46f08": "Hook configurado",
@@ -3922,11 +3936,19 @@
   "9993eae2878cea04": "Compactando el contexto",
   "652d49a870f94e28": ["Contexto compactado de ", ["before"], " → ", ["after"], " tokens"],
   "16c02d4e869171fd": "Contexto compactado",
+  "5ef0f0c490befdec": ["Rechazado · ", ["label"]],
+  "dd7a0e610bf902ea": ["Detenido · ", ["label"]],
+  "9853fc48123a72bc": ["Error · ", ["label"]],
   "72161971be7a78f6": "Ejecutando comando",
   "0ab0a23e9ef2d537": "Comando fallido",
   "f1a5c9265c6696b0": "Comando rechazado",
   "0e2fac3a29f00795": "Comando detenido",
   "88a050751d858e0e": "Comando ejecutado",
+  "07376fb60aafbb40": ["Rechazado · ", ["path"]],
+  "fab434b13ad60559": ["Detenido · ", ["path"]],
+  "ab679a5ba95bf9b2": ["No se pudo crear ", ["label"]],
+  "ff98175d9ea0ed3b": ["No se pudo editar ", ["label"]],
+  "2c35be7a859941f0": ["Creando ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -7331,6 +7353,7 @@
   "f1f3d81d2a97f0ed": "Inicializando...",
   "463a465f7da99e88": "Inicializar Git",
   "f138b297bd462725": "Opciones de acciones de Git",
+  "2f138fe15b316411": "Cargando totales",
   "52a49c91029053f0": "Carpeta",
   "49ab62abc64e7594": "Rama predeterminada",
   "105f99a4e5b6c362": "Archivos",
@@ -7907,6 +7930,7 @@
   "58be89b53188dea6": "Esto borra de forma permanente el historial de conversación de este hilo.",
   "2713f967f437f01d": "No se pudo eliminar el hilo",
   "2a75a0477e58f02c": ["Proyectos: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Buscar proyectos",
   "c5411f9b4e5753a8": "Buscar proyectos...",
   "a39800db88f2d5c6": ["Ajustes del proyecto ", ["project"]],
@@ -8423,6 +8447,8 @@
   "455a49ba1fb24aef": "Nueva terminal",
   "cbbd08753f9cc234": ["Cerrar terminal (", ["shortcut"], ")"],
   "c058cbab7f260701": "Cerrar terminal",
+  "f438fadd0a448d3c": ["Ocultar terminal (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Ocultar terminal",
   "9b1326a11cfe3308": "Aún no hay sesiones de terminal en este hilo.",
   "f49a87f1d9610d58": "Se ejecuta cuando empieza un hilo en un worktree y cuando se restaura su carpeta",
   "98afc858aabb8604": "Se ejecuta cuando se elimina el worktree de un hilo",
@@ -9405,6 +9431,8 @@
   "d3287679a6193a80": "En ejecución",
   "2188eee8f81b0f51": "Abrir subagente",
   "b90e87f4b7125237": "Detalles",
+  "d95c0ec500affcbd": "Ocultar",
+  "a3a757da09429992": "Trabajo en segundo plano",
   "cd4d7b3556bc9fdf": "La imagen pegada aún no ha terminado de copiarse. Vuelve a pegarla en un momento.",
   "3a630343c380cc91": "La salida de la terminal no se puede añadir a la respuesta de una pregunta.",
   "f18898795b277134": "Responde o descarta primero la pregunta y luego añádelo al chat.",
@@ -9833,13 +9861,10 @@
   "63f75ec36920cae5": "La API del portapapeles no está disponible al copiar el enlace de invitado.",
   "c7ba48a2a49be332": "No se pudo copiar el enlace de invitado al portapapeles.",
   "8d28dd7db37deb81": "No se pudo crear un enlace de invitado.",
-  "1d55f26f887d2938": "Comparte el enlace solo con personas de confianza. Los mensajes y archivos llegan directamente al agente con los permisos de este hilo.",
-  "b3440a73617aa6bb": "Apruebas cada mensaje antes de que llegue al agente.",
   "f6c27c57a1184b52": "Enlace de invitado",
   "f6d06308dde2a062": "Copiar",
   "738d62a1279097dd": "Un enlace nuevo invalida el actual.",
   "22b64f4a5b05269d": "Creando...",
-  "2f9d95163a0e4431": "Mostrar enlace actual",
   "ec5e89ce54bc1048": "Crear enlace",
   "e2b5f170e6809236": [["guestName"], " es un invitado"],
   "012e3236dca5e881": "Enlace de invitado activo",
@@ -9857,14 +9882,9 @@
   "ff14af278ec777a8": ["Descartar el mensaje de ", ["guestName"]],
   "8f08cbfce09b2162": ["Enviar el mensaje de ", ["guestName"]],
   "1b8e5125412bfefb": "Compartir con un invitado",
-  "971bc05a59c0fbf3": "El invitado ve el hilo igual que tú, incluida la salida de los comandos y el razonamiento del agente.",
-  "4d554395d1ad89b9": "Permitir mensajes directos al agente",
-  "df339b74e0fa096d": "Cualquier persona con el enlace puede unirse hasta que dejes de compartir el hilo.",
   "abd89e9eefedf11b": "Listo",
-  "22922bbdd21604ec": "Crear enlace nuevo",
   "18d166056c1ab6ff": "Dejar de compartir",
   "7a2d510eac9e4587": "El enlace de invitado caducó",
-  "cdcb87fe80e36c7e": "Envío directo",
   "a43197fc01c3931b": "No se pudo mover el hilo.",
   "f8aff030f772cdeb": "Máquina en la que continuar",
   "95aa1ee493ef0d9d": "Consultando las máquinas vinculadas…",
@@ -9998,7 +10018,6 @@
   "1b701d046029f013": "No se puede abrir el archivo en el navegador",
   "e302f2ff8b95e12b": "No se pudo copiar la ruta relativa",
   "62464c2e857ca14f": "No se pudo copiar la ruta completa",
-  "b0f0eb1ac68d5dc8": "La API del portapapeles no está disponible.",
   "c0da2587fc795ced": "Vista previa del contenido",
   "ca22903258f8a238": "Abrir en el navegador integrado",
   "46377bad527326ed": "Descargar",
@@ -11337,6 +11356,8 @@
   "8adb8d5bf0dd8021": "Carga del equipo",
   "65ffeb57c792abf4": "Linaje y chats laterales",
   "be81ceabbb653b72": ["Editando ", ["label"]],
+  "0f8f5455c3cd666f": ["Se creó ", ["label"]],
+  "e33b2780c2056117": ["Se editó ", ["label"]],
   "42f51f3ddf0d05fa": ["Buscando ", ["label"], " en la web"],
   "d5e49858274cf431": ["Buscando ", ["label"]],
   "d68b45e475008816": [["text"], " Más en el hilo."],
@@ -11450,6 +11471,7 @@
   "9b9e4718603d7ee4": "Cambiar el modelo de respuesta de este hilo",
   "7622fc5f36567f48": "Hacer una pregunta aparte en un chat lateral nuevo",
   "fc03ea4f0b8998b7": "Igual que /side",
+  "18617c48ad63b6fb": "Bifurcar desde la última respuesta",
   "cdba0f49a3696806": "Iniciar una sesión nueva; los mensajes anteriores siguen visibles",
   "5b64e8bec77304dd": "Ejecutar comando del proveedor",
   "e9be2b28ba668425": ["Skill de ", ["scope"]],
@@ -12362,6 +12384,7 @@
   "56d3f4a265db57b9": "Actualizando…",
   "17b6d4a362afabc4": "Actualizar archivos",
   "3e7ac644de5ef747": "Buscar archivos",
+  "fa7de5b27d4622aa": "Abrir en una pestaña nueva",
   "c505637f45050dc1": "Abrir vista previa",
   "9b06e8601b5b3727": "Copiar mención",
   "b0e67819483ba238": "No se pudo copiar la mención",
@@ -12682,16 +12705,16 @@
   "6040bfe66c32b5d2": "Falló la consulta al espacio de trabajo.",
   "ba30c99f384b47e2": ["'", ["path"], "' no existe."],
   "889dc706634b035f": "No se puede cargar la carpeta.",
+  "fd0322cdd77dacec": "Preparando la descarga del archivo…",
   "5b1c5de444b1e917": "No se pudo descargar el archivo",
   "d498e8e9a32fe62b": "No se pudo acceder al servidor.",
   "0f6d03b1323bca27": "Algo salió mal. Vuelve a intentarlo.",
   "7227c80299491e90": "Enviado",
   "480022a9b9a61408": "Este enlace terminó o no es válido",
-  "f7c11eed11569c4b": "Vuelve a abrir el hilo en T3 Code o pide otro enlace al propietario.",
   "df5572b5037fcc00": "Este enlace terminó",
   "b9c414af6d2a3ed0": "El propietario dejó de compartir este hilo.",
   "f6edcb17e2af24fe": "Tu nombre",
-  "20a4002e71fd1ea9": "Añadir a T3 Code",
+  "04251538afa1eaf4": "Propietario",
   "f5506b73a24c8877": "Tú",
   "9133aab202ae40be": ["Modelo: ", ["model"]],
   "d850daf1b6b2ef12": "Archivos adjuntos",
@@ -12700,13 +12723,7 @@
   "da213f610a6cea88": "Enviar",
   "cca4308fd3271348": "Unirse a un hilo compartido",
   "5ff008032f77bf33": "Unirse",
-  "ee1fe6e425f872ab": "El propietario ve tu nombre junto a tus mensajes.",
-  "7b696fc0235c5130": "Enviado directamente al agente",
   "dc1543f009a27f50": "El propietario aprueba cada mensaje",
-  "64d03c47a6e19382": "No se pudo abrir el hilo compartido. Vuelve a intentarlo desde la página de invitado.",
-  "3a0cf36e5269fdc9": "Quitar hilo compartido",
-  "d5c67d96c8b0bcd8": "No se pudo quitar el hilo compartido.",
-  "c1acfaedce3033a6": ["¿Guardar en tu cuenta el hilo compartido de ", ["host"], "?"],
   "adbd941b0bcc0657": ["Quedan ", ["hours"], " h"],
   "ef237bd6b17dbad7": ["Quedan ", ["minutes"], " min"],
   "9c9580fffa6eb6c2": ["Adjunta hasta ", ["count"], " archivos a un mensaje."],
@@ -13145,8 +13162,6 @@
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Activar: ", ["agent"]],
   "d2c60c72dce56502": "Iniciar sesión",
-  "777bcd512498bc96": "Compartido conmigo",
-  "11d647aba8edc375": "Añadir a T3 Code",
   "c3d8d2c3bec5635f": "Configurar",
   "5efc72c86adec3f5": "Esta conexión no puede controlar terminales.",
   "441292fac46ad155": "Esta conexión no puede gestionar agentes.",
@@ -15401,6 +15416,7 @@
   "7b11edc242a29002": "Revisando",
   "5fdab46eb9ca236f": "Creadas por mí",
   "bfe64d19a9ab2aa8": "Lista para fusionar",
+  "414c9ade40857df8": "Número",
   "b6edb2d330721604": "Bloqueadas por mí",
   "331f9006b4859f9c": "Más recientes",
   "982b7558f3bba684": "Más antiguas",
@@ -17475,6 +17491,9 @@
   "7e162f5e585f704e": "Hilo: detener",
   "fc6b079f314157b8": "Hilo: anterior",
   "1c49865d3474a6fc": "Hilo: siguiente",
+  "b81f5fc9003057ee": "Hilo: turno anterior",
+  "173fd40dfa216f55": "Hilo: turno siguiente",
+  "30d79ff11cedf981": "Hilo: Alternar entre leído y no leído",
   "f3d8f81de0f3f663": "Hilo: resolver",
   "81af34b9e2bb4ed7": "Hilo: fijar",
   "8298dd9ebe225f36": "Hilo: regenerar título",
@@ -17530,6 +17549,7 @@
   "7654e172ff3b2511": "No se pudo quitar el atajo de teclado",
   "f8c163a469780599": "No se quitó el atajo de teclado.",
   "0d1271defa812dae": "Abrir keybindings.json",
+  "7baeba88b961ec4c": "Ajuste de todo el entorno. Selecciona Todos los proyectos para cambiarlo.",
   "ba861fd9cbf4595e": "Conecta un entorno para cambiar los atajos de teclado.",
   "d2579ef5c9a5da83": "Esta conexión puede ver los atajos de teclado, pero no cambiarlos.",
   "64b7e0256ef5677d": "T3 Code aún no reconoce esta condición. Se puede guardar, pero puede que no coincida a menos que el runtime la proporcione.",
@@ -18958,7 +18978,7 @@
     " para gestionar sus proveedores de secretos."
   ],
   "13d4f258e93f1dc1": "Conecta un entorno para gestionar los proveedores de secretos de los que leen sus variables de proveedor.",
-  "88466f5a03be2419": "Ajuste de todo el entorno. Selecciona un entorno para cambiarlo.",
+  "613ad09677b05c45": "Ajuste de todo el entorno. Selecciona Todos los proyectos para cambiarlo.",
   "086f5a6d6476d383": [
     "¿Quitar ",
     {
@@ -20697,6 +20717,10 @@
   "c8d5543577ecec87": "Restablecer las instrucciones de títulos de hilos al valor predeterminado",
   "4a1a459e284d0d3e": "Limita los títulos a unas pocas palabras. Empieza por el tema principal.",
   "66029954dc3532cb": "Servidores MCP",
+  "1ed037385c0ab77b": "Servidores de este proyecto",
+  "c05d6d0dace18dc4": "Solo los agentes que trabajan en este proyecto los reciben.",
+  "a9a28873cfcc18bd": "Estos servidores se aplican a todo el entorno. Selecciona Todos los proyectos para cambiarlos.",
+  "87fb3f6be3f8e816": ["Revocar la aprobación de ", ["tool"]],
   "f0636125267e255b": ["No se pudo cerrar la sesión en ", ["server"]],
   "7f29049c25857579": ["Sesión cerrada en ", ["server"]],
   "50c4ca8304c74866": ["No se pudo quitar ", ["server"]],
@@ -20732,8 +20756,10 @@
   "56f2dbd498ad43c7": "No se pudo contactar con él para comprobar si requiere inicio de sesión.",
   "6e26e63dc5feafca": "Usa encabezados",
   "f32721eb9465ffc3": "Usa los encabezados definidos aquí. Todos los agentes lo reciben.",
+  "2c61b7165fa9c4bb": "Usa los encabezados definidos aquí. Todos los agentes de este proyecto lo reciben.",
   "599789f783e8fee1": "Sin inicio de sesión",
   "9eac33b5dfe37339": "No necesita iniciar sesión. Todos los agentes lo reciben.",
+  "c81395b5770debd2": "No necesita iniciar sesión. Todos los agentes de este proyecto lo reciben.",
   "df44fd2648fe2216": "Se ejecuta en esta máquina; los agentes lo inician ellos mismos.",
   "9707bea3eb79cb1a": "HTTP sin cifrar a otra máquina; T3 Code no le enviará un inicio de sesión.",
   "87f474254f5564fe": "Desactivado en la configuración.",
@@ -20864,6 +20890,7 @@
     "; el archivo se queda en el disco"
   ],
   "d810ec7c6078968a": ["Eliminar ", ["name"]],
+  "929573e3cfc82ae9": "Solo se puede descargar o cambiar un modelo a la vez. Espera a que termine el actual y vuelve a intentarlo.",
   "07eef13e9bd59a25": "Añade palabras separadas por comas",
   "79bd76f73cb78738": ["Añadir una palabra o frase a ", ["label"]],
   "77c7740b0f77268b": ["Alias de ", ["term"]],
@@ -21129,7 +21156,6 @@
   "e84e6c201ab89df1": "Restablecer al valor heredado",
   "ee3a7b625ec7399d": "Esta conexión no tiene permiso para cambiar los ajustes del entorno principal.",
   "68449937bfdab97c": "Vuelve a conectar el entorno seleccionado para cambiar este ajuste.",
-  "2e31de228d8d4aa6": "Ajuste de todo el entorno. Selecciona un entorno para cambiarlo.",
   "ef28651b439c7ef2": "Guardado en este dispositivo. Selecciona Todos los proyectos para cambiarlo.",
   "4bec371d2bc40155": "Varía entre los entornos seleccionados",
   "3e5dfaef8d5cc08a": "Anulado para este proyecto",
@@ -22264,6 +22290,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filtrar entornos",
   "05df841368f3c7ec": "Algunos entornos no pudieron informar del uso",
   "d66fb5526257009b": "Escaneando…",
   "9e0cde6ba449c59f": "Listo",
@@ -23354,7 +23381,6 @@
   "33f48a29f21532b7": "Hilo: abrir en ventana independiente",
   "4d8fc9313e363b2d": "Abre un hilo en su propia ventana desde el menú de su título o con clic derecho.",
   "d5955ff43dc976f4": "Ventanas emergentes de hilos",
-  "3e333249b5870d70": "Los invitados pueden seguir un hilo en directo y enviar mensajes directamente o para su revisión. Inicia sesión en T3 Connect para usar enlaces de invitado.",
   "0419a86dcbff1088": "beta popout emergente separar flotante independiente hilo ventana",
   "1157f537c401b4c1": "Mostrar subagentes",
   "812a2837be6f89a7": "Este hilo aún no tiene subagentes.",
@@ -23522,16 +23548,6 @@
   "66825eec862c9c1c": "Activa solo lo que quieras probar. Puedes desactivar cualquiera de ellas aquí más adelante.",
   "454bb336dd9f898e": "Volver",
   "0cba1f5dd57f69fe": "Entendido",
-  "897563729f3cfe9f": [
-    "Los invitados pueden seguir un hilo en directo y enviar mensajes directamente o para su revisión. Requiere T3 Connect: inicia sesión y vincula esta máquina en",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "Compartir y acceso"
-    },
-    ". Al desactivarlo se detienen todos los enlaces de invitado."
-  ],
   "7fb7ec3e37bcad13": "No se pudo guardar. Inténtalo de nuevo.",
   "a1cf50ddc345b7f3": "Buscar hilos archivados",
   "7396d44bd1e6a2d7": "Borrar búsqueda",
@@ -23635,6 +23651,169 @@
         "stopped": "Se dejó de buscar herramientas de T3"
       }
     ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Configuró un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Configuró widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó configurar un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó configurar widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listó los widgets de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Listó los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Eliminó un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Eliminó widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó eliminar un widget de la pantalla de inicio ", ["count"], " vez"],
+        "other": ["Intentó eliminar widgets de la pantalla de inicio ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Widget de la pantalla de inicio",
+  "f50e3d0a2b067ba7": "Los widgets de la pantalla de inicio no son compatibles con esta plataforma. La próxima versión de la app de T3 Code para teléfonos podrá añadir este widget.",
+  "a0a40e4f3b7652dd": ["Entradas del ", ["label"]],
+  "6bfbb7478e35f0f6": "diccionario",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " a través de ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "No se pudieron insertar las instrucciones de la habilidad. Elige un archivo de habilidad local completo y legible.",
+  "c626556267b04869": "No se envió el dictado. Guarda de forma segura o elimina las claves del borrador original y vuelve a enviarlo.",
+  "215ec8bfe5df602c": "Aún se están insertando las instrucciones de la habilidad en este mensaje.",
+  "3f03e263cdc77407": "Vuelve a enviar cuando aparezcan en el borrador.",
+  "1774ab1bf4f8947d": "Ancho de panel compartido",
+  "0a29678f5952bd2d": "derecho lateral panel diff cambios navegador redimensionar tamaño cada todos hilos",
+  "b782e83d7a9d58a7": "Usa un mismo ancho para el panel derecho en todos los hilos. Si está desactivado, cada hilo conserva su propio ancho.",
+  "73002d07c97d5cdf": "Restablecer el ancho de panel compartido al valor predeterminado",
+  "7617d40445b3d64c": "Usar el mismo ancho del panel derecho en todos los hilos",
+  "ecc1823f3b7b99dc": ["Cuenta de ", ["label"], " para ", ["owner"], " en ", ["host"]],
+  "371d90deafc56de4": ["Cuenta de ", ["label"], " para ", ["repository"], " en ", ["host"]],
+  "54603e12d94d2b7d": ["Cuenta de ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Cuenta de ", ["label"]],
+  "639231705b9eebf8": "El inicio de sesión elegido ya no está activo, así que se usa la cuenta predeterminada.",
+  "cdea84304882e4b6": [
+    "El inicio de sesión con el que se leen y escriben las pull requests de ",
+    ["repository"],
+    ". Predeterminado sigue al propietario ",
+    ["owner"],
+    " en la configuración de Control de versiones."
+  ],
+  "a21254b9f28477f8": ["Cuenta de ", ["label"], " para ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Predeterminada (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Predeterminada",
+  "9074ac3bf0bf490a": [
+    "Este inicio de sesión ya no está activo, así que ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usa la cuenta predeterminada."
+  ],
+  "4e1b110c75783939": "Quitar anulación",
+  "8c55d525001ecbb6": "Propietarios de repositorios",
+  "4e15e440ba9dc3f5": "Repositorios",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " está definido en el servidor, así que anula esta elección hasta que se quite."
+  ],
+  "aaa9c9ba42349d8f": ["Quitar anulación de ", ["name"]],
+  "a53fb5c2c4ea1862": "Cuenta predeterminada",
+  "db7510b9fd01d062": "Anulaciones",
+  "4b0d04596075e4c8": "Todos los repositorios usan la cuenta predeterminada. Añade una anulación para usar otro inicio de sesión en un propietario o repositorio.",
+  "1c62629150f90c20": "Todos los repositorios de este propietario",
+  "d474542c17ada902": "Añadir anulación",
+  "8077d6efcae6cf94": "Cargando issues",
+  "1d55f26f887d2938": "Comparte el enlace solo con personas de confianza. Los mensajes y archivos llegan directamente al agente con los permisos de este hilo.",
+  "b3440a73617aa6bb": "Apruebas cada mensaje antes de que llegue al agente.",
+  "2f9d95163a0e4431": "Mostrar enlace actual",
+  "971bc05a59c0fbf3": "El invitado ve el hilo igual que tú, incluida la salida de los comandos y el razonamiento del agente.",
+  "4d554395d1ad89b9": "Permitir mensajes directos al agente",
+  "df339b74e0fa096d": "Cualquier persona con el enlace puede unirse hasta que dejes de compartir el hilo.",
+  "22922bbdd21604ec": "Crear enlace nuevo",
+  "cdcb87fe80e36c7e": "Envío directo",
+  "f7c11eed11569c4b": "Vuelve a abrir el hilo en T3 Code o pide otro enlace al propietario.",
+  "20a4002e71fd1ea9": "Añadir a T3 Code",
+  "ee1fe6e425f872ab": "El propietario ve tu nombre junto a tus mensajes.",
+  "7b696fc0235c5130": "Enviado directamente al agente",
+  "64d03c47a6e19382": "No se pudo abrir el hilo compartido. Vuelve a intentarlo desde la página de invitado.",
+  "3a0cf36e5269fdc9": "Quitar hilo compartido",
+  "d5c67d96c8b0bcd8": "No se pudo quitar el hilo compartido.",
+  "c1acfaedce3033a6": ["¿Guardar en tu cuenta el hilo compartido de ", ["host"], "?"],
+  "777bcd512498bc96": "Compartido conmigo",
+  "11d647aba8edc375": "Añadir a T3 Code",
+  "3e333249b5870d70": "Los invitados pueden seguir un hilo en directo y enviar mensajes directamente o para su revisión. Inicia sesión en T3 Connect para usar enlaces de invitado.",
+  "897563729f3cfe9f": [
+    "Los invitados pueden seguir un hilo en directo y enviar mensajes directamente o para su revisión. Requiere T3 Connect: inicia sesión y vincula esta máquina en",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Compartir y acceso"
+    },
+    ". Al desactivarlo se detienen todos los enlaces de invitado."
   ],
   "3d799f1cb8173d21": [["minutes"], " min"],
   "b6ea58668f6f63ae": [["hours"], " h"],
@@ -23783,7 +23962,6 @@
   "b2226fce546164b9": ["Reenviar ", ["label"], " a este equipo"],
   "e3fcd929eb8ea654": ["Detener ", ["label"]],
   "0a59355a2d512a5a": "Copiar URL",
-  "a3a757da09429992": "Trabajo en segundo plano",
   "16136a6d870d5b26": "Instala la app desde tu invitación de TestFlight.",
   "84658f5cb40590a6": "Cuadro de mensaje: entrada de voz",
   "53fdc4b78cdde1a8": "desmontaje",
@@ -23839,133 +24017,5 @@
   "3fd0c35711e439ed": "entrada de voz dictado puntuación muletillas literal",
   "a91f00d1d4b45815": "entrada de voz dictado nombres términos ortografía vocabulario",
   "ba12eac4d034922e": "Asignación de entrada de voz",
-  "fbe809bbd376a206": "entrada de voz dictado límite diario minutos uso cuota",
-  "806f44c2bf6a1aa6": "Herramientas de T3 Code",
-  "4794fd5ae2302a97": ["Siempre permitidas: ", ["count"]],
-  "c28f422543af48ca": "Permitir siempre en este proyecto",
-  "414c9ade40857df8": "Número",
-  "30d79ff11cedf981": "Hilo: Alternar entre leído y no leído",
-  "1ed037385c0ab77b": "Servidores de este proyecto",
-  "c05d6d0dace18dc4": "Solo los agentes que trabajan en este proyecto los reciben.",
-  "a9a28873cfcc18bd": "Estos servidores se aplican a todo el entorno. Selecciona Todos los proyectos para cambiarlos.",
-  "87fb3f6be3f8e816": ["Revocar la aprobación de ", ["tool"]],
-  "2c61b7165fa9c4bb": "Usa los encabezados definidos aquí. Todos los agentes de este proyecto lo reciben.",
-  "c81395b5770debd2": "No necesita iniciar sesión. Todos los agentes de este proyecto lo reciben.",
-  "929573e3cfc82ae9": "Solo se puede descargar o cambiar un modelo a la vez. Espera a que termine el actual y vuelve a intentarlo.",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Configuró un widget de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Configuró widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Intentó configurar un widget de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Intentó configurar widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Listó los widgets de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Listó los widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Intentó listar los widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Eliminó un widget de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Eliminó widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Intentó eliminar un widget de la pantalla de inicio ", ["count"], " vez"],
-        "other": ["Intentó eliminar widgets de la pantalla de inicio ", ["count"], " veces"]
-      }
-    ]
-  ],
-  "c9dfe145a351c5d0": "Widget de la pantalla de inicio",
-  "f50e3d0a2b067ba7": "Los widgets de la pantalla de inicio no son compatibles con esta plataforma. La próxima versión de la app de T3 Code para teléfonos podrá añadir este widget.",
-  "a0a40e4f3b7652dd": ["Entradas del ", ["label"]],
-  "6bfbb7478e35f0f6": "diccionario",
-  "08af79b31299d04c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [
-        " a través de ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ]
-    }
-  ],
-  "9be4e622660e62f6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " ejecución en curso"],
-        "other": [["count"], " ejecuciones en curso"]
-      }
-    ]
-  ],
-  "5ef0f0c490befdec": ["Rechazado · ", ["label"]],
-  "dd7a0e610bf902ea": ["Detenido · ", ["label"]],
-  "9853fc48123a72bc": ["Error · ", ["label"]],
-  "07376fb60aafbb40": ["Rechazado · ", ["path"]],
-  "fab434b13ad60559": ["Detenido · ", ["path"]],
-  "ab679a5ba95bf9b2": ["No se pudo crear ", ["label"]],
-  "ff98175d9ea0ed3b": ["No se pudo editar ", ["label"]],
-  "2c35be7a859941f0": ["Creando ", ["label"]],
-  "f438fadd0a448d3c": ["Ocultar terminal (", ["shortcut"], ")"],
-  "e78f574e0e98f656": "Ocultar terminal",
-  "d95c0ec500affcbd": "Ocultar",
-  "0f8f5455c3cd666f": ["Se creó ", ["label"]],
-  "e33b2780c2056117": ["Se editó ", ["label"]],
-  "fa7de5b27d4622aa": "Abrir en una pestaña nueva",
-  "b81f5fc9003057ee": "Hilo: turno anterior",
-  "173fd40dfa216f55": "Hilo: turno siguiente",
-  "1d39176684bf17b3": "No se pudieron insertar las instrucciones de la habilidad. Elige un archivo de habilidad local completo y legible.",
-  "c626556267b04869": "No se envió el dictado. Guarda de forma segura o elimina las claves del borrador original y vuelve a enviarlo.",
-  "215ec8bfe5df602c": "Aún se están insertando las instrucciones de la habilidad en este mensaje.",
-  "3f03e263cdc77407": "Vuelve a enviar cuando aparezcan en el borrador.",
-  "1774ab1bf4f8947d": "Ancho de panel compartido",
-  "0a29678f5952bd2d": "derecho lateral panel diff cambios navegador redimensionar tamaño cada todos hilos",
-  "b782e83d7a9d58a7": "Usa un mismo ancho para el panel derecho en todos los hilos. Si está desactivado, cada hilo conserva su propio ancho.",
-  "73002d07c97d5cdf": "Restablecer el ancho de panel compartido al valor predeterminado",
-  "7617d40445b3d64c": "Usar el mismo ancho del panel derecho en todos los hilos"
+  "fbe809bbd376a206": "entrada de voz dictado límite diario minutos uso cuota"
 }

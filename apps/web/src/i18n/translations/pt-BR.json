@@ -2698,6 +2698,16 @@
   "fa8574804caba656": ["Dormindo em ", ["step"]],
   "2f83677044ff3a39": ["Na fila de ", ["pool"]],
   "9857884318f5d36c": ["Executa ", ["run"]],
+  "9be4e622660e62f6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " execução em andamento"],
+        "other": [["count"], " execuções em andamento"]
+      }
+    ]
+  ],
   "6826ad7049c1da32": "Aguardando",
   "3f4c4394275ba960": ["Aguardando ", ["step"]],
   "96e261ec462ae465": "Concluída",
@@ -3137,6 +3147,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["'", ["name"], "' excede o limite de anexo de ", ["size"], "."],
+  "b4761d662bed1fc9": "Não é possível criar um fork a partir da última resposta.",
   "7a852a806bf97a90": "Não foi possível acessar esse ambiente pelo T3 Connect com esta conta.",
   "2cab5cc58b8bf952": "As versões das ferramentas de dispositivo não foram verificadas.",
   "faf9a54c3da0cfa0": "Hub de dispositivos",
@@ -3491,6 +3502,8 @@
     "."
   ],
   "bea831d808c58a30": "Falha ao atualizar o servidor:",
+  "806f44c2bf6a1aa6": "Ferramentas do T3 Code",
+  "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
   "7d58eea9b7b3617b": "Não foi possível sincronizar os dados do ambiente.",
   "1f18ce565b54190e": [
     [
@@ -3679,6 +3692,7 @@
     ]
   ],
   "a413c99814db28ad": "Aprovação de hooks de push",
+  "c28f422543af48ca": "Sempre permitir neste projeto",
   "a27e1df3756e7612": "Executar os hooks de push deste repositório?",
   "cd0fd292769f4198": "Arquivo de hook",
   "86fd5e56fce46f08": "Hook configurado",
@@ -3928,11 +3942,19 @@
   "9993eae2878cea04": "Compactando o contexto",
   "652d49a870f94e28": ["Contexto compactado de ", ["before"], " → ", ["after"], " tokens"],
   "16c02d4e869171fd": "Contexto compactado",
+  "5ef0f0c490befdec": ["Recusado · ", ["label"]],
+  "dd7a0e610bf902ea": ["Interrompido · ", ["label"]],
+  "9853fc48123a72bc": ["Falha · ", ["label"]],
   "72161971be7a78f6": "Executando comando",
   "0ab0a23e9ef2d537": "Comando com falha",
   "f1a5c9265c6696b0": "Comando recusado",
   "0e2fac3a29f00795": "Comando interrompido",
   "88a050751d858e0e": "Comando executado",
+  "07376fb60aafbb40": ["Recusado · ", ["path"]],
+  "fab434b13ad60559": ["Interrompido · ", ["path"]],
+  "ab679a5ba95bf9b2": ["Falha ao criar ", ["label"]],
+  "ff98175d9ea0ed3b": ["Falha ao editar ", ["label"]],
+  "2c35be7a859941f0": ["Criando ", ["label"]],
   "c86bded629290a45": [
     [
       "count",
@@ -7331,6 +7353,7 @@
   "f1f3d81d2a97f0ed": "Inicializando...",
   "463a465f7da99e88": "Inicializar Git",
   "f138b297bd462725": "Opções de ações do Git",
+  "2f138fe15b316411": "Carregando totais",
   "52a49c91029053f0": "Pasta",
   "49ab62abc64e7594": "Branch padrão",
   "105f99a4e5b6c362": "Arquivos",
@@ -7907,6 +7930,7 @@
   "58be89b53188dea6": "Isso apaga permanentemente o histórico de conversa desta thread.",
   "2713f967f437f01d": "Falha ao excluir a thread",
   "2a75a0477e58f02c": ["Projetos: ", ["projects"]],
+  "055d31a92a3431ab": [["projects"], " · ", ["environments"]],
   "985e9f1dac7c604e": "Pesquisar projetos",
   "c5411f9b4e5753a8": "Pesquisar projetos...",
   "a39800db88f2d5c6": ["Configurações do projeto ", ["project"]],
@@ -8455,6 +8479,8 @@
   "455a49ba1fb24aef": "Novo terminal",
   "cbbd08753f9cc234": ["Fechar terminal (", ["shortcut"], ")"],
   "c058cbab7f260701": "Fechar terminal",
+  "f438fadd0a448d3c": ["Ocultar terminal (", ["shortcut"], ")"],
+  "e78f574e0e98f656": "Ocultar terminal",
   "9b1326a11cfe3308": "Ainda não há sessões de terminal nesta thread.",
   "f49a87f1d9610d58": "Executado quando uma thread em worktree começa e quando a pasta dela é restaurada",
   "98afc858aabb8604": "Executado quando o worktree de uma thread é removido",
@@ -9445,6 +9471,8 @@
   "d3287679a6193a80": "Executando",
   "2188eee8f81b0f51": "Abrir subagente",
   "b90e87f4b7125237": "Detalhes",
+  "d95c0ec500affcbd": "Ocultar",
+  "a3a757da09429992": "Trabalho em segundo plano",
   "cd4d7b3556bc9fdf": "A imagem colada ainda não terminou de ser copiada. Cole novamente em instantes.",
   "3a630343c380cc91": "A saída do terminal não pode ser adicionada à resposta de uma pergunta.",
   "f18898795b277134": "Responda ou dispense a pergunta primeiro e depois adicione ao chat.",
@@ -9873,13 +9901,10 @@
   "63f75ec36920cae5": "A API da área de transferência não está disponível ao copiar o link de convidado.",
   "c7ba48a2a49be332": "Falha ao copiar o link de convidado para a área de transferência.",
   "8d28dd7db37deb81": "Não foi possível criar um link de convidado.",
-  "1d55f26f887d2938": "Compartilhe apenas com pessoas de confiança. Mensagens e arquivos vão direto para o agente com as permissões desta thread.",
-  "b3440a73617aa6bb": "Você aprova cada mensagem antes de ela chegar ao agente.",
   "f6c27c57a1184b52": "Link de convidado",
   "f6d06308dde2a062": "Copiar",
   "738d62a1279097dd": "Um novo link encerra o atual.",
   "22b64f4a5b05269d": "Criando...",
-  "2f9d95163a0e4431": "Mostrar link atual",
   "ec5e89ce54bc1048": "Criar link",
   "e2b5f170e6809236": [["guestName"], " é convidado"],
   "012e3236dca5e881": "Link de convidado ativo",
@@ -9897,14 +9922,9 @@
   "ff14af278ec777a8": ["Dispensar a mensagem de ", ["guestName"]],
   "8f08cbfce09b2162": ["Enviar a mensagem de ", ["guestName"]],
   "1b8e5125412bfefb": "Compartilhar com convidado",
-  "971bc05a59c0fbf3": "O convidado vê a thread como você, incluindo a saída dos comandos e o raciocínio do agente.",
-  "4d554395d1ad89b9": "Permitir mensagens diretas ao agente",
-  "df339b74e0fa096d": "Qualquer pessoa com este link pode entrar até você parar de compartilhar.",
   "abd89e9eefedf11b": "Concluído",
-  "22922bbdd21604ec": "Criar novo link",
   "18d166056c1ab6ff": "Parar de compartilhar",
   "7a2d510eac9e4587": "Link de convidado expirado",
-  "cdcb87fe80e36c7e": "Envio direto",
   "a43197fc01c3931b": "Não foi possível mover a conversa.",
   "f8aff030f772cdeb": "Máquina na qual continuar",
   "95aa1ee493ef0d9d": "Consultando as máquinas vinculadas…",
@@ -10038,7 +10058,6 @@
   "1b701d046029f013": "Não foi possível abrir o arquivo no navegador",
   "e302f2ff8b95e12b": "Falha ao copiar o caminho relativo",
   "62464c2e857ca14f": "Falha ao copiar o caminho completo",
-  "b0f0eb1ac68d5dc8": "API da área de transferência indisponível.",
   "c0da2587fc795ced": "Pré-visualizar mídia",
   "ca22903258f8a238": "Abrir no navegador integrado",
   "46377bad527326ed": "Baixar",
@@ -11377,6 +11396,8 @@
   "8adb8d5bf0dd8021": "Carga da máquina",
   "65ffeb57c792abf4": "Linhagem e conversas paralelas",
   "be81ceabbb653b72": ["Editando ", ["label"]],
+  "0f8f5455c3cd666f": ["Criou ", ["label"]],
+  "e33b2780c2056117": ["Editou ", ["label"]],
   "42f51f3ddf0d05fa": ["Pesquisando ", ["label"], " na web"],
   "d5e49858274cf431": ["Pesquisando ", ["label"]],
   "d68b45e475008816": [["text"], " Mais na thread."],
@@ -11486,6 +11507,7 @@
   "9b9e4718603d7ee4": "Trocar o modelo de resposta desta thread",
   "7622fc5f36567f48": "Fazer uma pergunta paralela em um novo chat paralelo",
   "fc03ea4f0b8998b7": "Igual a /side",
+  "18617c48ad63b6fb": "Criar fork a partir da última resposta",
   "cdba0f49a3696806": "Iniciar uma nova sessão; as mensagens anteriores continuam visíveis",
   "5b64e8bec77304dd": "Executar comando do provedor",
   "e9be2b28ba668425": ["Skill ", ["scope"]],
@@ -12396,6 +12418,7 @@
   "56d3f4a265db57b9": "Atualizando…",
   "17b6d4a362afabc4": "Atualizar arquivos",
   "3e7ac644de5ef747": "Pesquisar arquivos",
+  "fa7de5b27d4622aa": "Abrir em uma nova aba",
   "c505637f45050dc1": "Abrir pré-visualização",
   "9b06e8601b5b3727": "Copiar menção",
   "b0e67819483ba238": "Falha ao copiar a menção",
@@ -12724,16 +12747,16 @@
   "6040bfe66c32b5d2": "Falha na consulta ao workspace.",
   "ba30c99f384b47e2": ["'", ["path"], "' não existe."],
   "889dc706634b035f": "Não foi possível carregar a pasta.",
+  "fd0322cdd77dacec": "Preparando o download do arquivo…",
   "5b1c5de444b1e917": "Não foi possível baixar o arquivo",
   "d498e8e9a32fe62b": "Não foi possível acessar o servidor.",
   "0f6d03b1323bca27": "Algo deu errado. Tente novamente.",
   "7227c80299491e90": "Enviada",
   "480022a9b9a61408": "Este link expirou ou não é válido",
-  "f7c11eed11569c4b": "Abra a thread novamente no T3 Code ou peça outro link ao proprietário.",
   "df5572b5037fcc00": "Este link expirou",
   "b9c414af6d2a3ed0": "O proprietário parou de compartilhar esta thread.",
   "f6edcb17e2af24fe": "Seu nome",
-  "20a4002e71fd1ea9": "Adicionar ao T3 Code",
+  "04251538afa1eaf4": "Proprietário",
   "f5506b73a24c8877": "Você",
   "9133aab202ae40be": ["Modelo: ", ["model"]],
   "d850daf1b6b2ef12": "Arquivos anexados",
@@ -12742,13 +12765,7 @@
   "da213f610a6cea88": "Enviar",
   "cca4308fd3271348": "Entrar em uma thread compartilhada",
   "5ff008032f77bf33": "Entrar",
-  "ee1fe6e425f872ab": "O proprietário vê seu nome ao lado das suas mensagens.",
-  "7b696fc0235c5130": "Enviado diretamente ao agente",
   "dc1543f009a27f50": "O proprietário aprova cada mensagem",
-  "64d03c47a6e19382": "Não foi possível abrir a thread compartilhada. Tente de novo na página de convidado.",
-  "3a0cf36e5269fdc9": "Remover thread compartilhada",
-  "d5c67d96c8b0bcd8": "Não foi possível remover a thread compartilhada.",
-  "c1acfaedce3033a6": ["Salvar a thread compartilhada de ", ["host"], " na sua conta?"],
   "adbd941b0bcc0657": ["Faltam ", ["hours"], "h"],
   "ef237bd6b17dbad7": ["Faltam ", ["minutes"], "min"],
   "9c9580fffa6eb6c2": ["Anexe até ", ["count"], " arquivos a uma mensagem."],
@@ -13187,8 +13204,6 @@
   "3389f948f6b748a9": [["action"], ": ", ["agent"]],
   "1f0fe4c400e5f57d": ["Ativar: ", ["agent"]],
   "d2c60c72dce56502": "Entrar",
-  "777bcd512498bc96": "Compartilhado comigo",
-  "11d647aba8edc375": "Adicionar ao T3 Code",
   "c3d8d2c3bec5635f": "Configurar",
   "5efc72c86adec3f5": "Esta conexão não pode controlar terminais.",
   "441292fac46ad155": "Esta conexão não pode gerenciar agentes.",
@@ -15442,6 +15457,7 @@
   "7b11edc242a29002": "Revisando",
   "5fdab46eb9ca236f": "De sua autoria",
   "bfe64d19a9ab2aa8": "Pronto para merge",
+  "414c9ade40857df8": "Número",
   "b6edb2d330721604": "Aguardando você",
   "331f9006b4859f9c": "Mais recentes",
   "982b7558f3bba684": "Mais antigos",
@@ -17519,6 +17535,9 @@
   "7e162f5e585f704e": "Thread: parar",
   "fc6b079f314157b8": "Thread: anterior",
   "1c49865d3474a6fc": "Thread: próxima",
+  "b81f5fc9003057ee": "Thread: turno anterior",
+  "173fd40dfa216f55": "Thread: próximo turno",
+  "30d79ff11cedf981": "Thread: alternar entre lida e não lida",
   "f3d8f81de0f3f663": "Thread: concluir",
   "81af34b9e2bb4ed7": "Thread: fixar",
   "8298dd9ebe225f36": "Thread: gerar título novamente",
@@ -17574,6 +17593,7 @@
   "7654e172ff3b2511": "Não foi possível remover o atalho de teclado",
   "f8c163a469780599": "O atalho de teclado não foi removido.",
   "0d1271defa812dae": "Abrir keybindings.json",
+  "7baeba88b961ec4c": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "ba861fd9cbf4595e": "Conecte um ambiente para alterar os atalhos de teclado.",
   "d2579ef5c9a5da83": "Esta conexão pode ver os atalhos de teclado, mas não alterá-los.",
   "64b7e0256ef5677d": "O T3 Code ainda não reconhece esta condição. Ela pode ser salva, mas talvez não corresponda a menos que o runtime a forneça.",
@@ -18989,7 +19009,7 @@
     " para gerenciar os provedores de segredos dele."
   ],
   "13d4f258e93f1dc1": "Conecte um ambiente para gerenciar os provedores de segredos de onde as variáveis de provedor dele leem.",
-  "88466f5a03be2419": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
+  "613ad09677b05c45": "Configuração do ambiente inteiro. Selecione Todos os projetos para alterá-la.",
   "086f5a6d6476d383": [
     "Remover ",
     {
@@ -20731,6 +20751,10 @@
   "c8d5543577ecec87": "Redefinir as instruções de título da thread para o padrão",
   "4a1a459e284d0d3e": "Mantenha os títulos com poucas palavras. Comece pelo assunto principal.",
   "66029954dc3532cb": "Servidores MCP",
+  "1ed037385c0ab77b": "Servidores deste projeto",
+  "c05d6d0dace18dc4": "Só os agentes que trabalham neste projeto os recebem.",
+  "a9a28873cfcc18bd": "Estes servidores se aplicam a todo o ambiente. Selecione Todos os projetos para alterá-los.",
+  "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
   "f0636125267e255b": ["Não foi possível sair de ", ["server"]],
   "7f29049c25857579": ["Você saiu de ", ["server"]],
   "50c4ca8304c74866": ["Não foi possível remover ", ["server"]],
@@ -20766,8 +20790,10 @@
   "56f2dbd498ad43c7": "Não foi possível acessá-lo para verificar se pede login.",
   "6e26e63dc5feafca": "Usa cabeçalhos",
   "f32721eb9465ffc3": "Usa os cabeçalhos definidos aqui. Todo agente o recebe.",
+  "2c61b7165fa9c4bb": "Usa os cabeçalhos definidos aqui. Todo agente deste projeto o recebe.",
   "599789f783e8fee1": "Sem login",
   "9eac33b5dfe37339": "Não precisa de login. Todo agente o recebe.",
+  "c81395b5770debd2": "Não precisa de login. Todo agente deste projeto o recebe.",
   "df44fd2648fe2216": "Roda nesta máquina; os agentes o iniciam por conta própria.",
   "9707bea3eb79cb1a": "HTTP sem criptografia para outra máquina; o T3 Code não envia login para ele.",
   "87f474254f5564fe": "Desativado nas configurações.",
@@ -20894,6 +20920,7 @@
   "635dac88b4f0e978": ["Cancelar o download de ", ["name"]],
   "0387aace40c65bee": ["Parar de usar seu arquivo ", ["name"], "; o arquivo continua no disco"],
   "d810ec7c6078968a": ["Excluir ", ["name"]],
+  "929573e3cfc82ae9": "Só é possível baixar ou alterar um modelo por vez. Aguarde a conclusão do atual e tente novamente.",
   "07eef13e9bd59a25": "Adicione palavras separadas por vírgulas",
   "79bd76f73cb78738": ["Adicionar uma palavra ou frase ao ", ["label"]],
   "77c7740b0f77268b": ["Alias de ", ["term"]],
@@ -21168,7 +21195,6 @@
   "e84e6c201ab89df1": "Redefinir para o valor herdado",
   "ee3a7b625ec7399d": "Esta conexão não tem permissão para alterar configurações no ambiente principal.",
   "68449937bfdab97c": "Reconecte o ambiente selecionado para alterar esta configuração.",
-  "2e31de228d8d4aa6": "Configuração do ambiente inteiro. Selecione um ambiente para alterá-la.",
   "ef28651b439c7ef2": "Salvo neste dispositivo. Selecione Todos os projetos para alterar.",
   "4bec371d2bc40155": "Misto entre os ambientes selecionados",
   "3e5dfaef8d5cc08a": "Substituído neste projeto",
@@ -22289,6 +22315,7 @@
       }
     ]
   ],
+  "6595ad358d877e28": "Filtrar ambientes",
   "05df841368f3c7ec": "Alguns ambientes não conseguiram informar o uso",
   "d66fb5526257009b": "Verificando…",
   "9e0cde6ba449c59f": "Pronto",
@@ -23363,7 +23390,6 @@
   "33f48a29f21532b7": "Thread: abrir em janela separada",
   "4d8fc9313e363b2d": "Abra uma thread em sua própria janela pelo menu do título ou pelo menu do botão direito.",
   "d5955ff43dc976f4": "Janelas destacadas de thread",
-  "3e333249b5870d70": "Convidados podem acompanhar a thread ao vivo e enviar mensagens diretamente ou para aprovação. Entre no T3 Connect para usar links de convidado.",
   "0419a86dcbff1088": "beta popout destacar flutuante independente thread janela",
   "1157f537c401b4c1": "Mostrar subagentes",
   "812a2837be6f89a7": "Esta conversa ainda não tem subagentes.",
@@ -23531,16 +23557,6 @@
   "66825eec862c9c1c": "Ative apenas o que você quiser testar. Você pode desativar qualquer um deles aqui depois.",
   "454bb336dd9f898e": "Voltar",
   "0cba1f5dd57f69fe": "Entendi",
-  "897563729f3cfe9f": [
-    "Convidados podem acompanhar a thread ao vivo e enviar mensagens diretamente ou para aprovação. Requer T3 Connect: entre e vincule esta máquina em",
-    " ",
-    {
-      "t": "Link",
-      "i": 1,
-      "c": "Compartilhamento"
-    },
-    ". Desativar encerra todos os links de convidado."
-  ],
   "7fb7ec3e37bcad13": "Não foi possível salvar. Tente novamente.",
   "a1cf50ddc345b7f3": "Pesquisar threads arquivadas",
   "7396d44bd1e6a2d7": "Limpar pesquisa",
@@ -23644,6 +23660,169 @@
         "stopped": "Parou de pesquisar ferramentas do T3"
       }
     ]
+  ],
+  "b4ed5e8267765416": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Definiu um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Definiu widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "47aa325158f38dbc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou definir um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou definir widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "b987a78de71290c0": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Listou os widgets da Tela de Início ", ["count"], " vez"],
+        "other": ["Listou os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "a08fea400d088350": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou listar os widgets da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou listar os widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "08021c171417a26b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Excluiu um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Excluiu widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "e80093ecda79faa5": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou excluir um widget da Tela de Início ", ["count"], " vez"],
+        "other": ["Tentou excluir widgets da Tela de Início ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "c9dfe145a351c5d0": "Widget da Tela de Início",
+  "f50e3d0a2b067ba7": "Widgets da Tela de Início não são compatíveis com esta plataforma. A próxima versão do app T3 Code para celular poderá adicionar este widget.",
+  "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
+  "6bfbb7478e35f0f6": "dicionário",
+  "08af79b31299d04c": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " via ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
+  "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
+  "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",
+  "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho.",
+  "1774ab1bf4f8947d": "Largura de painel compartilhada",
+  "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
+  "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
+  "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
+  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads",
+  "ecc1823f3b7b99dc": ["Conta do ", ["label"], " para ", ["owner"], " em ", ["host"]],
+  "371d90deafc56de4": ["Conta do ", ["label"], " para ", ["repository"], " em ", ["host"]],
+  "54603e12d94d2b7d": ["Conta do ", ["label"], " · ", ["environment"]],
+  "d9d03bb9f1e156ab": ["Conta do ", ["label"]],
+  "639231705b9eebf8": "O login escolhido não está mais conectado, então a conta padrão é usada.",
+  "cdea84304882e4b6": [
+    "O login usado para ler e escrever pull requests em ",
+    ["repository"],
+    ". Padrão segue o proprietário ",
+    ["owner"],
+    " nas configurações de Controle de versão."
+  ],
+  "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
+  "affaa9baf4210546": "Padrão",
+  "9074ac3bf0bf490a": [
+    "Este login não está mais conectado, então ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " usa a conta padrão."
+  ],
+  "4e1b110c75783939": "Remover substituição",
+  "8c55d525001ecbb6": "Proprietários de repositórios",
+  "4e15e440ba9dc3f5": "Repositórios",
+  "3835b3c7433ed636": [
+    ["variable"],
+    " está definido no servidor, então substitui esta escolha até ser removido."
+  ],
+  "aaa9c9ba42349d8f": ["Remover substituição de ", ["name"]],
+  "a53fb5c2c4ea1862": "Conta padrão",
+  "db7510b9fd01d062": "Substituições",
+  "4b0d04596075e4c8": "Todos os repositórios usam a conta padrão. Adicione uma substituição para usar outro login em um proprietário ou repositório.",
+  "1c62629150f90c20": "Todos os repositórios deste proprietário",
+  "d474542c17ada902": "Adicionar substituição",
+  "8077d6efcae6cf94": "Carregando issues",
+  "1d55f26f887d2938": "Compartilhe apenas com pessoas de confiança. Mensagens e arquivos vão direto para o agente com as permissões desta thread.",
+  "b3440a73617aa6bb": "Você aprova cada mensagem antes de ela chegar ao agente.",
+  "2f9d95163a0e4431": "Mostrar link atual",
+  "971bc05a59c0fbf3": "O convidado vê a thread como você, incluindo a saída dos comandos e o raciocínio do agente.",
+  "4d554395d1ad89b9": "Permitir mensagens diretas ao agente",
+  "df339b74e0fa096d": "Qualquer pessoa com este link pode entrar até você parar de compartilhar.",
+  "22922bbdd21604ec": "Criar novo link",
+  "cdcb87fe80e36c7e": "Envio direto",
+  "f7c11eed11569c4b": "Abra a thread novamente no T3 Code ou peça outro link ao proprietário.",
+  "20a4002e71fd1ea9": "Adicionar ao T3 Code",
+  "ee1fe6e425f872ab": "O proprietário vê seu nome ao lado das suas mensagens.",
+  "7b696fc0235c5130": "Enviado diretamente ao agente",
+  "64d03c47a6e19382": "Não foi possível abrir a thread compartilhada. Tente de novo na página de convidado.",
+  "3a0cf36e5269fdc9": "Remover thread compartilhada",
+  "d5c67d96c8b0bcd8": "Não foi possível remover a thread compartilhada.",
+  "c1acfaedce3033a6": ["Salvar a thread compartilhada de ", ["host"], " na sua conta?"],
+  "777bcd512498bc96": "Compartilhado comigo",
+  "11d647aba8edc375": "Adicionar ao T3 Code",
+  "3e333249b5870d70": "Convidados podem acompanhar a thread ao vivo e enviar mensagens diretamente ou para aprovação. Entre no T3 Connect para usar links de convidado.",
+  "897563729f3cfe9f": [
+    "Convidados podem acompanhar a thread ao vivo e enviar mensagens diretamente ou para aprovação. Requer T3 Connect: entre e vincule esta máquina em",
+    " ",
+    {
+      "t": "Link",
+      "i": 1,
+      "c": "Compartilhamento"
+    },
+    ". Desativar encerra todos os links de convidado."
   ],
   "3d799f1cb8173d21": [["minutes"], " min"],
   "b6ea58668f6f63ae": [["hours"], " h"],
@@ -23791,7 +23970,6 @@
   "b2226fce546164b9": ["Encaminhar ", ["label"], " para esta máquina"],
   "e3fcd929eb8ea654": ["Parar ", ["label"]],
   "0a59355a2d512a5a": "Copiar URL",
-  "a3a757da09429992": "Trabalho em segundo plano",
   "16136a6d870d5b26": "Instale o app pelo seu convite do TestFlight.",
   "84658f5cb40590a6": "Editor: entrada de voz",
   "53fdc4b78cdde1a8": "teardown",
@@ -23847,133 +24025,5 @@
   "3fd0c35711e439ed": "entrada de voz ditado pontuação palavras de preenchimento literal",
   "a91f00d1d4b45815": "entrada de voz ditado nomes termos ortografia vocabulário",
   "ba12eac4d034922e": "Cota de entrada de voz",
-  "fbe809bbd376a206": "entrada de voz ditado limite diário minutos uso cota",
-  "806f44c2bf6a1aa6": "Ferramentas do T3 Code",
-  "4794fd5ae2302a97": ["Sempre permitidas: ", ["count"]],
-  "c28f422543af48ca": "Sempre permitir neste projeto",
-  "414c9ade40857df8": "Número",
-  "30d79ff11cedf981": "Thread: alternar entre lida e não lida",
-  "1ed037385c0ab77b": "Servidores deste projeto",
-  "c05d6d0dace18dc4": "Só os agentes que trabalham neste projeto os recebem.",
-  "a9a28873cfcc18bd": "Estes servidores se aplicam a todo o ambiente. Selecione Todos os projetos para alterá-los.",
-  "87fb3f6be3f8e816": ["Revogar a aprovação de ", ["tool"]],
-  "2c61b7165fa9c4bb": "Usa os cabeçalhos definidos aqui. Todo agente deste projeto o recebe.",
-  "c81395b5770debd2": "Não precisa de login. Todo agente deste projeto o recebe.",
-  "929573e3cfc82ae9": "Só é possível baixar ou alterar um modelo por vez. Aguarde a conclusão do atual e tente novamente.",
-  "b4ed5e8267765416": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Definiu um widget da Tela de Início ", ["count"], " vez"],
-        "other": ["Definiu widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "47aa325158f38dbc": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou definir um widget da Tela de Início ", ["count"], " vez"],
-        "other": ["Tentou definir widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "b987a78de71290c0": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Listou os widgets da Tela de Início ", ["count"], " vez"],
-        "other": ["Listou os widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "a08fea400d088350": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou listar os widgets da Tela de Início ", ["count"], " vez"],
-        "other": ["Tentou listar os widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "08021c171417a26b": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Excluiu um widget da Tela de Início ", ["count"], " vez"],
-        "other": ["Excluiu widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "e80093ecda79faa5": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentou excluir um widget da Tela de Início ", ["count"], " vez"],
-        "other": ["Tentou excluir widgets da Tela de Início ", ["count"], " vezes"]
-      }
-    ]
-  ],
-  "c9dfe145a351c5d0": "Widget da Tela de Início",
-  "f50e3d0a2b067ba7": "Widgets da Tela de Início não são compatíveis com esta plataforma. A próxima versão do app T3 Code para celular poderá adicionar este widget.",
-  "a0a40e4f3b7652dd": ["Entradas do ", ["label"]],
-  "6bfbb7478e35f0f6": "dicionário",
-  "08af79b31299d04c": [
-    {
-      "i": 1,
-      "v": "v"
-    },
-    {
-      "t": "span",
-      "i": 2,
-      "c": [
-        " via ",
-        {
-          "i": 3,
-          "v": "v"
-        }
-      ]
-    }
-  ],
-  "9be4e622660e62f6": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " execução em andamento"],
-        "other": [["count"], " execuções em andamento"]
-      }
-    ]
-  ],
-  "5ef0f0c490befdec": ["Recusado · ", ["label"]],
-  "dd7a0e610bf902ea": ["Interrompido · ", ["label"]],
-  "9853fc48123a72bc": ["Falha · ", ["label"]],
-  "07376fb60aafbb40": ["Recusado · ", ["path"]],
-  "fab434b13ad60559": ["Interrompido · ", ["path"]],
-  "ab679a5ba95bf9b2": ["Falha ao criar ", ["label"]],
-  "ff98175d9ea0ed3b": ["Falha ao editar ", ["label"]],
-  "2c35be7a859941f0": ["Criando ", ["label"]],
-  "f438fadd0a448d3c": ["Ocultar terminal (", ["shortcut"], ")"],
-  "e78f574e0e98f656": "Ocultar terminal",
-  "d95c0ec500affcbd": "Ocultar",
-  "0f8f5455c3cd666f": ["Criou ", ["label"]],
-  "e33b2780c2056117": ["Editou ", ["label"]],
-  "fa7de5b27d4622aa": "Abrir em uma nova aba",
-  "b81f5fc9003057ee": "Thread: turno anterior",
-  "173fd40dfa216f55": "Thread: próximo turno",
-  "1d39176684bf17b3": "Não foi possível inserir as instruções da habilidade. Escolha um arquivo de habilidade local completo e legível.",
-  "c626556267b04869": "O ditado não foi enviado. Proteja ou remova as chaves do rascunho original e envie novamente.",
-  "215ec8bfe5df602c": "Ainda inserindo as instruções da habilidade nesta mensagem.",
-  "3f03e263cdc77407": "Envie novamente quando elas aparecerem no rascunho.",
-  "1774ab1bf4f8947d": "Largura de painel compartilhada",
-  "0a29678f5952bd2d": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
-  "b782e83d7a9d58a7": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
-  "73002d07c97d5cdf": "Redefinir a largura de painel compartilhada para o padrão",
-  "7617d40445b3d64c": "Usar a mesma largura do painel direito em todas as threads"
+  "fbe809bbd376a206": "entrada de voz ditado limite diário minutos uso cota"
 }
