@@ -769,12 +769,7 @@ const make = Effect.gen(function* () {
           if (item.event.type === "turn-item.updated") rememberSent(share.id, [item.event.payload]);
           return item.event.type === "turn-item.updated"
             ? { ...item, event: { ...item.event, payload: withoutFileText(item.event.payload) } }
-            : carriesGuestShare(item.event)
-              ? {
-                  ...item,
-                  event: { ...item.event, payload: { ...item.event.payload, guestShare: null } },
-                }
-              : item;
+            : item;
         }),
         // A failed read closes the response without `ended`: the browser reconnects, and
         // `authorize` decides whether the link still works.
@@ -823,12 +818,19 @@ const make = Effect.gen(function* () {
           if (endsShare(item.event)) return [ended];
           const updated = threadOf(item.event);
           const view = updated === null ? null : viewOf(updated);
-          if (view !== null) {
-            return [
-              { type: "thread", item },
-              { type: "view", view },
-            ];
-          }
+          // The share itself reaches the guest only through `view`, after it is read above.
+          const shown = carriesGuestShare(item.event)
+            ? {
+                ...item,
+                event: { ...item.event, payload: { ...item.event.payload, guestShare: null } },
+              }
+            : item;
+          return view === null
+            ? [{ type: "thread", item: shown }]
+            : [
+                { type: "thread", item: shown },
+                { type: "view", view },
+              ];
         }
         return [{ type: "thread", item }];
       }),
