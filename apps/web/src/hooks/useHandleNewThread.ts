@@ -463,6 +463,17 @@ function findRememberedProject<
       ) ?? null);
 }
 
+/** Non-reactive {@link useRememberedNewThreadProject}. */
+export function readRememberedNewThreadProject<
+  Project extends {
+    readonly environmentId: ScopedProjectRef["environmentId"];
+    readonly id: ScopedProjectRef["projectId"];
+    readonly archivedAt?: string | null | undefined;
+  },
+>(projects: ReadonlyArray<Project>): Project | null {
+  return findRememberedProject(projects, readLastUsedProjectKey());
+}
+
 /** Reactive {@link readLastUsedProjectKey}. */
 export function useLastUsedProjectKey(): string | null {
   const [stored] = useLocalStorage(LAST_USED_PROJECT_STORAGE_KEY, null, lastUsedProjectKeySchema);
