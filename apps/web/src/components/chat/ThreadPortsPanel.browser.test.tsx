@@ -39,25 +39,22 @@ const mocks = vi.hoisted(() => ({
   presentationAtom: null as Atom.Writable<ReturnType<typeof makePresentation> | null> | null,
 }));
 
-const rows = Array.from(
-  { length: 10 },
-  (_, index): ThreadPortRow => ({
-    key: `loopback:${3000 + index}`,
+const rows = Array.from({ length: 10 }, (_, index): ThreadPortRow => ({
+  key: `loopback:${3000 + index}`,
+  url: `http://localhost:${3000 + index}`,
+  label: `localhost:${3000 + index}`,
+  status: "running",
+  pinned: false,
+  processName: "node",
+  startedBy: "agent",
+  server: {
+    pid: index,
+    port: 3000 + index,
     url: `http://localhost:${3000 + index}`,
-    label: `localhost:${3000 + index}`,
-    status: "running",
-    pinned: false,
+    terminal: null,
     processName: "node",
-    startedBy: "agent",
-    server: {
-      pid: index,
-      port: 3000 + index,
-      url: `http://localhost:${3000 + index}`,
-      terminal: null,
-      processName: "node",
-    } as DiscoveredLocalServer,
-  }),
-);
+  } as DiscoveredLocalServer,
+}));
 
 vi.mock("~/env", () => ({ isElectron: true }));
 vi.mock(import("../../state/portForwards"), async (importOriginal) => ({
@@ -133,7 +130,11 @@ function setup() {
 
 const panel = (threadId: string) => (
   <RegistryContext.Provider value={appAtomRegistry}>
-    <ThreadPortsPanel environmentId={ENV_ID} threadId={ThreadId.make(threadId)} pinnedUrl={undefined} />
+    <ThreadPortsPanel
+      environmentId={ENV_ID}
+      threadId={ThreadId.make(threadId)}
+      pinnedUrl={undefined}
+    />
   </RegistryContext.Provider>
 );
 

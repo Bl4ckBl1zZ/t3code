@@ -88,11 +88,8 @@ function reportFailure(title: string, error: unknown) {
 }
 
 /**
- * Thread details section for the dev servers this thread's terminals and agent
- * run, found by the sockets they own and the URLs they print, with the
- * project's `t3.json` `previewUrl` pinned first. Renders nothing when there is
- * nothing to list. Memoized: the details card builds this element inside a
- * render prop, so each server config push re-creates it.
+ * Dev servers this thread's terminals and agent run, `t3.json` `previewUrl` pinned first; nothing
+ * when none. Memoized: the details card re-creates this element on each server config push.
  */
 export const ThreadPortsPanel = memo(function ThreadPortsPanel(props: ThreadPortsPanelProps) {
   return (
