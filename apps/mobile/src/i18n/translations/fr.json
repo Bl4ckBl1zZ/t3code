@@ -14691,6 +14691,7 @@
   "626d4f1b801445fe": "Supprime définitivement les fils clos depuis ce nombre de jours, puis retire leurs worktrees s’ils n’ont pas de modifications locales. Les branches, les fils épinglés et les fils avec des tâches planifiées sont conservés.",
   "03db396549005c5a": "Appareil photo",
   "b807a3aa7498cd0a": "Photos",
+  "d8506254b2ca66a2": "Secret",
   "91797447573d21f9": "Autorisez l’accès à l’appareil photo pour prendre des photos ici.",
   "6eb2691e00d260f9": "Autoriser l’appareil photo",
   "f922ae87fef457d1": "Prendre une photo",

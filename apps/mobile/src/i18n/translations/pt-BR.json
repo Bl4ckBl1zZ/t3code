@@ -14630,6 +14630,7 @@
   "626d4f1b801445fe": "Exclui permanentemente as threads concluídas há esse número de dias e depois remove os worktrees delas, a menos que tenham alterações locais. Branches, threads fixadas e threads com tarefas agendadas são mantidas.",
   "03db396549005c5a": "Câmera",
   "b807a3aa7498cd0a": "Fotos",
+  "d8506254b2ca66a2": "Segredo",
   "91797447573d21f9": "Permita o acesso à câmera para tirar fotos aqui.",
   "6eb2691e00d260f9": "Permitir câmera",
   "f922ae87fef457d1": "Tirar foto",

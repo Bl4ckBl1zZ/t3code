@@ -14646,6 +14646,7 @@
   "626d4f1b801445fe": "Elimina de forma permanente los hilos resueltos durante esta cantidad de días y luego quita sus worktrees, salvo que tengan cambios locales. Se conservan las ramas, los hilos fijados y los hilos con tareas programadas.",
   "03db396549005c5a": "Cámara",
   "b807a3aa7498cd0a": "Fotos",
+  "d8506254b2ca66a2": "Secreto",
   "91797447573d21f9": "Permite el acceso a la cámara para tomar fotos aquí.",
   "6eb2691e00d260f9": "Permitir cámara",
   "f922ae87fef457d1": "Tomar foto",

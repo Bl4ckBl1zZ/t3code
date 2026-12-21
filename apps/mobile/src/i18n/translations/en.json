@@ -14399,6 +14399,7 @@
   "626d4f1b801445fe": "Permanently delete threads settled this many days, then remove their worktrees unless they have local changes. Branches, pinned threads and threads with scheduled tasks are kept.",
   "03db396549005c5a": "Camera",
   "b807a3aa7498cd0a": "Photos",
+  "d8506254b2ca66a2": "Secret",
   "91797447573d21f9": "Allow camera access to take photos here.",
   "6eb2691e00d260f9": "Allow Camera",
   "f922ae87fef457d1": "Take photo",

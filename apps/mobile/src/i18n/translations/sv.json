@@ -14493,6 +14493,7 @@
   "626d4f1b801445fe": "Radera trådar permanent när de har varit klara i så här många dagar och ta sedan bort deras worktrees om de inte har lokala ändringar. Brancher, fästa trådar och trådar med schemalagda uppgifter behålls.",
   "03db396549005c5a": "Kamera",
   "b807a3aa7498cd0a": "Bilder",
+  "d8506254b2ca66a2": "Hemlighet",
   "91797447573d21f9": "Tillåt kameraåtkomst för att ta bilder här.",
   "6eb2691e00d260f9": "Tillåt kamera",
   "f922ae87fef457d1": "Ta bild",

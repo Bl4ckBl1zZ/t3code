@@ -14679,6 +14679,7 @@
   "626d4f1b801445fe": "Threads, die so viele Tage erledigt sind, endgültig löschen und anschließend ihre Worktrees entfernen, sofern sie keine lokalen Änderungen haben. Branches, angeheftete Threads und Threads mit geplanten Aufgaben bleiben erhalten.",
   "03db396549005c5a": "Kamera",
   "b807a3aa7498cd0a": "Fotos",
+  "d8506254b2ca66a2": "Secret",
   "91797447573d21f9": "Erlaube den Kamerazugriff, um hier Fotos aufzunehmen.",
   "6eb2691e00d260f9": "Kamera erlauben",
   "f922ae87fef457d1": "Foto aufnehmen",
