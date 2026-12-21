@@ -47,6 +47,7 @@ export function ComposerAttachmentMenu(props: {
   readonly supportsFiles: boolean;
   readonly onPickMedia: (source: ComposerMediaSource) => Promise<void>;
   readonly onPickFiles?: () => Promise<void>;
+  readonly onAddSecret?: () => void;
   readonly onAddMediaAssets: ComposerAddMediaAssets;
   /** `after` runs once the overlay is gone, so system pickers and alerts are not hidden under it. */
   readonly onDismissed: (after?: () => void) => void;
@@ -56,7 +57,7 @@ export function ComposerAttachmentMenu(props: {
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const items: ReadonlyArray<{
-    readonly id: Panel | "files";
+    readonly id: Panel | "files" | "secret";
     readonly label: string;
     readonly symbol: AppSymbolName;
   }> = [
@@ -64,6 +65,9 @@ export function ComposerAttachmentMenu(props: {
     { id: "photos", label: gt`Photos`, symbol: "photo" },
     ...(props.supportsFiles
       ? [{ id: "files" as const, label: gt`Files`, symbol: "paperclip" as const }]
+      : []),
+    ...(props.onAddSecret
+      ? [{ id: "secret" as const, label: gt`Secret`, symbol: "lock" as const }]
       : []),
   ];
   const layout = composerAttachmentMenuLayout({
@@ -116,9 +120,13 @@ export function ComposerAttachmentMenu(props: {
       }),
     );
   };
-  const open = (id: Panel | "files") => {
+  const open = (id: Panel | "files" | "secret") => {
     if (id === "files") {
       dismiss(() => void props.onPickFiles?.());
+      return;
+    }
+    if (id === "secret") {
+      dismiss(props.onAddSecret);
       return;
     }
     setContent(id);
