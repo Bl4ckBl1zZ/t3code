@@ -15,6 +15,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   deriveThreadCheckpointSummaries,
   filesChangedAfterCheckpoint,
+  findLatestTurnChangingFile,
 } from "./threadCheckpoints.ts";
 
 function checkpoint(
@@ -207,5 +208,58 @@ describe("filesChangedAfterCheckpoint", () => {
 
   it("is empty when nothing changed afterwards", () => {
     expect(filesChangedAfterCheckpoint([scopedCheckpoint(1, ["a.ts"])], 1)).toEqual([]);
+  });
+});
+
+describe("findLatestTurnChangingFile", () => {
+  const turn = (paths: ReadonlyArray<string>, truncated = false) => ({
+    files: paths.map((path) => ({ path, kind: "modified", additions: 1, deletions: 0 })),
+    ...(truncated ? { filesTotal: { count: paths.length + 1, additions: 0, deletions: 0 } } : {}),
+  });
+
+  it("finds a path or a unique bare name in the latest turn, never past an unclear one", () => {
+    const older = turn(["demo/math.ts", "src/a/user.ts"]);
+    const newer = turn(["lib/repo/parser.ts"]);
+    expect(findLatestTurnChangingFile([older, newer], "demo/math.ts")).toEqual({
+      summary: older,
+      path: "demo/math.ts",
+    });
+    expect(findLatestTurnChangingFile([older, newer], "math.ts")?.path).toBe("demo/math.ts");
+    expect(findLatestTurnChangingFile([older, newer], "./demo/math.ts")?.path).toBe("demo/math.ts");
+    expect(findLatestTurnChangingFile([older, newer], "lib/math.ts")).toBeNull();
+    expect(
+      findLatestTurnChangingFile([older, turn(["a/user.ts", "b/user.ts"])], "user.ts"),
+    ).toBeNull();
+    expect(findLatestTurnChangingFile([older, turn(["x.ts"], true)], "math.ts")).toBeNull();
+    expect(
+      findLatestTurnChangingFile(
+        [
+          {
+            files: [],
+            repositories: [
+              { cwd: "/work/task/lib", relativePath: "lib", files: turn(["parser.ts"]).files },
+            ],
+          },
+        ],
+        "parser.ts",
+      ),
+    ).toMatchObject({ path: "lib/parser.ts" });
+  });
+
+  it("ignores repositories outside the thread folder for both matching and truncation", () => {
+    const older = turn(["demo/math.ts"]);
+    const outside = (relativePath: string, truncated = false) => ({
+      files: [],
+      repositories: [{ cwd: "/work", relativePath, ...turn(["math.ts"], truncated) }],
+    });
+
+    expect(findLatestTurnChangingFile([outside("..")], "../math.ts")).toBeNull();
+    expect(findLatestTurnChangingFile([outside("..")], "math.ts")).toBeNull();
+    for (const relativePath of ["..", "../sibling"]) {
+      expect(findLatestTurnChangingFile([older, outside(relativePath, true)], "math.ts")).toEqual({
+        summary: older,
+        path: "demo/math.ts",
+      });
+    }
   });
 });

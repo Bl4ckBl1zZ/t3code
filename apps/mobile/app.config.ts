@@ -195,11 +195,6 @@ const iosBundleIdentifier = isIosPersonalTeamBuild
   : (iosIdentityOverrides.bundleIdentifier ?? variant.iosBundleIdentifier);
 const iosAppGroupIdentifier =
   iosIdentityOverrides.appGroupIdentifier ?? `group.${iosBundleIdentifier}`;
-// The default group of the App ID, so keychain items an earlier app under the
-// same bundle id saved without an explicit group stay readable.
-const iosKeychainAccessGroup = `$(AppIdentifierPrefix)${
-  iosIdentityOverrides.bundleIdentifier ?? variant.iosBundleIdentifier
-}`;
 const iosAssociatedDomainHosts = iosIdentityOverrides.passkeyRpDomains ?? [variant.relyingParty];
 
 const dmSansFonts = {
@@ -354,7 +349,7 @@ const config: ExpoConfig = {
       ...(hostedAppHost === null ? [] : [`applinks:${hostedAppHost}`]),
     ],
     entitlements: {
-      "keychain-access-groups": [iosKeychainAccessGroup],
+      "keychain-access-groups": [`$(AppIdentifierPrefix)${iosBundleIdentifier}`],
     },
     infoPlist: {
       UISupportedInterfaceOrientations: [
