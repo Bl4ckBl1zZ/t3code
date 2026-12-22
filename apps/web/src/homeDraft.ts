@@ -15,6 +15,7 @@ import { sortScopedProjectsForSidebar } from "./components/Sidebar.logic";
 import { composerDraftHasUserContent, useComposerDraftStore } from "./composerDraftStore";
 import { readRememberedNewThreadProject } from "./hooks/useHandleNewThread";
 import { getClientSettings } from "./hooks/useSettings";
+import { readNewThreadProject } from "./lib/newThreadProject";
 import { appAtomRegistry } from "./rpc/atomRegistry";
 import { readProjects, readThreadShell, readVisibleThreadShells } from "./state/entities";
 import { readEnvironment, readPrimaryEnvironmentId } from "./state/environments";
@@ -55,7 +56,7 @@ export function isHomeDraftOpen(router: AnyRouter): boolean {
   const primaryId = readPrimaryEnvironmentId();
   const projects = readProjects();
   // Home lands on the remembered project first, like the index route.
-  const project =
+  const homeProject =
     readRememberedNewThreadProject(projects) ??
     pickHomeProject({
       projects,
@@ -65,7 +66,8 @@ export function isHomeDraftOpen(router: AnyRouter): boolean {
       ),
       primary: primaryId === null ? null : readEnvironment(primaryId),
     });
-  if (project === null) return false;
+  if (homeProject === null) return false;
+  const project = readNewThreadProject(homeProject);
   const { getComposerDraft, getDraftSessionByLogicalProjectKey } = useComposerDraftStore.getState();
   const draft = getDraftSessionByLogicalProjectKey(
     deriveLogicalProjectKeyFromSettings(

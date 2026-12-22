@@ -396,6 +396,7 @@ export default function ProjectScriptsControl({
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-success" />
             ) : null}
             <span
+              dir="auto"
               className={cn(
                 "sr-only @3xl/header-actions:not-sr-only @3xl/header-actions:ml-0.5",
                 isPanel &&
