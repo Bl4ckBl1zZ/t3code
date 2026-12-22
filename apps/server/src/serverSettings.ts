@@ -1060,12 +1060,6 @@ function foldLegacyProjectSettings(
 
 // Hermes left with T3 Work and T3 Chat; this build has neither driver.
 const HERMES_DRIVERS: ReadonlySet<string> = new Set(["hermes", "hermesAcp"]);
-const PROJECT_MODEL_SELECTION_KEYS = [
-  "defaultModelSelection",
-  "textGenerationModelSelection",
-  "sourceControlWriterModelSelection",
-  "reviewGuideModelSelection",
-] as const;
 
 /**
  * Maps the fork's token-streaming switch to `responseStreamingMode` (off is `turn`, on is

@@ -657,7 +657,9 @@ export const layerMcpClientAuthenticator = Layer.effect(
                   // A build without a hosted app hands out t3-thread:// links, never upstream's.
                   ...(client.peerLink || hostedAppUrl === null
                     ? {}
-                    : { hostedAppUrl: connectAllowed ? hostedAppUrl : requestUrls(request).issuer }),
+                    : {
+                        hostedAppUrl: connectAllowed ? hostedAppUrl : requestUrls(request).issuer,
+                      }),
                 },
                 capabilities: new Set<McpInvocationContext.McpCapability>([
                   "orchestration",

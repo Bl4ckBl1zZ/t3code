@@ -119,8 +119,14 @@ describe("GhosttyTerminalSurface visibility", () => {
       private text = "";
       private isHidden = false;
 
+      private layoutWidth = 168;
+
       get clientWidth() {
-        return readLayout(168);
+        return readLayout(this.layoutWidth);
+      }
+      set clientWidth(width: number) {
+        layout.dirty = true;
+        this.layoutWidth = width;
       }
       get clientHeight() {
         return readLayout(104);
