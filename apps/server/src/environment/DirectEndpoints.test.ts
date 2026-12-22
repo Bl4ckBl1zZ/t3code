@@ -450,6 +450,8 @@ describe("DirectEndpoints over T3 Connect", () => {
             ),
             Layer.succeed(HostProcess.Platform, "darwin"),
             Layer.succeed(HostProcess.NetworkInterfaces, () => INTERFACES),
+            // CI runners in a cloud answer the metadata probe, which would hide the LAN address.
+            Layer.succeed(DirectEndpoints.CloudMetadataProbe, Effect.succeed(false)),
             FileSystem.layerNoop({}),
             layerTailscaleUp,
             Layer.succeed(
