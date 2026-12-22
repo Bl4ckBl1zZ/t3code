@@ -18,6 +18,7 @@ import { Atom } from "effect/reactivity";
 
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useDeadlinePassed } from "~/hooks/useDeadline";
+import { useClientSettings } from "~/hooks/useSettings";
 import { serverEnvironment } from "~/state/server";
 import { useEnvironmentScope } from "~/state/session";
 import { environmentThreadDetails, threadEnvironment } from "~/state/threads";
@@ -321,6 +322,7 @@ export function GuestPendingMessages({
   const resolveGuestMessage = useOrchestrationCommand(threadEnvironment.resolveGuestMessage, {
     label: "resolve guest message",
   });
+  const followUp = useClientSettings((settings) => settings.followUpBehavior);
   const [busyIds, setBusyIds] = useState<ReadonlySet<GuestMessageId>>(new Set());
   const pending = share?.messages.filter((message) => message.status === "pending") ?? [];
   // The files are the thread's attachments, which the owner's environment serves like any other.
@@ -348,7 +350,7 @@ export function GuestPendingMessages({
     setBusyIds((ids) => new Set(ids).add(guestMessageId));
     await resolveGuestMessage({
       environmentId: threadRef.environmentId,
-      input: { threadId: threadRef.threadId, guestMessageId, decision },
+      input: { threadId: threadRef.threadId, guestMessageId, decision, followUp },
     });
     setBusyIds((ids) => {
       const next = new Set(ids);

@@ -232,6 +232,27 @@ describe("buildThreadListItems", () => {
     ]);
   });
 
+  it("keeps a group's pinned threads listed while it is collapsed, unless all are pinned", () => {
+    const member = (id: string, isPinned: boolean) => ({
+      ...active!,
+      id: ThreadId.make(id),
+      group: { id: "g", name: "G" },
+      pinnedAt: isPinned ? "2026-06-01T00:00:00.000Z" : null,
+    });
+    const listed = (threads: ReadonlyArray<ReturnType<typeof member>>) =>
+      buildThreadListItems({
+        threads,
+        environmentId: active!.environmentId,
+        searchQuery: "",
+        now: NOW,
+        toggledGroupKeys: new Set(["g"]),
+      }).items.map((item) => [item.thread.id, item.groupEnd === true]);
+    expect(listed([member("a", false), member("b", true), member("c", false)])).toEqual([
+      ["b", true],
+    ]);
+    expect(listed([member("a", true), member("b", true)])).toEqual([]);
+  });
+
   it("sorts pinned and active threads once per shell update for move order and layout", () => {
     const at = (minute: number) => `2026-06-01T${String(minute).padStart(2, "0")}:00:00.000Z`;
     // Only the section sorts read order keys here, so key reads count sort passes.

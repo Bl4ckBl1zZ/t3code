@@ -10,7 +10,7 @@ Share a live thread with multiple guests. Anyone with the link can join in a bro
 1. Open the thread's menu (or command palette / mobile long-press) and choose **Share with guest**.
 2. Leave **Allow direct messages to the agent** off to review each message. Turn it on only if you trust everyone with the link. Their messages and attachments can start work using your provider account and the thread’s current permissions, including Full access if enabled.
 3. Choose **Create link** and send the same link to each guest. It has no time limit. To invite more people later, open **Share with guest → Show current link**.
-4. With review on, choose **Send** or **Dismiss** for each request at the end of the thread. With direct send on, messages run immediately or queue behind the current turn. Each guest chooses a display name. Everyone sees the name on sent messages. Only the sender and owner see pending requests.
+4. With review on, choose **Send** or **Dismiss** for each request at the end of the thread. A message you send while the agent works follows your **Follow-up behavior** setting. With direct send on, messages run immediately, and guests choose **Steer** or **Queue** in their composer for when the agent is working. Each guest chooses a display name. Everyone sees the name on sent messages. Only the sender and owner see pending requests.
 
 **Stop sharing** revokes access for everyone, including guests who saved the thread. Archiving the thread also ends the link. To change permissions or limit who can return, choose **Create new link** and send it only to the people you want to keep. This replaces the previous link.
 
@@ -27,4 +27,5 @@ Saving a thread stores its title, your guest identity and a shortcut in your acc
 - **Visible**: Thread messages, files, agent replies, images, reasoning, plans, questions, and command output. Anything the agent printed is visible—only share threads you're comfortable exposing.
 - **Restricted**: No diffs, file browser, model switching, forking, reverting, or answering approvals/questions.
 - **Review limits**: Up to three requests per guest and 20 across the thread can wait for approval.
+- **Long text**: Pasted text over the 4,000-character message limit is attached as a text file.
 - **Attachments**: Up to 4 files (10 MB total) per message (PNG, JPEG, GIF, WebP images + other files), up to 20 MB total across pending unapproved messages. Dismissing or ending the link deletes pending files.

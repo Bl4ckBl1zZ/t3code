@@ -117,6 +117,9 @@ export const GuestRedeemRequest = Schema.Struct({
 });
 export type GuestRedeemRequest = typeof GuestRedeemRequest.Type;
 
+export const GuestFollowUp = Schema.Literals(["queue", "steer"]);
+export type GuestFollowUp = typeof GuestFollowUp.Type;
+
 /**
  * The fields of a guest message. The page posts them as multipart form data, with each file as a
  * `file` part; text can be empty when files are attached.
@@ -126,6 +129,8 @@ export const GuestSubmitRequest = Schema.Struct({
       of reaching the new one. */
   shareId: GuestShareId,
   text: TrimmedString.check(Schema.isMaxLength(GUEST_MESSAGE_MAX_LENGTH)),
+  /** How a direct message joins a running turn. Without it, the message queues. */
+  followUp: Schema.optional(GuestFollowUp),
 });
 export type GuestSubmitRequest = typeof GuestSubmitRequest.Type;
 

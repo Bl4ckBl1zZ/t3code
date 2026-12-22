@@ -662,6 +662,8 @@ export const closeGuestShare = Effect.fn("EnvironmentCommands.closeGuestShare")(
 export interface ResolveGuestMessageInput extends ThreadCommandInput {
   readonly guestMessageId: GuestMessageId;
   readonly decision: "send" | "dismiss";
+  /** The owner's follow-up setting: how a sent message joins a running turn. */
+  readonly followUp: "queue" | "steer";
   readonly creationSource?: "web" | "mobile";
 }
 /** Send runs the guest's text as a normal turn; the server supplies the text, not the client. */
@@ -686,6 +688,7 @@ export const resolveGuestMessage = Effect.fn("EnvironmentCommands.resolveGuestMe
     text: "",
     attachments: [],
     dispatchMode: { type: "queue_after_active" },
+    ...(input.followUp === "steer" ? { deliveryIntent: "steer" as const } : {}),
     createdBy: "user",
     creationSource: input.creationSource ?? "web",
   });
