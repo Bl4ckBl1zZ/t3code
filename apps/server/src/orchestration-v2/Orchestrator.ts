@@ -5277,6 +5277,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
           text: "",
           attachments: command.attachments ?? [],
           dispatchMode: { type: "queue_after_active" },
+          ...(command.followUp === "steer" ? { deliveryIntent: "steer" as const } : {}),
           createdBy: "user",
           creationSource: "web",
         },
@@ -9037,9 +9038,9 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     // Stop leaves the run reading as running until its provider stops. A plain
     // send in that window queues behind the stopped queue instead of steering
     // text the agent never receives, and like any user send it releases the
-    // hold; an explicit steer still fails below.
+    // hold; an explicit steer still fails below, except a guest's, who cannot see the stop.
     if (
-      command.deliveryIntent === "auto" &&
+      (command.deliveryIntent === "auto" || command.guestMessageId !== undefined) &&
       (dispatchMode.type === "steer_active" || dispatchMode.type === "restart_active") &&
       (yield* stopReachedRun(command, command.threadId, dispatchMode.targetRunId))
     ) {

@@ -223,6 +223,15 @@ it.effect("direct messages start and queue as guest turns without any pending ap
     );
     assert.equal(queued?.text, "Message from guest Lee:\n\n/help");
     assert.equal(queued?.context?.guest?.shareId, shareId);
+
+    // A steer joins the running turn; here the turn is still starting, so it waits for that.
+    yield* guestShares.submit(token, { shareId, text: "Also this", followUp: "steer" }, []);
+    const after = yield* store.getThreadProjection(threadId);
+    const steer = after.messages.find((message) => message.context?.guest?.text === "Also this");
+    assert.equal(
+      after.runs.find((run) => run.userMessageId === steer?.id)?.steerWhenReadyRunId,
+      after.runs.find((run) => run.status !== "queued")?.id,
+    );
   }).pipe(Effect.scoped, Effect.provide(layerTest)),
 );
 

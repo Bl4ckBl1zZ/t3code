@@ -19,6 +19,7 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Text, View } from "nitro-ui-renderer";
 
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
+import { readPreferences } from "../../state/preferences.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
 import { useEnvironmentScope } from "../../state/server.ts";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads.ts";
@@ -170,6 +171,7 @@ export function ThreadGuestPendingMessage(props: {
           threadId: threadRef.threadId,
           guestMessageId: message.id,
           decision,
+          followUp: readPreferences().followUpBehavior,
           creationSource: "mobile",
         },
       },

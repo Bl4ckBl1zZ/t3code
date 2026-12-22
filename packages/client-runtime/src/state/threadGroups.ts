@@ -268,6 +268,21 @@ export function threadGroupCollapsed(
   );
 }
 
+/**
+ * The rows a collapsed group still lists: the open thread, and in Pinned the members pinned on
+ * their own. When every member is pinned (Pin group), collapsing hides them like any other group,
+ * or it would hide nothing.
+ */
+export function collapsedThreadGroupRows<
+  T extends { readonly pinnedAt?: string | null | undefined },
+>(section: ThreadListSection, members: readonly T[], isOpen: (thread: T) => boolean): readonly T[] {
+  const keepsPins =
+    section === "pinned" && members.some((thread) => (thread.pinnedAt ?? null) === null);
+  return members.filter(
+    (thread) => isOpen(thread) || (keepsPins && (thread.pinnedAt ?? null) !== null),
+  );
+}
+
 const MAX_TOGGLED_THREAD_GROUPS = 200;
 
 /** Flips a group's saved toggle. Ids the list does not show stay saved; the cap bounds storage. */

@@ -264,6 +264,19 @@ describe("GuestPage", () => {
     const notes = new File(["hello"], "notes.txt", { type: "text/plain" });
     await userEvent.upload(screen.getByLabelText("Files to attach"), notes);
     await expect.element(screen.getByText("notes.txt")).toBeVisible();
+    // Text over the message limit is attached whole instead of being cut off.
+    const longText = "long line\n".repeat(1_000);
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", longText);
+    await act(() =>
+      screen
+        .getByRole("textbox")
+        .element()
+        .dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
+        ),
+    );
+    await expect.element(screen.getByText("pasted-text.txt")).toBeVisible();
     await userEvent.click(screen.getByRole("button", { name: "Send" }));
     await vi.waitFor(() =>
       expect(fetchSpy).toHaveBeenCalledWith(
@@ -278,7 +291,10 @@ describe("GuestPage", () => {
     const form = body as FormData;
     expect(form.get("shareId")).toBe(SHARE_ID);
     expect(form.get("text")).toBe("");
-    expect((form.get("file") as File).name).toBe("notes.txt");
+    expect(form.get("followUp")).toBe("steer");
+    const [first, pasted] = form.getAll("file") as File[];
+    expect(first?.name).toBe("notes.txt");
+    expect(await pasted?.text()).toBe(longText);
     // Sent files leave the composer.
     await expect.element(screen.getByText("notes.txt")).not.toBeInTheDocument();
   });

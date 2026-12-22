@@ -646,6 +646,7 @@ const make = Effect.gen(function* () {
       ...(author ? { author } : {}),
       guestMessageId: GuestMessageId.make(yield* random.uuidV4()),
       text: request.text,
+      ...(request.followUp ? { followUp: request.followUp } : {}),
       ...(attachments.length === 0 ? {} : { attachments }),
     }).pipe(Effect.onError(() => removeStored(attachments)));
     yield* analytics.record("feature.used", {

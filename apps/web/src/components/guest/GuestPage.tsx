@@ -2,6 +2,7 @@ import { APP_DISPLAY_NAME } from "~/branding";
 import { useBroadcastModeEnabled } from "~/hooks/useBroadcastMode";
 import {
   GuestAppLink,
+  GuestFollowUp,
   GUEST_MESSAGE_MAX_LENGTH,
   GUEST_HISTORY_ROUTE,
   GUEST_NAME_MAX_LENGTH,
@@ -16,6 +17,7 @@ import {
   type ThreadGuestMessage,
   type ThreadGuestMessageStatus,
 } from "@t3tools/contracts";
+import { isMacPlatform } from "@t3tools/shared/keybindingMatching";
 import { buildGuestAppLink } from "@t3tools/shared/remote";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -24,8 +26,14 @@ import {
   EMPTY_EARLIER_HISTORY_CONTINUATION_BUDGET,
   nextEarlierHistoryContinuationBudget,
 } from "@t3tools/client-runtime/state/thread-history-merge";
+import { alternateComposerDispatchAction } from "@t3tools/client-runtime/state/composer-dispatch";
+import {
+  nextPastedTextFileName,
+  pastedTextDisposition,
+  wouldTextPasteExceedLimit,
+} from "@t3tools/client-runtime/text-paste";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
-import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react";
+import { ArrowUpIcon, CornerDownRightIcon, ListEndIcon, PaperclipIcon, XIcon } from "lucide-react";
 import {
   useEffect,
   useReducer,
@@ -38,6 +46,7 @@ import {
 import { getMessages, msg, T, useGT, useMessages, type Msg } from "gt-react";
 
 import { useDeadlinePassed } from "~/hooks/useDeadline";
+import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { useNowMinute } from "~/hooks/useNowMinute";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { useTheme } from "~/hooks/useTheme";
@@ -562,10 +571,11 @@ function GuestThread({
             );
           }}
         >
-          {({ scrollToEnd }) => (
+          {({ scrollToEnd, isWorking }) => (
             <div className={cn(LANE, "shrink-0 pb-4")}>
               <GuestComposer
                 directSend={directSend === true}
+                isWorking={isWorking}
                 shareId={shareId}
                 model={model}
                 onSent={scrollToEnd}
@@ -682,14 +692,18 @@ function StagedImage({ file }: { readonly file: File }) {
   );
 }
 
+const FOLLOW_UP_KEY = "t3:guest-follow-up";
+
 function GuestComposer({
   directSend,
+  isWorking,
   shareId,
   model,
   onSent,
 }: {
   readonly shareId: GuestShareView["shareId"];
   readonly directSend: boolean;
+  readonly isWorking: boolean;
   readonly model: GuestThreadModel;
   /** The guest's own message comes into view even if they had scrolled up, as the owner's does. */
   readonly onSent: () => void;
@@ -701,6 +715,11 @@ function GuestComposer({
   const [files, setFiles] = useState<ReadonlyArray<StagedFile>>([]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [followUp, setFollowUp] = useLocalStorage<GuestFollowUp, GuestFollowUp>(
+    FOLLOW_UP_KEY,
+    "steer",
+    GuestFollowUp,
+  );
   const fileInputRef = useRef<HTMLInputElement>(null);
   const nextFileKey = useRef(0);
   const textEdits = useRef(0);
@@ -718,7 +737,7 @@ function GuestComposer({
     setError(problem);
     if (problem === null) setFiles(next);
   };
-  const send = async () => {
+  const send = async (alternate = false) => {
     const trimmed = text.trim();
     if ((trimmed === "" && files.length === 0) || sending) return;
     setSending(true);
@@ -727,6 +746,9 @@ function GuestComposer({
     const form = new FormData();
     form.append("shareId", shareId);
     form.append("text", trimmed);
+    if (directSend) {
+      form.append("followUp", alternate ? alternateComposerDispatchAction(followUp) : followUp);
+    }
     for (const staged of sentFiles) form.append("file", staged.file, staged.file.name);
     const failure = await postGuest(
       `messages?${GUEST_SHARE_PARAM}=${encodeURIComponent(shareId)}`,
@@ -750,16 +772,36 @@ function GuestComposer({
       !event.nativeEvent.isComposing
     ) {
       event.preventDefault();
-      if (!event.repeat) void send();
+      if (!event.repeat)
+        void send(isMacPlatform(navigator.platform) ? event.metaKey : event.ctrlKey);
     }
   };
-  // As in the app composer: pasted images attach, and other files attach when no text came along.
+  // As in the app composer: pasted images and long text attach, and other files attach when no
+  // text came along.
   const onPaste = (event: ClipboardEvent<HTMLTextAreaElement>) => {
     const pasted = Array.from(event.clipboardData.files);
     const hasImage = pasted.some((file) => file.type.startsWith("image/"));
-    if (pasted.length === 0 || (!hasImage && event.clipboardData.getData("text/plain") !== "")) {
+    const pastedText = event.clipboardData.getData("text/plain");
+    if (!hasImage && pastedText !== "") {
+      // The textarea would silently cut text over its limit, so a long paste becomes a file.
+      const { selectionStart, selectionEnd, value } = event.currentTarget;
+      const wouldExceedInputLimit = wouldTextPasteExceedLimit({
+        valueLength: value.length,
+        selection: { start: selectionStart, end: selectionEnd },
+        textLength: pastedText.length,
+        maxLength: GUEST_MESSAGE_MAX_LENGTH,
+      });
+      if (
+        pastedTextDisposition({ text: pastedText, canAttach: true, wouldExceedInputLimit }) ===
+        "attachment"
+      ) {
+        event.preventDefault();
+        const name = nextPastedTextFileName(files.map((staged) => staged.file.name));
+        addFiles([new File([pastedText], name, { type: "text/plain;charset=utf-8" })]);
+      }
       return;
     }
+    if (pasted.length === 0) return;
     event.preventDefault();
     addFiles(pasted);
   };
@@ -851,6 +893,23 @@ function GuestComposer({
           <ComposerControlIcon icon={PaperclipIcon} />
         </ComposerControl>
         <GuestModelLabel model={model} />
+        {directSend ? (
+          <ComposerControl
+            aria-label={
+              followUp === "steer"
+                ? gt`While the agent works, messages steer it. Switch to queue.`
+                : gt`While the agent works, messages queue. Switch to steer.`
+            }
+            onClick={() => setFollowUp(followUp === "steer" ? "queue" : "steer")}
+          >
+            <ComposerControlIcon icon={followUp === "steer" ? CornerDownRightIcon : ListEndIcon} />
+            <span data-composer-control-label>
+              {followUp === "steer"
+                ? gt({ context: "verb, sends into the running turn" })`Steer`
+                : gt({ context: "verb, sends after the running turn" })`Queue`}
+            </span>
+          </ComposerControl>
+        ) : null}
         {error !== null ? (
           <p role="alert" className="min-w-0 flex-1 text-xs text-destructive">
             {error}
@@ -858,7 +917,13 @@ function GuestComposer({
         ) : (
           <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
             {directSend ? (
-              <T>Sent directly to the agent</T>
+              !isWorking ? (
+                <T>Sent directly to the agent</T>
+              ) : followUp === "steer" ? (
+                <T>Steers the agent while it works</T>
+              ) : (
+                <T>Runs after the current turn</T>
+              )
             ) : (
               <T>The owner approves each message</T>
             )}

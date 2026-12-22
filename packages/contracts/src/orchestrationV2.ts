@@ -52,7 +52,7 @@ import {
 import { AuthMcpClientAccess } from "./auth.ts";
 import { AssetImageDimensions } from "./assets.ts";
 import { ChatAttachment } from "./chatAttachment.ts";
-import { GuestAuthor, ThreadGuestShare } from "./guestShare.ts";
+import { GuestAuthor, GuestFollowUp, ThreadGuestShare } from "./guestShare.ts";
 import { StoredThreadTags, ThreadTag } from "./threadTags.ts";
 import { ThreadTitleRegenerationOutcome } from "./threadTitle.ts";
 import { ThreadToolOverrides } from "./agentTools.ts";
@@ -4175,6 +4175,8 @@ const OrchestrationV2InternalCommand = Schema.Union([
     guestMessageId: GuestMessageId,
     text: Schema.String,
     attachments: Schema.optional(Schema.Array(ChatAttachment)),
+    /** Only a direct-send share uses it; otherwise the owner decides when they send. */
+    followUp: Schema.optional(GuestFollowUp),
   }),
   Schema.Struct({
     type: Schema.Literal("thread.workspace.move"),

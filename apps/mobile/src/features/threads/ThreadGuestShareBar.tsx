@@ -12,7 +12,7 @@ import {
   type ThreadGuestMessage,
   type ThreadGuestShare,
 } from "@t3tools/contracts";
-import { Atom } from "effect/reactivity";
+import { AsyncResult, Atom } from "effect/reactivity";
 import { type M, useMessages, msg, useGT } from "gt-react-native";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
@@ -21,6 +21,8 @@ import { Button } from "../../components/ui/Button";
 import { AppText as Text } from "../../components/ui/AppText";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import * as Dialog from "../../components/ui/Dialog";
+import { DEFAULT_FOLLOW_UP_BEHAVIOR } from "../../lib/followUpBehavior";
+import { mobilePreferencesAtom } from "../../state/preferences";
 import { useEnvironmentScope } from "../../state/session";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -143,6 +145,10 @@ export function ThreadGuestPendingMessage(props: {
     threadEnvironment.resolveGuestMessage,
     "resolve guest message",
   );
+  const preferences = useAtomValue(mobilePreferencesAtom);
+  const followUp =
+    (AsyncResult.isSuccess(preferences) ? preferences.value.followUpBehavior : undefined) ??
+    DEFAULT_FOLLOW_UP_BEHAVIOR;
   // One request at a time: a second tap while the first is in flight would double-send.
   const [busy, setBusy] = useState(false);
 
@@ -155,6 +161,7 @@ export function ThreadGuestPendingMessage(props: {
         threadId: threadRef.threadId,
         guestMessageId: message.id,
         decision,
+        followUp,
         creationSource: "mobile",
       },
     });

@@ -1,6 +1,7 @@
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import {
+  collapsedThreadGroupRows,
   threadGroupPinnable,
   threadGroupPullRequestCount,
   threadGroups,
@@ -84,6 +85,8 @@ interface Outline {
   readonly section: SidebarSection;
   readonly active: boolean;
   readonly collapsed: boolean;
+  /** The keys of the members with a visible row, in order. */
+  readonly shownKeys: readonly string[];
   readonly sharedWakeAt: string | null;
 }
 
@@ -140,6 +143,8 @@ function collapseKey(section: SidebarSection, groupId: string) {
   return startsCollapsed(section) ? `${section}:${groupId}` : groupId;
 }
 
+const keyOf = (t: Thread) => scopedThreadKey(scopeThreadRef(t.environmentId, t.id));
+
 // One outline for each group in each section. `toggled` holds collapse keys.
 function sidebarOutlines(
   sections: ReadonlyArray<readonly [SidebarSection, readonly Thread[]]>,
@@ -158,9 +163,10 @@ function sidebarOutlines(
   }
   for (const [section, threads] of sections) {
     for (const [groupId, members] of threadGroups(threads)) {
-      const keys = members.map((t) => scopedThreadKey(scopeThreadRef(t.environmentId, t.id)));
+      const keys = members.map(keyOf);
       const id = `group:${section}:${groupId}`;
       const group = members[0]!.group!;
+      const collapsed = toggled.has(collapseKey(section, groupId)) !== startsCollapsed(section);
       const icon = groupIcons.get(groupId);
       const outline = {
         id,
@@ -170,7 +176,10 @@ function sidebarOutlines(
         partial:
           section === "settled" && (settledGroups.get(groupId)?.length ?? 0) > members.length,
         active: activeKey !== null && keys.includes(activeKey),
-        collapsed: toggled.has(collapseKey(section, groupId)) !== startsCollapsed(section),
+        collapsed,
+        shownKeys: collapsed
+          ? collapsedThreadGroupRows(section, members, (t) => keyOf(t) === activeKey).map(keyOf)
+          : keys,
         sharedWakeAt:
           section === "snoozed" && members.every((t) => t.snoozedUntil === members[0]!.snoozedUntil)
             ? (members[0]!.snoozedUntil ?? null)
@@ -234,9 +243,9 @@ export function useSidebarOutlines(input: {
       [...outlines.values()].map((outline) => [outline.group.id, outline]),
     ),
     toggleGroup,
-    // A collapsed group still shows the open thread's row, so settling it finds the thread after it.
+    // Includes the rows a collapsed group keeps, so settling the open thread finds the one after it.
     orderedThreadKeys: threadKeys.filter(
-      (key) => key === routeKey || !outlines.get(key)?.collapsed,
+      (key) => key === routeKey || (outlines.get(key)?.shownKeys.includes(key) ?? true),
     ),
   };
 }

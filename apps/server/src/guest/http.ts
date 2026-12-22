@@ -209,6 +209,7 @@ const readSubmission = Effect.gen(function* () {
     shareId: parts.shareId,
     // Form data sends every line break as CRLF; the textarea gave the guest LF.
     text: typeof text === "string" ? text.replaceAll("\r\n", "\n") : text,
+    ...(parts.followUp === undefined ? {} : { followUp: parts.followUp }),
   }).pipe(Effect.option);
   if (fields._tag === "None") return null;
   const files = parts.file;
