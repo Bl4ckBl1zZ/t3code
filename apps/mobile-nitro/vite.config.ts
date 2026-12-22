@@ -16,6 +16,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Tests that import the thread-state graph cold exceed 5 s on the fork's shared CI runners.
+    testTimeout: 15_000,
     setupFiles: [
       "../../packages/shared/src/testing/i18n.ts",
       "../../packages/shared/src/testing/gitEnv.ts",
