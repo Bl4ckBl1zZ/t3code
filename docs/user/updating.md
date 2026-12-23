@@ -8,7 +8,9 @@ T3 Code clients and servers can run on different machines and must share a compa
 > offer updates only for servers hosted by a desktop app, `t3 update` points you
 > to this fork's releases page, and no update command is offered to copy. Update
 > the desktop app on that machine, or pull and rebuild a server you
-> [built from source](./install.md#build-a-server-from-source).
+> [built from source](./install.md#build-a-server-from-source). A
+> [Linux server](./install.md#linux-server) updates itself, and `t3 update`
+> updates it right away.
 
 ## Update everything at once
 
