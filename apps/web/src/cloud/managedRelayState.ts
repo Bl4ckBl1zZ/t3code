@@ -20,8 +20,6 @@ import {
   runAtomCommand,
 } from "@t3tools/client-runtime/state/runtime";
 import {
-  DEFAULT_MANAGED_TUNNEL_LIMIT,
-  T3CHAT_PLAN_TUNNEL_LIMITS,
   type RelayClientDeviceRecord,
   type RelayClientEnvironmentRecord,
   type VoiceInputSettingsPatch,
@@ -304,27 +302,6 @@ export function useManagedRelayDevices() {
 /** How this account can raise its tunnel cap: link T3 Chat, or upgrade the linked plan. */
 export type ManagedTunnelUpgrade = "link" | "pro" | "premier" | null;
 
-// Mirrors the relay's cap: a manual override is exact, otherwise the T3 Chat plan raises the default.
-function managedTunnelCap(t3Chat: RelayT3ChatLinkResponse): {
-  readonly limit: number;
-  readonly upgrade: ManagedTunnelUpgrade;
-} {
-  if (t3Chat.maxTunnelsOverride !== undefined) {
-    return { limit: t3Chat.maxTunnelsOverride, upgrade: null };
-  }
-  if (!t3Chat.available) return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: null };
-  switch (t3Chat.link?.plan) {
-    case "premier":
-      return { limit: T3CHAT_PLAN_TUNNEL_LIMITS.premier, upgrade: null };
-    case "pro":
-      return { limit: T3CHAT_PLAN_TUNNEL_LIMITS.pro, upgrade: "premier" };
-    case "free":
-      return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: "pro" };
-    case undefined:
-      return { limit: DEFAULT_MANAGED_TUNNEL_LIMIT, upgrade: "link" };
-  }
-}
-
 /** Refetches the account's environments and T3 Chat plan after a tunnel changes. */
 export function refreshManagedTunnelUsage() {
   const accountId = appAtomRegistry.get(managedRelaySessionAtom)?.accountId;
@@ -333,7 +310,10 @@ export function refreshManagedTunnelUsage() {
   managedRelayQueryManager.refreshT3ChatLink(appAtomRegistry, accountId);
 }
 
-/** Managed tunnels on this account and its cap. Null fields are still loading or failed. */
+/**
+ * Managed tunnels on this account and its manual cap. A null `limit` means uncapped or not loaded;
+ * no plan raises a manual cap, so `upgrade` is always null.
+ */
 export function useManagedTunnelUsage() {
   const environments = useManagedRelayEnvironments();
   const t3Chat = useManagedRelayT3ChatLink();
@@ -343,13 +323,12 @@ export function useManagedTunnelUsage() {
       : (environments.data?.filter(
           (environment) => environment.endpoint.providerKind === "cloudflare_tunnel",
         ).length ?? null);
-  const cap = t3Chat.accountId !== null && t3Chat.data ? managedTunnelCap(t3Chat.data) : null;
   const firstLoad = (query: { accountId: string | null; data: unknown; isPending: boolean }) =>
     query.accountId !== null && query.data === null && query.isPending;
   return {
     used,
-    limit: cap?.limit ?? null,
-    upgrade: cap?.upgrade ?? null,
+    limit: t3Chat.accountId === null ? null : (t3Chat.data?.maxTunnelsOverride ?? null),
+    upgrade: null as ManagedTunnelUpgrade,
     loading: firstLoad(environments) || firstLoad(t3Chat),
     refresh: refreshManagedTunnelUsage,
   };

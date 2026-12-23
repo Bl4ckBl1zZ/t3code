@@ -300,125 +300,113 @@ describe("Spec: Managed Tunnels, Connect, Limits, T3 Chat, and Reaper", () => {
     },
   );
 
-  it.effect(
-    "enforces managed tunnel limits under concurrency, raises caps via T3 Chat plans, and honors manual DB overrides",
-    () => {
-      const alice = Story.User.ref("user_limits", { email: "limits@example.test" });
-      const concurrentHosts = Array.from({ length: 5 }, (_, idx) =>
-        Story.Host.ref(`env-cap-${idx + 1}`),
-      );
-      const fourth = Story.Host.ref("env-cap-pro-4");
-      const fifth = Story.Host.ref("env-cap-override-5");
+  it.effect("leaves managed tunnels uncapped by default and honors manual DB overrides", () => {
+    const alice = Story.User.ref("user_limits", { email: "limits@example.test" });
+    const concurrentHosts = Array.from({ length: 5 }, (_, idx) =>
+      Story.Host.ref(`env-cap-${idx + 1}`),
+    );
+    const sixth = Story.Host.ref("env-cap-6");
+    const seventh = Story.Host.ref("env-cap-override-7");
 
-      return story(
-        Story.User.exists(alice),
+    return story(
+      Story.User.exists(alice),
 
-        // Concurrent provisioning of 5 environments enforces default cap of 3.
-        Story.do("race 5 concurrent provisions", ({ ctx }) =>
-          Effect.forEach(
-            concurrentHosts,
-            (host) =>
-              Effect.result(
-                ctx.run(
-                  Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
-                    provider.provision({
-                      userId: alice.userId,
-                      environmentId: host.id,
-                      origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
-                    }),
-                  ),
+      // Concurrent provisioning of 5 environments has no default cap.
+      Story.do("race 5 concurrent provisions", ({ ctx }) =>
+        Effect.forEach(
+          concurrentHosts,
+          (host) =>
+            Effect.result(
+              ctx.run(
+                Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
+                  provider.provision({
+                    userId: alice.userId,
+                    environmentId: host.id,
+                    origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+                  }),
                 ),
               ),
-            { concurrency: "unbounded" },
-          ).pipe(
-            Effect.map((results) => {
-              expect(results.filter(Result.isSuccess)).toHaveLength(3);
-              const failures = results.filter(Result.isFailure);
-              expect(failures).toHaveLength(2);
-              for (const failure of failures) {
-                expect(failure.failure._tag).toBe("ManagedTunnelLimitExceeded");
-              }
-              expect(ctx.cloudflare.tunnels.size).toBe(3);
-            }),
-          ),
-        ),
-
-        // T3 Chat link URL signs HMAC-SHA256 verifiable with raw Web Crypto.
-        Story.User.createT3ChatLinkUrl(alice),
-        Story.response("HMAC-signed T3 Chat link URL", (res) =>
-          Effect.gen(function* () {
-            expect(res.status).toBe(200);
-            const url = new URL((res.body as { readonly url: string }).url);
-            expect(`${url.origin}${url.pathname}`).toBe("https://t3.chat/link/t3code");
-            const [payloadB64 = "", sigB64 = ""] = (url.searchParams.get("token") ?? "").split(".");
-            expect(
-              yield* Crypto.verifyHmacSha256Base64Url(
-                Crypto.TEST_T3CHAT_SECRET,
-                payloadB64,
-                sigB64,
-              ),
-            ).toBe(true);
-            expect(Crypto.decodeBase64UrlJson(payloadB64)).toMatchObject({
-              v: 1,
-              sub: alice.userId,
-              email: "limits@example.test",
-            });
-          }),
-        ),
-
-        // Linking T3 Chat pro plan raises the cap so a 4th environment provisions cleanly.
-        Story.External.setT3ChatLink(alice, { email: "limits@t3.chat", plan: "pro" }),
-        Story.User.getT3ChatLink(alice),
-        Story.ok({ available: true, link: { email: "limits@t3.chat", plan: "pro" } }),
-        Story.User.link(alice, fourth),
-        Story.expect("4th tunnel allocated under pro plan", ({ ctx }) => {
-          expect(ctx.cloudflare.tunnels.size).toBe(4);
-        }),
-
-        // Manual DB override acts as the exact cap, overriding the higher T3 Chat plan.
-        Story.do("insert manual DB limit override of 4", ({ ctx }) =>
-          Effect.gen(function* () {
-            const nowIso = DateTime.formatIso(yield* DateTime.now);
-            yield* Effect.promise(() =>
-              ctx.db.insert(RelaySchema.relayManagedTunnelLimits).values({
-                userId: alice.userId,
-                maxTunnels: 4,
-                createdAt: nowIso,
-                updatedAt: nowIso,
-              }),
-            );
-          }),
-        ),
-        Story.expect("5th provision hits ManagedTunnelLimitExceeded", ({ ctx }) =>
-          Effect.result(
-            ctx.run(
-              Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
-                provider.provision({
-                  userId: alice.userId,
-                  environmentId: fifth.id,
-                  origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
-                }),
-              ),
             ),
-          ).pipe(
-            Effect.map((result) => {
-              expect(Result.isFailure(result)).toBe(true);
-              if (Result.isFailure(result)) {
-                expect(result.failure._tag).toBe("ManagedTunnelLimitExceeded");
-              }
-            }),
-          ),
+          { concurrency: "unbounded" },
+        ).pipe(
+          Effect.map((results) => {
+            expect(results.filter(Result.isSuccess)).toHaveLength(5);
+            expect(ctx.cloudflare.tunnels.size).toBe(5);
+          }),
         ),
+      ),
 
-        // Unlinking T3 Chat forwards to T3 Chat with the shared secret.
-        Story.User.unlinkT3Chat(alice),
-        Story.ok(),
-        Story.expect("T3 Chat unlink forwarded", ({ ctx }) => {
-          expect(ctx.http.t3ChatUnlinks).toEqual([alice.userId]);
+      // T3 Chat link URL signs HMAC-SHA256 verifiable with raw Web Crypto.
+      Story.User.createT3ChatLinkUrl(alice),
+      Story.response("HMAC-signed T3 Chat link URL", (res) =>
+        Effect.gen(function* () {
+          expect(res.status).toBe(200);
+          const url = new URL((res.body as { readonly url: string }).url);
+          expect(`${url.origin}${url.pathname}`).toBe("https://t3.chat/link/t3code");
+          const [payloadB64 = "", sigB64 = ""] = (url.searchParams.get("token") ?? "").split(".");
+          expect(
+            yield* Crypto.verifyHmacSha256Base64Url(Crypto.TEST_T3CHAT_SECRET, payloadB64, sigB64),
+          ).toBe(true);
+          expect(Crypto.decodeBase64UrlJson(payloadB64)).toMatchObject({
+            v: 1,
+            sub: alice.userId,
+            email: "limits@example.test",
+          });
         }),
-      );
-    },
-  );
+      ),
+
+      // A T3 Chat link still works, though it no longer affects the cap.
+      Story.External.setT3ChatLink(alice, { email: "limits@t3.chat", plan: "pro" }),
+      Story.User.getT3ChatLink(alice),
+      Story.ok({ available: true, link: { email: "limits@t3.chat", plan: "pro" } }),
+      Story.User.link(alice, sixth),
+      Story.expect("6th tunnel allocated", ({ ctx }) => {
+        expect(ctx.cloudflare.tunnels.size).toBe(6);
+      }),
+
+      // Manual DB override acts as the exact cap.
+      Story.do("insert manual DB limit override of 6", ({ ctx }) =>
+        Effect.gen(function* () {
+          const nowIso = DateTime.formatIso(yield* DateTime.now);
+          yield* Effect.promise(() =>
+            ctx.db.insert(RelaySchema.relayManagedTunnelLimits).values({
+              userId: alice.userId,
+              maxTunnels: 6,
+              createdAt: nowIso,
+              updatedAt: nowIso,
+            }),
+          );
+        }),
+      ),
+      Story.expect("7th provision hits ManagedTunnelLimitExceeded", ({ ctx }) =>
+        Effect.result(
+          ctx.run(
+            Effect.flatMap(ManagedEndpointProvider.ManagedEndpointProvider, (provider) =>
+              provider.provision({
+                userId: alice.userId,
+                environmentId: seventh.id,
+                origin: { localHttpHost: "127.0.0.1", localHttpPort: 3773 },
+              }),
+            ),
+          ),
+        ).pipe(
+          Effect.map((result) => {
+            expect(Result.isFailure(result)).toBe(true);
+            if (Result.isFailure(result)) {
+              expect(result.failure._tag).toBe("ManagedTunnelLimitExceeded");
+            }
+          }),
+        ),
+      ),
+
+      // Unlinking T3 Chat forwards to T3 Chat with the shared secret.
+      Story.User.unlinkT3Chat(alice),
+      Story.ok(),
+      Story.expect("T3 Chat unlink forwarded", ({ ctx }) => {
+        expect(ctx.http.t3ChatUnlinks).toEqual([alice.userId]);
+      }),
+    );
+  });
 
   it.effect(
     "reaps expired recoverable tunnels while skipping recent, other-stage, and legacy tunnels",
