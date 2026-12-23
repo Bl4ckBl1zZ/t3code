@@ -1,6 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
+import { vi } from "vite-plus/test";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -19,6 +20,7 @@ import {
   sendingTelemetryTier,
   type ManagedPolicyDocument,
   type ServerSettings as Settings,
+  type ServerTelemetryStatus,
 } from "@t3tools/contracts";
 
 import * as ServerConfig from "../config.ts";
@@ -389,6 +391,41 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))("AnalyticsService
       );
       assert.deepEqual(batches, []);
     }),
+  );
+
+  it.effect(
+    "a build that ships with telemetry off stays off until the environment turns it on",
+    () =>
+      Effect.gen(function* () {
+        yield* Effect.acquireRelease(
+          Effect.sync(() => vi.stubGlobal("__T3CODE_BUILD_TELEMETRY_ENABLED__", "false")),
+          () => Effect.sync(() => vi.unstubAllGlobals()),
+        );
+        const recordAndRead = (analytics: AnalyticsService.AnalyticsService["Service"]) =>
+          Effect.gen(function* () {
+            const status = yield* analytics.status;
+            yield* analytics.record("feature.used", { feature: "terminal.open" });
+            yield* analytics.flush;
+            return status;
+          });
+        let status: ServerTelemetryStatus | undefined;
+        const locked = yield* sentBy(
+          (analytics) => recordAndRead(analytics).pipe(Effect.map((next) => void (status = next))),
+          { settings: { telemetryTier: "full" } },
+        );
+        assert.deepEqual(locked, []);
+        assert.deepInclude(status, {
+          effectiveTier: "off",
+          lockedBy: "environment",
+          lockDetail: "this build",
+        });
+        const enabled = yield* sentBy(
+          (analytics) => recordAndRead(analytics).pipe(Effect.map((next) => void (status = next))),
+          { env: { T3CODE_TELEMETRY_ENABLED: "true" } },
+        );
+        assert.lengthOf(enabled, 1);
+        assert.equal(status?.effectiveTier, "minimal");
+      }),
   );
 
   // The desktop starts the server with the setting its last login shell gave, cached. Only the
