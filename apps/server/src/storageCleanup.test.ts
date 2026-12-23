@@ -407,12 +407,9 @@ const cleanupFixture = (
     let pendingSettleThreadIds: ReadonlyArray<string> = [];
     let openSessionCwd: string | null = null;
     let sessionLive = true;
-    let sessionLiveChecks = 0;
     let onLiveCheck: Effect.Effect<void> = Effect.void;
-    let outboxStatus: string | null = null;
     let branchPullRequests: Record<string, GitManager.GitBranchPullRequest> = {};
     let duringPullRequestLookup: (cwd: string) => Effect.Effect<unknown> = () => Effect.void;
-    let fullStatusCalls = 0;
     let statusCommands = 0;
     let gitInspections = 0;
     const worktreeListCalls: Array<{
@@ -462,10 +459,6 @@ const cleanupFixture = (
               yield* fs.writeFileString(`${worktree}/tracked.txt`, "late edit\n");
             return yield* git.execute(input);
           }),
-        statusDetailsLocal: (...args) => {
-          fullStatusCalls++;
-          return git.statusDetailsLocal(...args);
-        },
         listWorktreePaths: (cwd, include) => {
           worktreeListCalls.push({ cwd, include });
           return git.listWorktreePaths(cwd, include);
@@ -543,10 +536,7 @@ const cleanupFixture = (
       } as unknown as GitWorkflowService.GitWorkflowService["Service"]),
       Effect.provideService(ProviderSessionManager.ProviderSessionManagerV2, {
         isLive: () =>
-          Effect.sync(() => {
-            sessionLiveChecks++;
-            return sessionLive;
-          }).pipe(Effect.tap(() => Effect.suspend(() => onLiveCheck))),
+          Effect.sync(() => sessionLive).pipe(Effect.tap(() => Effect.suspend(() => onLiveCheck))),
       } as unknown as ProviderSessionManager.ProviderSessionManagerV2["Service"]),
       Effect.provideService(Orchestrator.OrchestratorV2, {
         streamReactorEvents: () => Stream.suspend(() => events),
@@ -604,14 +594,12 @@ const cleanupFixture = (
                       }),
                     },
                   ]
-                : outboxStatus !== null && text.includes("orchestration_v2_effect_outbox")
-                  ? [{ status: outboxStatus }]
-                  : text.includes('AS "worktreePath"')
-                    ? [
-                        ...threads.flatMap((thread) => thread.worktreePath ?? []),
-                        ...storedWorktreePaths,
-                      ].map((worktreePath) => ({ worktreePath }))
-                    : [];
+                : text.includes('AS "worktreePath"')
+                  ? [
+                      ...threads.flatMap((thread) => thread.worktreePath ?? []),
+                      ...storedWorktreePaths,
+                    ].map((worktreePath) => ({ worktreePath }))
+                  : [];
             })) as unknown as SqlClient.SqlClient),
       ),
       Effect.provideService(GitManager.GitManager, {
@@ -716,9 +704,6 @@ const cleanupFixture = (
       setOnLiveCheck: (hook: Effect.Effect<void>) => {
         onLiveCheck = hook;
       },
-      setOutboxStatus: (status: string | null) => {
-        outboxStatus = status;
-      },
       setDeletedThreads: (next: OrchestrationV2ThreadShell[]) => {
         deletedThreads = next;
       },
@@ -758,10 +743,8 @@ const cleanupFixture = (
         }),
       gitInspections: () => gitInspections,
       worktreeListCalls: () => [...worktreeListCalls],
-      fullStatusCalls: () => fullStatusCalls,
       statusCommands: () => statusCommands,
       snapshotReads: () => snapshotReads,
-      sessionLiveChecks: () => sessionLiveChecks,
       updateSettings: (
         update: (current: import("@t3tools/contracts").ServerSettings) => typeof settings,
       ) => {

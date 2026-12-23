@@ -67,6 +67,7 @@ import {
 import {
   compactHistoryPageForWire,
   compactThreadStreamItemForWire,
+  isToolOutputExpired,
   makeLiveBodyDeduper,
   projectThreadProjectionForWire,
   projectTurnItemForDetail,
@@ -257,15 +258,18 @@ const carriesGuestShare = (
 ): event is Extract<OrchestrationV2DomainEvent, { payload: OrchestrationV2AppThread }> =>
   "guestShare" in event.payload;
 
-/** A guest sees that a file changed, never the text of the change, whatever its status. */
-const withoutFileText = (item: OrchestrationV2TurnItem): OrchestrationV2TurnItem => {
+/** Guests see the command preview and changed filenames, without host log paths or file diffs. */
+const guestTurnItem = (item: OrchestrationV2TurnItem): OrchestrationV2TurnItem => {
+  if (item.type === "command_execution" && item.savedOutputPath) {
+    return { ...item, savedOutputPath: null };
+  }
   if (item.type !== "file_change") return item;
   const { diffStr: _diff, oldStr: _old, newStr: _new, ...shown } = item;
   return shown;
 };
-const rowWithoutFileText = <Row extends { readonly item: OrchestrationV2TurnItem }>(
+const guestTurnItemRow = <Row extends { readonly item: OrchestrationV2TurnItem }>(
   row: Row,
-): Row => ({ ...row, item: withoutFileText(row.item) });
+): Row => ({ ...row, item: guestTurnItem(row.item) });
 
 const make = Effect.gen(function* () {
   const observe = yield* HistoryReads.HistoryReads;
@@ -769,7 +773,7 @@ const make = Effect.gen(function* () {
           if (endsShare(item.event)) return item;
           if (item.event.type === "turn-item.updated") rememberSent(share.id, [item.event.payload]);
           return item.event.type === "turn-item.updated"
-            ? { ...item, event: { ...item.event, payload: withoutFileText(item.event.payload) } }
+            ? { ...item, event: { ...item.event, payload: guestTurnItem(item.event.payload) } }
             : item;
         }),
         // A failed read closes the response without `ended`: the browser reconnects, and
@@ -782,8 +786,8 @@ const make = Effect.gen(function* () {
       projection: projectThreadProjectionForWire({
         ...snapshot.projection,
         thread: { ...snapshot.projection.thread, guestShare: null },
-        turnItems: snapshot.projection.turnItems.map(withoutFileText),
-        visibleTurnItems: snapshot.projection.visibleTurnItems.map(rowWithoutFileText),
+        turnItems: snapshot.projection.turnItems.map(guestTurnItem),
+        visibleTurnItems: snapshot.projection.visibleTurnItems.map(guestTurnItemRow),
       }),
       pruneOffWindowMessages,
     });
@@ -920,7 +924,8 @@ const make = Effect.gen(function* () {
 
   const item = Effect.fn("GuestShareService.item")(function* (session: string, itemId: string) {
     const { item } = yield* threadItem(session, itemId);
-    const detail = projectTurnItemForDetail(withoutFileText(item));
+    if (isToolOutputExpired(item)) return yield* unavailable;
+    const detail = projectTurnItemForDetail(guestTurnItem(item));
     observe?.("guestDetail", [detail]);
     return { item: detail };
   });
@@ -939,7 +944,7 @@ const make = Effect.gen(function* () {
       page.items.map((row) => row.item),
     );
     observe?.("guestHistory", page.items);
-    const stripped = { ...page, items: page.items.map(rowWithoutFileText) };
+    const stripped = { ...page, items: page.items.map(guestTurnItemRow) };
     return options?.compactItemBodies === true ? compactHistoryPageForWire(stripped) : stripped;
   });
 
@@ -965,6 +970,7 @@ const make = Effect.gen(function* () {
       );
     const untilExpiry = untilExpired(share.expiresAt);
     return commandOutputs.subscribe({ threadId: item.threadId, itemId: item.id }).pipe(
+      Stream.map((frame) => (frame.savedOutputPath ? { ...frame, savedOutputPath: null } : frame)),
       // A lost hub stream ends the output; the row reloads it when reopened.
       Stream.catchCause(() => Stream.empty),
       Stream.interruptWhen(Effect.raceAll([shareEnded, untilExpiry, untilRevoked(session)])),

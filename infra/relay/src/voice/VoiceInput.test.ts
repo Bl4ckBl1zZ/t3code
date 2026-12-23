@@ -35,6 +35,7 @@ function relayConfig(voiceInput: RelayConfiguration.VoiceInputConfig | undefined
     cloudMintPublicKey: "cloud-mint-public-key",
     managedEndpointBaseDomain: undefined,
     managedEndpointNamespace: undefined,
+    managedEndpointConnectorTokenKey: Redacted.make("unused"),
     ...(voiceInput ? { voiceInput } : {}),
   });
 }
