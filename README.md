@@ -46,11 +46,21 @@ packages all install official T3 Code, not this fork.
 
 If you haven't added the Extras bucket, run `scoop bucket add extras` before installing with Scoop.
 
+### Linux server
+
+```bash
+git clone --depth 1 https://github.com/Bl4ckBl1zZ/t3code && bash t3code/scripts/t3-fork.sh install
+```
+
+This builds the newest release, runs it in the background on port 3773, and keeps it up to date.
+Then run `t3 pair` to connect a device. See
+[Linux server](./docs/user/install.md#linux-server) for requirements and details.
+
 ### Command line
 
-This fork does not publish a standalone `t3` binary. The desktop app includes the `t3` command:
-open **Settings → General → About** and choose **Install** next to **t3 command**. To run a server
-without the desktop app, build it from source (see [Install T3 Code](./docs/user/install.md)).
+This fork does not publish a standalone `t3` binary. The Linux server above and the desktop app
+include the `t3` command. In the desktop app, open **Settings → General → About** and choose
+**Install** next to **t3 command**.
 
 ### Mobile app
 

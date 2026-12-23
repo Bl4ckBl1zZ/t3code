@@ -8,7 +8,7 @@ You need at least one installed, authenticated coding agent (provider) before st
 
 ## Command line
 
-This fork does not publish a standalone `t3` executable or npm package. The upstream install script and `npx t3` install official T3 Code, not this fork, and `t3 update` only points you to this fork's releases. Use the [`t3` command](#the-t3-command) that comes with the desktop app, or [build a server from source](#build-a-server-from-source).
+This fork does not publish a standalone `t3` executable or npm package. The upstream install script and `npx t3` install official T3 Code, not this fork, and `t3 update` only points you to this fork's releases. Use the [Linux server](#linux-server), the [`t3` command](#the-t3-command) that comes with the desktop app, or [build a server from source](#build-a-server-from-source).
 
 | Task                          | Command                                                                 |
 | ----------------------------- | ----------------------------------------------------------------------- |
@@ -20,9 +20,32 @@ This fork does not publish a standalone `t3` executable or npm package. The upst
 
 If `t3` reports a server is already running, connect with `t3 pair` or pass a separate `--base-dir`. Run `t3 --help` for all commands.
 
+### Linux server
+
+Run this as the user who runs your agents, not as root:
+
+```bash
+git clone --depth 1 https://github.com/Bl4ckBl1zZ/t3code && bash t3code/scripts/t3-fork.sh install
+```
+
+It builds the newest release of this fork, which takes a few minutes, and runs it in the background on port 3773, open to your local network. You need Linux with systemd on x64 or ARM64, `git`, `curl`, and about 5 GB of free disk space. With Rust's `cargo` installed, the server also shows CPU and memory use per process. You can delete the cloned folder afterwards.
+
+| Task                               | Command                                                |
+| ---------------------------------- | ------------------------------------------------------ |
+| Connect a device on your network   | `t3 pair`                                              |
+| Connect your devices from anywhere | `t3 connect`, then `t3 service restart`                |
+| Update now                         | `t3 update`                                            |
+| Start, stop, restart, or check     | `t3 service start`, `stop`, `restart`, or `status`     |
+| Remove it (keeps `~/.t3`)          | `bash ~/.local/share/t3code-fork/t3-fork.sh uninstall` |
+
+- **Updates** are checked every hour and installed only while no agent is running. If a new version does not start, the old version and its database come back, and that version is skipped until you run `t3 update`.
+- **Logs** are in `~/.local/share/t3code-fork`: `server.log` and `update.log`.
+- `t3 up`, `t3 service install`, and `t3 connect --for` are blocked here because they install official T3 Code.
+- If official T3 Code already runs in the background, remove it first with `t3 service uninstall`. Your threads are kept.
+
 ### Build a server from source
 
-To run a server without the desktop app, for example on Linux or an Intel Mac, build it from source with `vp`, which provides the Node version it needs ([development runbook](../operations/00_development.md#first-checkout)).:
+To run a server without the desktop app or automatic updates, for example on an Intel Mac, build it from source with `vp`, which provides the Node version it needs ([development runbook](../operations/00_development.md#first-checkout)).:
 
 ```bash
 git clone https://github.com/Bl4ckBl1zZ/t3code
@@ -43,7 +66,7 @@ Download the newest `fork-v*` release from this fork's [GitHub Releases](https:/
 
 - The Windows installer is unsigned, so SmartScreen warns the first time you run it.
 - Installed builds update themselves from this fork's releases.
-- There are no Linux or Intel Mac builds of this fork; the winget, Scoop, Homebrew, AUR, Nix, and `.deb` packages install official T3 Code.
+- There are no Linux or Intel Mac desktop builds of this fork; the winget, Scoop, Homebrew, AUR, Nix, and `.deb` packages install official T3 Code.
 
 ### The `t3` command
 
