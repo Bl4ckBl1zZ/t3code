@@ -123,6 +123,8 @@ export class RelayConfiguration extends Context.Service<
     readonly legacyTunnelGraceMinutes?: number;
     /** Absent in tests and older deployments; voice is then unavailable. */
     readonly voiceInput?: VoiceInputConfig;
+    /** Seals cached connector tokens. */
+    readonly managedEndpointConnectorTokenKey: Redacted.Redacted<string>;
     readonly t3Chat?: T3ChatSettings;
   }
 >()("t3code-relay/Config/RelayConfiguration") {}
