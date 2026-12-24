@@ -1,4 +1,4 @@
-import { ProviderInstanceId, pendingGuestMessageCount, PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts";
+import { pendingGuestMessageCount } from "@t3tools/contracts/guestShare";
 import { graphemeSegmenter } from "@t3tools/shared/graphemes";
 
 import {
@@ -77,7 +77,7 @@ import {
   WORKSPACE_MISSING_ERROR_CODE,
 } from "@t3tools/contracts/orchestrationV2";
 import { orchestratorMcpQuestionBlocksSend } from "@t3tools/contracts/orchestratorMcp";
-import { ProviderInstanceId, type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { type ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
   ProviderInteractionMode,
   isRuntimeModeAbove,
@@ -20344,7 +20344,11 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     command: Extract<
       DispatchCommand,
       {
-        readonly type: "thread.delete" | "thread.auto-delete" | "thread.archive" | "thread.unarchive";
+        readonly type:
+          | "thread.delete"
+          | "thread.auto-delete"
+          | "thread.archive"
+          | "thread.unarchive";
       }
     >,
   ) =>

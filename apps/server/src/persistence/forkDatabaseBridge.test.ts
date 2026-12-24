@@ -3,7 +3,7 @@ import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as SqlClient from "effect/sql/SqlClient";
-import type { SqlError } from "effect/sql/SqlError";
+import type * as SqlError from "effect/sql/SqlError";
 
 import {
   checkMigrationHistory,
@@ -66,7 +66,7 @@ const exec = (statement: string) =>
   });
 
 // Fork schema changes after 44. Fork-only tables keep only their keys and foreign keys.
-const FORK_STEPS: Record<number, Effect.Effect<unknown, SqlError, SqlClient.SqlClient>> = {
+const FORK_STEPS: Record<number, Effect.Effect<unknown, SqlError.SqlError, SqlClient.SqlClient>> = {
   45: Effect.all([
     exec(`CREATE TABLE hermes_session_bindings (
       binding_id TEXT PRIMARY KEY, thread_id TEXT NOT NULL,

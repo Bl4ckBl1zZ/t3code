@@ -35,10 +35,10 @@ import type {
   OrchestrationV2ServerCommand,
   OrchestrationV2ThreadShell,
 } from "@t3tools/contracts/orchestrationV2";
+import { OrchestrationV2AppThreadJson } from "@t3tools/contracts/orchestrationV2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import {
   DEFAULT_SERVER_SETTINGS,
-  OrchestrationV2AppThreadJson,
   StorageCleanupReport,
   type WorktreeKeepWhen,
   type StorageCleanupSettings,
@@ -428,7 +428,7 @@ const cleanupFixture = (
     let checkpointRefs: Array<string> = [];
     const rejectedThreadIds = new Set<string>();
     let terminals: TerminalSummary[] = [];
-    let teardownFailure: import("@t3tools/contracts").WorktreeTeardownFailure | null = null;
+    let teardownFailure: import("@t3tools/contracts/git").WorktreeTeardownFailure | null = null;
     const teardownRuns: Array<{ worktreePath: string; existed: boolean }> = [];
     let taskFolders: Pick<TaskFolders.TaskFolders["Service"], "find" | "remove"> = {
       find: () => Effect.succeed(null),
@@ -747,7 +747,7 @@ const cleanupFixture = (
       statusCommands: () => statusCommands,
       snapshotReads: () => snapshotReads,
       updateSettings: (
-        update: (current: import("@t3tools/contracts").ServerSettings) => typeof settings,
+        update: (current: import("@t3tools/contracts/settings").ServerSettings) => typeof settings,
       ) => {
         settings = update(settings);
       },
@@ -776,7 +776,7 @@ const cleanupFixture = (
         return Deferred.succeed(activated, undefined);
       },
       teardownRuns,
-      failTeardown: (failure: import("@t3tools/contracts").WorktreeTeardownFailure) => {
+      failTeardown: (failure: import("@t3tools/contracts/git").WorktreeTeardownFailure) => {
         teardownFailure = failure;
       },
     };

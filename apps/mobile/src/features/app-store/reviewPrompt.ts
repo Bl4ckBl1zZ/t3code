@@ -5,9 +5,11 @@ import * as StoreReview from "expo-store-review";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
+import { storeListed } from "./storeUpdate";
 
 export const reviewPrompt = createReviewPrompt({
   load: () => {
+    if (!storeListed) return undefined;
     const preferences = appAtomRegistry.get(mobilePreferencesAtom);
     return AsyncResult.isSuccess(preferences)
       ? (preferences.value.reviewPrompt ?? null)

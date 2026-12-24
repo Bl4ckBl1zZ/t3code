@@ -1,4 +1,4 @@
-import { type McpServerName, type McpServerProjectOverride, ModelSelection, ProjectId, ProjectProviderInstanceOverride, ProjectScript, PROVIDER_DISPLAY_NAMES, PullRequestMergeMethod } from "@t3tools/contracts";
+import { PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
 import type { McpServerName, McpServerProjectOverride } from "@t3tools/contracts/agentTools";
 import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
@@ -16,15 +16,16 @@ import {
 import type { SecretReference } from "@t3tools/contracts/secretReference";
 import {
   DEFAULT_SERVER_SETTINGS,
+  globalIdleCompaction,
   keepUnknownOverrideKeys,
+  ProjectProviderInstanceOverride,
   ProjectSettingsOverrides,
   resolveProviderInstanceEnabled,
   ResponseStreamingMode,
   ServerSettings,
   ServerSettingsError,
-  globalIdleCompaction,
-  withIdleCompaction,
   type ServerSettingsPatch,
+  withIdleCompaction,
 } from "@t3tools/contracts/settings";
 import { isSecretReference } from "@t3tools/contracts/settingsSecretValue";
 import * as Cache from "effect/Cache";

@@ -4,17 +4,16 @@
  * conflicts, never-imported scripts survive, and files are polled by mtime.
  * @module T3ProjectFileSync
  */
+import { MAX_SCRIPT_ID_LENGTH } from "@t3tools/contracts/keybindings";
 import {
-  MAX_SCRIPT_ID_LENGTH,
   T3_PROJECT_FILE_NAME,
   T3_PROJECT_FILE_SCHEMA_URL,
   T3ProjectFile,
-  type Project,
-  type ProjectId,
-  type ProjectScript,
-  type ServerSettings,
   type T3ProjectFileScript,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/t3ProjectFile";
+import type { Project, ProjectScript } from "@t3tools/contracts/project";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ServerSettings } from "@t3tools/contracts/settings";
 import { fromLenientJson } from "@t3tools/shared/schemaJson";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

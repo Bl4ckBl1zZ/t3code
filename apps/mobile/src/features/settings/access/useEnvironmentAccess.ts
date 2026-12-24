@@ -1,4 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
+import Constants from "expo-constants";
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import {
   accessUnavailableMessage,
@@ -9,7 +10,7 @@ import {
 } from "@t3tools/client-runtime/environment-access";
 import { AuthAccessReadScope, AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connectAuth";
+import { resolveHostedAppUrl } from "@t3tools/shared/connectAuth";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages } from "gt-react-native";
@@ -25,6 +26,13 @@ import {
   useEnvironmentScope,
   usePreparedConnection,
 } from "../../../state/session";
+
+// Null when this build has no hosted app: pairing then offers direct links only.
+const hostedAppUrl = resolveHostedAppUrl(
+  typeof Constants.expoConfig?.extra?.hostedAppUrl === "string"
+    ? Constants.expoConfig.extra.hostedAppUrl
+    : undefined,
+);
 
 /** Who can reach an environment, and what this phone's session may do about it. */
 export function useEnvironmentAccess(environmentId: EnvironmentId) {
@@ -90,7 +98,7 @@ export function usePairingShareOptions(
         messages,
       ),
       credential,
-      hostedAppUrl: DEFAULT_HOSTED_APP_URL,
+      hostedAppUrl,
     },
     messages,
   );

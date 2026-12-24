@@ -5,7 +5,7 @@ import {
   incomingGuestLink,
   openGuestThread,
 } from "@t3tools/client-runtime/state/guest-share";
-import type { GuestAppLink, GuestBookmark } from "@t3tools/contracts";
+import type { GuestAppLink, GuestBookmark } from "@t3tools/contracts/guestShare";
 import * as Effect from "effect/Effect";
 import { openBrowserAsync } from "expo-web-browser";
 import { useGT } from "gt-react-native";

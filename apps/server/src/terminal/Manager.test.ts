@@ -1,4 +1,3 @@
-import { type TerminalEvent, type TerminalOpenInput, type TerminalRestartInput, ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts";
 import { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -9,16 +8,17 @@ import { SecretProviderId } from "@t3tools/contracts/secretReference";
 import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   DEFAULT_TERMINAL_ID,
-  TERMINAL_BRACKETED_PASTE_START,
-  TERMINAL_BRACKETED_PASTE_END,
-  TerminalCwdNotFoundError,
-  TerminalAttachStreamEvent,
   retainedTerminalHistory,
+  TERMINAL_BRACKETED_PASTE_END,
+  TERMINAL_BRACKETED_PASTE_START,
+  TerminalAttachStreamEvent,
+  TerminalCwdNotFoundError,
+  type TerminalEvent,
+  type TerminalOpenInput,
+  type TerminalRestartInput,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   type TerminalWriteInput,
-  type TerminalEvent,
-  type TerminalOpenInput,
 } from "@t3tools/contracts/terminal";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as FfiRs from "ffi-rs";

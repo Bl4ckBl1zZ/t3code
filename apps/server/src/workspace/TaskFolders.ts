@@ -1,9 +1,9 @@
-import type { VcsRemoveWorktreeResult } from "@t3tools/contracts";
 import { type ProjectId, type ThreadId, trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
 import {
   GitCommandError,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
+  type VcsRemoveWorktreeResult,
 } from "@t3tools/contracts/git";
 import {
   managedPolicyDeniedMessage,

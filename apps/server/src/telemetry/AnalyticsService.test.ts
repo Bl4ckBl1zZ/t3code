@@ -1,4 +1,3 @@
-import type { ServerTelemetryStatus } from "@t3tools/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
@@ -18,7 +17,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 
 import type { ManagedPolicyDocument } from "@t3tools/contracts/managedPolicy";
-import { sendingTelemetryTier } from "@t3tools/contracts/server";
+import { sendingTelemetryTier, type ServerTelemetryStatus } from "@t3tools/contracts/server";
 import type { ServerSettings as Settings } from "@t3tools/contracts/settings";
 
 import * as ServerConfig from "../config.ts";

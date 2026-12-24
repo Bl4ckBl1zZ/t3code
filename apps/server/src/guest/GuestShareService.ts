@@ -1,4 +1,3 @@
-import { GuestAuthor, type GuestAppRequest, type GuestAppResponse } from "@t3tools/contracts";
 import {
   CommandId,
   GuestMessageId,
@@ -8,11 +7,13 @@ import {
 } from "@t3tools/contracts/baseSchemas";
 import { type ChatAttachment, ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
 import {
-  GUEST_SHARE_TTL_MS,
+  type GuestAppRequest,
+  type GuestAppResponse,
+  GuestAuthor,
+  type GuestRedeemRequest,
   GuestShareCreateError,
   type GuestShareCreateInput,
   type GuestShareCreateResult,
-  type GuestRedeemRequest,
   type GuestSubmitRequest,
 } from "@t3tools/contracts/guestShare";
 import type { GuestStreamEvent } from "@t3tools/contracts/guestStream";

@@ -1,11 +1,11 @@
 // oxlint-disable effecttsgo/node-builtin-import -- readdir withFileTypes returns Dirents, which Effect's readDirectory does not
-import { CommandId } from "@t3tools/contracts";
 import * as NodeFSP from "node:fs/promises";
 import {
   CheckpointScopeId,
-  trimAsciiWhitespace,
+  CommandId,
   type ProjectId,
   type ThreadId,
+  trimAsciiWhitespace,
 } from "@t3tools/contracts/baseSchemas";
 import { GitCommandError } from "@t3tools/contracts/git";
 import {

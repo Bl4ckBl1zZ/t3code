@@ -5,7 +5,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
-import { GuestAppResponse, GuestBookmark, type GuestAppLink } from "@t3tools/contracts";
+import { type GuestAppLink, GuestAppResponse, GuestBookmark } from "@t3tools/contracts/guestShare";
 import { managedCapabilityDenial } from "@t3tools/contracts/managedPolicy";
 import type { ServerConfig } from "@t3tools/contracts/server";
 

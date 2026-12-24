@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@t3tools/contracts";
+import type { DesktopUpdateState } from "@t3tools/contracts/ipc";
 import { describe, expect, it } from "vite-plus/test";
 
 import { AGENT_ACTIVITY_REPORT_TTL_MS, canAutoInstall } from "./autoInstallPolicy.ts";

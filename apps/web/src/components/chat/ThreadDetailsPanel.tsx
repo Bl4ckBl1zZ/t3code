@@ -1,4 +1,7 @@
-import type { OrchestrationV2BackgroundTaskOutput, OrchestrationV2PendingBackgroundTask } from "@t3tools/contracts";
+import type {
+  OrchestrationV2BackgroundTaskOutput,
+  OrchestrationV2PendingBackgroundTask,
+} from "@t3tools/contracts/orchestrationV2";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { EditorId } from "@t3tools/contracts/editor";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";

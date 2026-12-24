@@ -1,6 +1,6 @@
-import type { OrchestrationV2BackgroundTaskOutput } from "@t3tools/contracts";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type {
+  OrchestrationV2BackgroundTaskOutput,
   OrchestrationV2PendingBackgroundTask,
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,

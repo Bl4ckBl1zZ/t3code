@@ -1,5 +1,4 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto digest is effectful; a sync hash keeps historyPath a plain function.
-import type { TerminalRestartInput, ResourceMonitorProcessTableEntry } from "@t3tools/contracts";
 import * as NodeCrypto from "node:crypto";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- an aborted executable probe must not wait for the child to exit a stalled mount.
 import * as NodeChildProcess from "node:child_process";
@@ -9,39 +8,40 @@ import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ResourceMonitorProcessTableEntry } from "@t3tools/contracts/resourceTelemetry";
 import { ClaudeSettings, CodexSettings } from "@t3tools/contracts/settings";
 import {
-  DEFAULT_TERMINAL_ID,
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
+  DEFAULT_TERMINAL_ID,
   retainTerminalSnapshotHistory,
-  TERMINAL_SEQUENCE_GROUND,
   TERMINAL_BRACKETED_PASTE_END,
   TERMINAL_BRACKETED_PASTE_START,
-  terminalSequenceEnd,
-  terminalSequenceStateAfter,
+  TERMINAL_SEQUENCE_GROUND,
+  type TerminalAttachInput,
+  type TerminalAttachStreamEvent,
+  type TerminalClearInput,
+  type TerminalCloseInput,
   TerminalCwdError,
   TerminalCwdNotDirectoryError,
   TerminalCwdNotFoundError,
   TerminalCwdStatError,
   TerminalError,
-  TerminalHistoryError,
-  TerminalNotRunningError,
-  TerminalProcessChangedError,
-  TerminalProviderInstanceNotFoundError,
-  TerminalProviderEnvironmentError,
-  TerminalResizeError,
-  TerminalSessionLookupError,
-  TerminalWriteError,
-  type TerminalAttachInput,
-  type TerminalAttachStreamEvent,
-  type TerminalClearInput,
-  type TerminalCloseInput,
   type TerminalEvent,
+  TerminalHistoryError,
   type TerminalMetadataStreamEvent,
-  type TerminalOpenInput,
+  TerminalNotRunningError,
   type TerminalObserveInput,
+  type TerminalOpenInput,
+  TerminalProcessChangedError,
+  TerminalProviderEnvironmentError,
+  TerminalProviderInstanceNotFoundError,
+  TerminalResizeError,
   type TerminalResizeInput,
+  type TerminalRestartInput,
+  terminalSequenceEnd,
+  terminalSequenceStateAfter,
+  TerminalSessionLookupError,
   type TerminalSessionSnapshot,
   type TerminalSessionStatus,
   type TerminalSummary,
+  TerminalWriteError,
   type TerminalWriteInput,
 } from "@t3tools/contracts/terminal";
 import { makeKeyedCoalescingWorker } from "@t3tools/shared/KeyedCoalescingWorker";
