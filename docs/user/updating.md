@@ -67,7 +67,7 @@ Turn on **Automatically update provider CLIs** in **Settings → Providers → A
 
 ## Mobile updates
 
-- Update connected environments and providers from **Settings → Environments** on mobile. **Check for updates** there reads official T3 Code releases, so it does not find this fork's versions.
+- Update connected environments and providers from **Settings → Environments** on mobile. **Check for updates** there reads official T3 Code releases, so it does not find this fork's versions. A provider's own page in **Settings → Providers** can also install a recommended version and copy the update command.
 - Install new builds of this fork's app from TestFlight. Fork builds do not download over-the-air updates.
 
 ## Troubleshooting

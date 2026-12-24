@@ -1,15 +1,13 @@
 import * as Effect from "effect/Effect";
 import * as Clock from "effect/Clock";
-import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Schema from "effect/Schema";
-import { Atom } from "effect/reactivity";
-import {
-  GuestAppResponse,
-  GuestBookmark,
-  type GuestAppLink,
-  managedCapabilityDenial,
-  type ServerConfig,
-} from "@t3tools/contracts";
+import * as Atom from "effect/reactivity/Atom";
+import { GuestAppResponse, GuestBookmark, type GuestAppLink } from "@t3tools/contracts";
+import { managedCapabilityDenial } from "@t3tools/contracts/managedPolicy";
+import type { ServerConfig } from "@t3tools/contracts/server";
 
 /**
  * Whether an environment offers "Share with guest": the user may create links there, and its
