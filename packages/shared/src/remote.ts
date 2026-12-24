@@ -1,4 +1,4 @@
-import { GuestAppLink } from "@t3tools/contracts";
+import { GuestAppLink } from "@t3tools/contracts/guestShare";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

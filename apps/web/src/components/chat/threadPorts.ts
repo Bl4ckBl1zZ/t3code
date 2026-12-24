@@ -1,4 +1,5 @@
-import type { DiscoveredLocalServer, ThreadId } from "@t3tools/contracts";
+import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import { isLoopbackHost } from "@t3tools/shared/preview";
 
 export interface ThreadPortRow {

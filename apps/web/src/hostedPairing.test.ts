@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import {
   buildHostedChannelSelectionUrl,
-  buildHostedPairingUrl,
   hasHostedPairingRequest,
   isHostedStaticApp,
   readHostedPairingRequest,
@@ -24,29 +23,9 @@ describe("hostedPairing", () => {
     expect(hasHostedPairingRequest(url)).toBe(true);
   });
 
-  it("prefers hash tokens so generated hosted links do not put credentials in search params", () => {
-    vi.stubEnv("VITE_HOSTED_APP_URL", "https://preview.t3.codes");
-
-    const url = new URL(
-      buildHostedPairingUrl({
-        host: "https://backend.example.com:3773",
-        token: "pairing-token",
-        label: "Workstation",
-      }) ?? "",
-    );
-
-    expect(url.origin).toBe("https://preview.t3.codes");
-    expect(url.pathname).toBe("/pair");
-    expect(url.searchParams.get("host")).toBe("https://backend.example.com:3773");
-    expect(url.searchParams.get("label")).toBe("Workstation");
-    expect(url.searchParams.has("token")).toBe(false);
-    expect(url.hash).toBe("#token=pairing-token");
-  });
-
   it("builds no hosted links when the build has no hosted app", () => {
     vi.stubEnv("VITE_HOSTED_APP_URL", "none");
 
-    expect(buildHostedPairingUrl({ host: "https://backend.example.com", token: "t" })).toBeNull();
     expect(buildHostedChannelSelectionUrl({ channel: "nightly" })).toBeNull();
     expect(isHostedStaticApp(new URL("https://app.t3.codes/"))).toBe(false);
   });

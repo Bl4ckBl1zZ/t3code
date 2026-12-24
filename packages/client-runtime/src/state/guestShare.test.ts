@@ -1,6 +1,6 @@
-import { GuestShareId } from "@t3tools/contracts";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import { GuestShareId } from "@t3tools/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
-import { FetchHttpClient } from "effect/http";
 import { describe, expect, it } from "@effect/vitest";
 
 import { canShareWithGuest, openGuestThread, guestBookmarks } from "./guestShare.ts";

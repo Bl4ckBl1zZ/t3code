@@ -4,7 +4,7 @@
  * doing right now" and read it on demand, so a chatty dev server costs nothing
  * while no client is looking.
  */
-import { ORCHESTRATION_V2_BACKGROUND_OUTPUT_LINE_MAX_LENGTH } from "@t3tools/contracts";
+import { ORCHESTRATION_V2_BACKGROUND_OUTPUT_LINE_MAX_LENGTH } from "@t3tools/contracts/orchestrationV2";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";

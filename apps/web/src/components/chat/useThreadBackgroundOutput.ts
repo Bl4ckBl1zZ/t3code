@@ -1,9 +1,8 @@
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   OrchestrationV2BackgroundTaskOutput,
   OrchestrationV2PendingBackgroundTask,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
 import { presentBackgroundTaskOutput } from "@t3tools/client-runtime/state/thread-execution";
 import { useEffect, useState } from "react";
 

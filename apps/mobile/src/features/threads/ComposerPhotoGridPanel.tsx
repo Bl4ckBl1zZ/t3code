@@ -1,5 +1,5 @@
 import { LegendList } from "@legendapp/list/react-native";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
 import { BlurView } from "expo-blur";
 import { Image } from "expo-image";
 import {

@@ -1,5 +1,8 @@
+import { isMacPlatform } from "@t3tools/shared/keybindingMatching";
+import { buildGuestAppLink } from "@t3tools/shared/remote";
 import { APP_DISPLAY_NAME } from "~/branding";
 import { useBroadcastModeEnabled } from "~/hooks/useBroadcastMode";
+import { GuestMessageId } from "@t3tools/contracts/baseSchemas";
 import {
   GuestAppLink,
   GuestFollowUp,
@@ -8,17 +11,15 @@ import {
   GUEST_NAME_MAX_LENGTH,
   GUEST_ROUTE_PREFIX,
   GUEST_SHARE_PARAM,
-  GuestMessageId,
   type GuestRedeemRequest,
-  type GuestShareView,
-  type GuestThreadModel,
-  OrchestrationV2ThreadHistoryPage,
-  type OrchestrationV2ThreadProjection,
   type ThreadGuestMessage,
   type ThreadGuestMessageStatus,
-} from "@t3tools/contracts";
-import { isMacPlatform } from "@t3tools/shared/keybindingMatching";
-import { buildGuestAppLink } from "@t3tools/shared/remote";
+} from "@t3tools/contracts/guestShare";
+import type { GuestShareView, GuestThreadModel } from "@t3tools/contracts/guestStream";
+import {
+  OrchestrationV2ThreadHistoryPage,
+  type OrchestrationV2ThreadProjection,
+} from "@t3tools/contracts/orchestrationV2";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";

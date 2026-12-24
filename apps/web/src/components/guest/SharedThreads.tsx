@@ -7,7 +7,7 @@ import {
   openGuestThread,
   saveGuestBookmarks,
 } from "@t3tools/client-runtime/state/guest-share";
-import type { GuestBookmark, GuestAppLink } from "@t3tools/contracts";
+import type { GuestAppLink, GuestBookmark } from "@t3tools/contracts/guestShare";
 import { buildGuestAppLink, readGuestAppLink } from "@t3tools/shared/remote";
 import * as Effect from "effect/Effect";
 import { T, useGT } from "gt-react";

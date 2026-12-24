@@ -3,12 +3,9 @@
  * worker, never the orchestrator. Best effort: failure or timeout returns null.
  * @module ContextHandoffSummary
  */
-import type {
-  OrchestrationV2HistoricalMessage,
-  ProjectId,
-  ProviderInstanceId,
-  ThreadId,
-} from "@t3tools/contracts";
+import type { OrchestrationV2HistoricalMessage } from "@t3tools/contracts/orchestrationV2";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { historicalMessage } from "@t3tools/provider-core/server/handoffBudget";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import * as Cause from "effect/Cause";

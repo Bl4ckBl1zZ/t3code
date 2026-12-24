@@ -1,8 +1,8 @@
 import type {
   OrchestrationV2BackgroundTaskOutput,
   OrchestrationV2PendingBackgroundTask,
-  ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/orchestrationV2";
+import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   presentBackgroundTaskOutput,
   presentPendingBackgroundWork,

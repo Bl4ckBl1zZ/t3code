@@ -4,7 +4,7 @@ import {
   GUEST_SHARE_PARAM,
   GuestAppTarget,
   GuestResumeRequest,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/guestShare";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import { ElectronWindow } from "../../electron/ElectronWindow.ts";
 import * as Effect from "effect/Effect";

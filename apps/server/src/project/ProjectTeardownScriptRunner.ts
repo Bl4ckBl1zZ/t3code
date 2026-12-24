@@ -3,7 +3,7 @@
  * exists then, so it runs headless with a timeout, and it never fails: removal proceeds.
  * @module ProjectTeardownScriptRunner
  */
-import type { WorktreeTeardownFailure } from "@t3tools/contracts";
+import type { WorktreeTeardownFailure } from "@t3tools/contracts/git";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import {
   projectScriptRuntimeEnv,
