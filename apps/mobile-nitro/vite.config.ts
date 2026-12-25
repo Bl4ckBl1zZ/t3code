@@ -1,6 +1,8 @@
 import "vite-plus/test/config";
 import { defineConfig } from "vite-plus";
 
+import { testWorkerLimit } from "../../packages/shared/src/testing/workerLimit.ts";
+
 export default defineConfig({
   run: {
     tasks: {
@@ -15,6 +17,7 @@ export default defineConfig({
     },
   },
   test: {
+    ...testWorkerLimit(),
     environment: "node",
     // Tests that import the thread-state graph cold exceed 5 s on the fork's shared CI runners.
     testTimeout: 15_000,

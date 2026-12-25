@@ -1,6 +1,8 @@
 import "vite-plus/test/config";
 import { defineConfig } from "vite-plus";
 
+import { testWorkerLimit } from "../shared/src/testing/workerLimit.ts";
+
 export default defineConfig({
   run: {
     tasks: {
@@ -16,6 +18,7 @@ export default defineConfig({
     },
   },
   test: {
+    ...testWorkerLimit(),
     environment: "node",
     // Megabyte-sized string tests take 4-5 s on fork CI runners.
     testTimeout: 15_000,
