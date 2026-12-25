@@ -19,7 +19,7 @@ import { Text, View } from "nitro-ui-renderer";
 import { m as mNow, useMessages } from "../../i18n/messages.ts";
 import type { DetailRoutes } from "../../routes.ts";
 import { appAtomRegistry } from "../../state/registry.ts";
-import { Switch } from "../settings/controls.tsx";
+import { Switch } from "../../ui/Switch.tsx";
 import { serverEnvironment, useEnvironmentScope } from "../../state/server.ts";
 import { environmentServerConfigsAtom } from "../../state/threadList.ts";
 import { environmentThreadDetails } from "../../state/threads.ts";
@@ -88,6 +88,7 @@ export function ThreadGuestShareScreen() {
   const [replacing, setReplacing] = useState(false);
   const current = !replacing && activeShare?.expiresAt === null ? activeShare : null;
   const directSend = current ? Boolean(current.directSend) : canOperate && direct;
+  const directMessagesLabel = m(msg("Allow direct messages to the agent"));
   const canCreate = useAtomValue(serverEnvironment.createGuestShare.permissionAtom(environmentId));
   const [state, setState] = useState<CreateState>({ status: "idle" });
   const [copiedAt, setCopiedAt] = useState<number | null>(null);
@@ -212,9 +213,14 @@ export function ThreadGuestShareScreen() {
             {!current && canOperate ? (
               <View key="mode" layout={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
                 <Text fontSize={15} color={theme.foreground} layout={{ flex: 1 }} numberOfLines={0}>
-                  {m(msg("Allow direct messages to the agent"))}
+                  {directMessagesLabel}
                 </Text>
-                <Switch value={directSend} disabled={creating} onChange={setDirect} />
+                <Switch
+                  value={directSend}
+                  disabled={creating}
+                  accessibilityTitle={directMessagesLabel}
+                  onChange={setDirect}
+                />
               </View>
             ) : null}
             <Text fontSize={14} color={theme.secondary} numberOfLines={0}>
