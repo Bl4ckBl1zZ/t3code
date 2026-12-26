@@ -32,6 +32,7 @@
       "entry": [
         // These fixture scripts are injected into a browser page by path.
         "fixtures/*/*.js",
+        "generate-mobile-wrapped.ts",
         "knip-schemas.ts",
         "linux-after-pack.ts",
         "macos-after-pack.ts",
@@ -118,6 +119,8 @@
         "scripts/warm-dep-cache.ts",
         // CI runs it from a concurrent shell block knip cannot parse; upstream also lists it in release.yml.
         "scripts/verify-built-boot.ts",
+        "src/components/wrapped/mobileWrappedEntry.tsx!",
+        "src/components/wrapped/mobileWrappedUtilsShim.ts!",
         "test/fixtures/**/*.mjs",
       ],
       // UI component modules are copied and adapted as cohesive sets. Keep their
