@@ -167,8 +167,9 @@ jobs:
   build_macos:
     name: Build downloadable macOS ARM64 app
     needs: [version, build_bundle]
-    # The Apple Speech helper needs the macOS 26 SDK (SpeechTranscriber).
-    runs-on: macos-26
+    # The Apple Speech helper needs the macOS 26+ SDK (SpeechTranscriber). Hosted macos-26
+    # runners often go unassigned until GitHub cancels the job; xcode-27 has capacity.
+    runs-on: xcode-27
     timeout-minutes: 60
     environment:
       name: production
@@ -192,7 +193,10 @@ jobs:
       - name: Select Xcode
         run: |
           set -euo pipefail
-          xcode="$(ls -d /Applications/Xcode_*.app | grep -viE 'beta|_rc' | sort -V | tail -n 1)"
+          # Runner images symlink betas under plain names (Xcode_27.3.app), so filter the resolved path.
+          xcode="$(for x in /Applications/Xcode_*.app; do
+            readlink -f "$x" | grep -qiE 'beta|_rc|release_candidate' || echo "$x"
+          done | sort -V | tail -n 1)"
           sudo xcode-select -s "$xcode"
           xcodebuild -version
 
