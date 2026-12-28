@@ -23,6 +23,7 @@ import * as CloudflareApiPause from "./environments/CloudflareApiPause.ts";
 import * as RelayConfiguration from "./Config.ts";
 import * as RelayDb from "./db.ts";
 import { RELAY_WORKER_OBSERVABILITY } from "./deploymentConfig.ts";
+import * as EnvironmentConnector from "./environments/EnvironmentConnector.ts";
 import * as HostRequests from "./environments/HostRequests.ts";
 import * as ManagedEndpointProvider from "./environments/ManagedEndpointProvider.ts";
 import * as ManagedEndpointReleaseQueue from "./environments/ManagedEndpointReleaseQueue.ts";
@@ -40,6 +41,7 @@ import {
   RelayTunnelReleaseQueue,
 } from "./queues.ts";
 import * as RelayRuntime from "./runtime.ts";
+import * as SharedCache from "./SharedCache.ts";
 import { ManagedEndpointZone, RelayApiZone, RelayDeploymentConfig } from "./zone.ts";
 
 const ApnsDeliveryJobSigningSecret = Alchemy.makeRandom("ApnsDeliveryJobSigningSecret", {
@@ -199,6 +201,13 @@ export const layer = Api.make(
         },
       },
     );
+    const connectProofRateLimit = yield* Cloudflare.RateLimit("CONNECT_PROOF_RATE_LIMIT", {
+      namespaceId: 1006,
+      simple: {
+        limit: EnvironmentConnector.CONNECT_PROOF_RATE_LIMIT.limit,
+        period: EnvironmentConnector.CONNECT_PROOF_RATE_LIMIT.periodSeconds,
+      },
+    });
 
     const alchemyRuntimeContext: Alchemy.BaseRuntimeContext = yield* Cloudflare.Worker;
 
@@ -326,6 +335,7 @@ export const layer = Api.make(
           layerApnsQueueSender,
           layerFcmQueueSender,
           layerTunnelReleaseQueueSender,
+          SharedCache.layerCloudflare(relayPublicOrigin),
         ),
       ),
       Layer.provideMerge(
@@ -365,6 +375,10 @@ export const layer = Api.make(
         "relay.host_requests.rate_limiter_failed_open",
       ),
     });
+    const layerConnectProofRateLimiter = Layer.succeed(
+      EnvironmentConnector.ConnectProofRateLimiter,
+      { allow: allowWith(connectProofRateLimit, "relay.connect.rate_limiter_failed_open") },
+    );
     const layerAgentActivityPublishRateLimiter = Layer.succeed(
       AgentActivityPublisher.AgentActivityPublishRateLimiter,
       {
@@ -380,6 +394,7 @@ export const layer = Api.make(
         Layer.mergeAll(
           layerHostRequestRateLimiter,
           layerAgentActivityPublishRateLimiter,
+          layerConnectProofRateLimiter,
           layerHookRateLimiter,
         ),
       ),
@@ -421,7 +436,7 @@ export const layer = Api.make(
         // Each consumer deletes ~3 tunnels a second; three keep Cloudflare calls well under the
         // account limit while one sweep's 500 jobs drain in about a minute.
         maxConcurrency: 3,
-        maxRetries: 5,
+        maxRetries: ManagedEndpointReleaseQueue.RELEASE_MAX_RETRIES,
         maxWaitTime: "5 seconds",
         retryDelay: "60 seconds",
         deadLetterQueue: tunnelReleaseDeadLetterQueue,
