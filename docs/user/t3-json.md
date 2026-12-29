@@ -83,4 +83,6 @@ In the app, **Only one run at a time** matches `singleRun`, and **Run in the thr
 
 Until a project has actions of its own, T3 Code only offers `t3.json` scripts for import and never runs them on its own. Once it has its own actions (imported or created in the app), they and the file's `scripts` stay in sync within a few seconds: editing or deleting an action rewrites or removes its script (creating the file if needed), editing or removing an imported script updates the action, and a script added later becomes an action. Scripts you never imported and other fields stay untouched, and the file wins if both sides changed. **Reset** stops the sync and leaves the file as it is. Projects that already had their own actions get a `t3.json` once; if you delete it, T3 Code recreates it only on your next edit.
 
+A project can have one `runOnWorktreeCreate` action and one `runOnSettle` action. Saving or importing another one in Settings moves the role to it. To run several commands at either point, combine them in one action.
+
 > Note: In multi-repo projects, only the project folder's `t3.json` is read—nested repo `t3.json` files are ignored.
