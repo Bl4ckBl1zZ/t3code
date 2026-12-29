@@ -1296,7 +1296,11 @@ it.effect("a one-time run whose worktree fetch cannot reach the remote is tried 
       });
       const failed = yield* service.subscribeList().pipe(
         Stream.map(({ tasks }) => tasks.find((candidate) => candidate.id === task.id)),
-        Stream.filter((current) => current?.lastRunStatus === "failed"),
+        // The launch's preparation report can record the failure before the run's watcher
+        // schedules the retry.
+        Stream.filter(
+          (current) => current?.lastRunStatus === "failed" && current.nextRunAt !== null,
+        ),
         Stream.runHead,
         Effect.forkChild,
       );
