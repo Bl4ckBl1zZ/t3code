@@ -100,7 +100,7 @@ export function resolveServerSelfUpdateCapability(
   return serverConfig?.environment.capabilities.serverSelfUpdate ?? null;
 }
 
-const BUILD_RELEASE_SOURCE = resolveReleaseSource({
+export const BUILD_RELEASE_SOURCE = resolveReleaseSource({
   repository: import.meta.env.VITE_T3CODE_RELEASE_REPOSITORY,
 });
 

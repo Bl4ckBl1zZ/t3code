@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import {
   canMaintainEnvironment,
   findEnvironmentUpdate,
-  supportsEnvironmentUpdate,
   tracksEnvironmentReleases,
 } from "./environment-maintenance";
 
@@ -95,13 +94,7 @@ describe("environment release checks", () => {
   it("follows only desktop-app hosts, on the fork's own releases, in a fork build", async () => {
     const fork = { repository: "owner/fork", tagPrefix: "fork-v" };
     expect(tracksEnvironmentReleases({ serverSelfUpdate: "boot-service" }, fork)).toBe(false);
-    expect(supportsEnvironmentUpdate({ serverSelfUpdate: "boot-service" }, fork)).toBe(false);
-    expect(
-      supportsEnvironmentUpdate(
-        { serverSelfUpdate: "desktop-managed", desktopAppUpdate: true },
-        fork,
-      ),
-    ).toBe(true);
+    expect(tracksEnvironmentReleases({ serverSelfUpdate: "desktop-managed" }, fork)).toBe(true);
 
     const latest = vi.fn().mockResolvedValue(Response.json({ tag_name: "fork-v0.1.401" }));
     vi.stubGlobal("fetch", latest);
