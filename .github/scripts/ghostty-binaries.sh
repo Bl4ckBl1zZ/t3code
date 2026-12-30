@@ -50,7 +50,14 @@ if [[ "$target" != web-ios ]]; then
   fi
 
   cp -R "$android" "$scratch/android"
-  bash "$module/scripts/build-libghostty-android.sh" "$target"
+  # Zig 0.17 intermittently aborts (SIGABRT, 134) with a general protection fault on some hosted runners.
+  for attempt in 1 2 3; do
+    status=0
+    bash "$module/scripts/build-libghostty-android.sh" "$target" || status=$?
+    [[ $status -eq 134 && $attempt -lt 3 ]] || break
+    echo "::warning::Zig aborted building $target (attempt $attempt); retrying."
+  done
+  [[ $status -eq 0 ]] || exit "$status"
 
   # The compiler's name in .comment depends on the machine that built it (macOS or Linux), the code does not.
   objcopy="$(find "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt" -name llvm-objcopy -print -quit)"
