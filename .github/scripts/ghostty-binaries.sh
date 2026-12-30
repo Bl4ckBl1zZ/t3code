@@ -15,18 +15,6 @@ differs() {
   failed=1
 }
 
-# Zig 0.17 intermittently aborts (SIGABRT, 134) with a general protection fault on hosted runners.
-build_with_retry() {
-  local attempt status
-  for attempt in 1 2 3; do
-    status=0
-    bash "$@" || status=$?
-    [[ $status -eq 134 && $attempt -lt 3 ]] || break
-    echo "::warning::Zig aborted running $1 (attempt $attempt); retrying."
-  done
-  return "$status"
-}
-
 # "web-ios" or one Android ABI. The Android build script rejects anything else.
 target="${1-all}"
 
@@ -46,7 +34,7 @@ if [[ "$target" == web-ios || "$target" == all ]]; then
     differs "$module/Vendor/libghostty-vt" "Run scripts/vendor-libghostty-vt-ios.sh."
 
   cp -R "$web" "$scratch/web"
-  build_with_retry apps/web/scripts/build-libghostty-wasm.sh
+  bash apps/web/scripts/build-libghostty-wasm.sh
   for file in "$web"/*.wasm; do
     cmp "$scratch/web/$(basename "$file")" "$file" || differs "$file" "Run apps/web/scripts/build-libghostty-wasm.sh."
   done
@@ -62,7 +50,7 @@ if [[ "$target" != web-ios ]]; then
   fi
 
   cp -R "$android" "$scratch/android"
-  build_with_retry "$module/scripts/build-libghostty-android.sh" "$target"
+  bash "$module/scripts/build-libghostty-android.sh" "$target"
 
   # The compiler's name in .comment depends on the machine that built it (macOS or Linux), the code does not.
   objcopy="$(find "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt" -name llvm-objcopy -print -quit)"
