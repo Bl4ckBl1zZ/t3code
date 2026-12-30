@@ -4,7 +4,6 @@ import {
   type AuthSessionState,
 } from "@t3tools/contracts/auth";
 import type { ExecutionEnvironmentCapabilities } from "@t3tools/contracts/environment";
-import type { ServerProvider } from "@t3tools/contracts/server";
 import {
   cliReleaseChannelOf,
   cliReleasesPageUrl,
@@ -36,32 +35,6 @@ export function tracksEnvironmentReleases(
   source: ReleaseSource = UPSTREAM_RELEASE_SOURCE,
 ) {
   return releaseSourcePublishesCli(source) || capabilities.serverSelfUpdate === "desktop-managed";
-}
-
-export function supportsEnvironmentUpdate(
-  capabilities: Pick<ExecutionEnvironmentCapabilities, "serverSelfUpdate" | "desktopAppUpdate">,
-  source: ReleaseSource = UPSTREAM_RELEASE_SOURCE,
-) {
-  return (
-    tracksEnvironmentReleases(capabilities, source) &&
-    capabilities.serverSelfUpdate !== undefined &&
-    (capabilities.serverSelfUpdate !== "desktop-managed" || capabilities.desktopAppUpdate === true)
-  );
-}
-
-export function canUpdateEnvironmentProvider(provider: ServerProvider) {
-  const compatibility = provider.compatibilityAdvisory?.latestVersionStatus;
-  return (
-    provider.installed &&
-    provider.availability !== "unavailable" &&
-    provider.versionAdvisory?.status === "behind_latest" &&
-    provider.versionAdvisory.canUpdate &&
-    provider.versionAdvisory.latestVersion !== null &&
-    compatibility !== "broken" &&
-    compatibility !== "unsupported" &&
-    provider.updateState?.status !== "running" &&
-    provider.updateState?.status !== "queued"
-  );
 }
 
 const Release = Schema.Struct({
