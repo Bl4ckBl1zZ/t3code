@@ -40,7 +40,7 @@ export interface SharedThreads {
 
 /** By this client's clock, so environments compare. Older ones don't say, and go last. */
 const linkEndMs = ({ environmentId, expiresAt }: SharedThread) =>
-  expiresAt === undefined ? 0 : Date.parse(expiresAt) - toServerClock(environmentId, 0);
+  expiresAt == null ? 0 : Date.parse(expiresAt) - toServerClock(environmentId, 0);
 
 /**
  * The shared threads of several environments as one list, the newest link first. Environments that
@@ -114,11 +114,12 @@ export const guestLinkStatus = (guestName: string | null, resolve: M = mSource):
 /** When the link ends, to the minute, or null where the environment doesn't say. */
 export function guestLinkEnd(
   environmentId: EnvironmentId,
-  expiresAt: string | undefined,
+  // The fork's reusable links never expire (null).
+  expiresAt: string | null | undefined,
   nowMs: number,
   resolve: M = mSource,
 ): string | null {
-  if (expiresAt === undefined) return null;
+  if (expiresAt == null) return null;
   const minute = 60_000;
   const endMs = Date.parse(expiresAt);
   const minutesLeft = Math.ceil((endMs - toServerClock(environmentId, nowMs)) / minute);

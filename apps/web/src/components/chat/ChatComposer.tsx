@@ -3520,7 +3520,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   });
   const readVoiceShortcutContext = useStableCallback(() => ({
     terminalOpen,
-    modelPickerOpen: isComposerModelPickerOpen,
+    modelPickerOpen: modelPickerOpen.getState(),
   }));
   const readVoiceShortcutKeybindings = useStableCallback(() => keybindings);
   // A thread kept mounted under the Settings modal must not record or swallow the chord.
