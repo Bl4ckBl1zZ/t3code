@@ -17,6 +17,7 @@ import {
   RelayExchangeDpopAccessTokenEndpoint,
   RelayGetEnvironmentStatusEndpoint,
   RelayJwtSubjectTokenType,
+  type RelayAgentActivitySnapshotQuery,
   type RelayAgentActivitySnapshotResponse,
   type RelayLiveActivityRegistrationRequest,
   RelayMobileRegistrationScope,
@@ -499,9 +500,11 @@ export class ManagedRelayClient extends Context.Service<
       readonly clerkToken: string;
       readonly payload: RelayLiveActivityRegistrationRequest;
     }) => Effect.Effect<RelayOkResponse, ManagedRelayClientError>;
-    readonly getAgentActivitySnapshot: (input: {
-      readonly clerkToken: string;
-    }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
+    readonly getAgentActivitySnapshot: (
+      input: RelayAgentActivitySnapshotQuery & {
+        readonly clerkToken: string;
+      },
+    ) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly getVoiceInput: (input: {
       readonly clerkToken: string;
     }) => Effect.Effect<VoiceInputStatus, ManagedRelayClientError>;
@@ -749,7 +752,7 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
     }),
     getAgentActivitySnapshot: (): DpopProofTarget => ({
       method: RelayAgentActivitySnapshotEndpoint.method,
-      url: urlBuilder.mobile.getAgentActivitySnapshot(),
+      url: urlBuilder.mobile.getAgentActivitySnapshot({ query: {} }),
     }),
     registerLiveActivity: (): DpopProofTarget => ({
       method: RelayRegisterLiveActivityEndpoint.method,
@@ -1284,6 +1287,9 @@ export const make = Effect.fn("ManagedRelayClient.make")(function* (
           (authorization) =>
             client.mobile
               .getAgentActivitySnapshot({
+                query: input.liveActivityEnvironmentId
+                  ? { liveActivityEnvironmentId: input.liveActivityEnvironmentId }
+                  : {},
                 headers: dpopHeaders(authorization),
               })
               .pipe(
