@@ -1,7 +1,8 @@
 import Constants from "expo-constants";
 import { Observe } from "expo-observe";
 
-// Importing expo-observe installs its global JS error handler; reports leave only through the relay.
+// `index.ts` imports expo-observe, which installs its global JS error handler; reports leave only
+// through the relay.
 const appVariant: unknown = Constants.expoConfig?.extra?.appVariant;
 
 export const crashReportingAvailable = Constants.expoConfig?.extra?.relay?.crashReports === true;
