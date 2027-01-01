@@ -92,6 +92,7 @@ const layerDesktopUpdates = ({ updates }: MenuServices) =>
     setAutoUpdateEnabled: () => Effect.die("unexpected setAutoUpdateEnabled"),
     check: () => Effect.die("unexpected check"),
     download: Effect.die("unexpected download"),
+    downloadAccepted: () => Effect.die("unexpected download"),
     install: Effect.die("unexpected install"),
     installPrepared: () => Effect.die("unexpected installPrepared"),
     ...updates,

@@ -14,7 +14,8 @@ vi.mock("expo-secure-store", () => ({
   setItemAsync: vi.fn(),
 }));
 
-import { CONNECTION_CATALOG_KEY, make } from "./catalog-store";
+import { CONNECTION_CATALOG_KEY } from "../lib/launchReads";
+import { make } from "./catalog-store";
 import {
   catalogFromSwiftEnvironments,
   SWIFT_IMPORT_MARKER_KEY,
