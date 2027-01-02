@@ -48,6 +48,10 @@ vi.mock("../voice-input/voiceDestination", async () => {
     }),
   };
 });
+// The fork's relay voice input: no relay session, so the local transcriber answers.
+vi.mock("../cloud/managedRelayState", () => ({ managedRelayQueryManager: {} }));
+vi.mock("../cloud/publicConfig", () => ({ hasCloudPublicConfig: () => false }));
+vi.mock("../voice-input/relayVoiceInput", () => ({ getRelayVoiceTranscriber: () => null }));
 vi.mock("../showcase/nativeShowcaseScene", () => ({ getNativeShowcaseScene: () => null }));
 vi.mock("../../lib/audioSession", () => ({
   acquireAudioSession: () => ({}),
@@ -67,6 +71,7 @@ vi.mock("expo-audio", () => ({
       getAvailableInputs = () => [];
     },
   },
+  IOSOutputFormat: { LINEARPCM: "lpcm" },
   RecordingPresets: { HIGH_QUALITY: {} },
   requestRecordingPermissionsAsync: async () => ({ granted: true, canAskAgain: true }),
 }));

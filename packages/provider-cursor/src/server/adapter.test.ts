@@ -3121,7 +3121,8 @@ describe("CursorAdapter", () => {
       const session = yield* Effect.acquireRelease(
         runner.open({
           operation: "create",
-          options: liveAgentOptions("composer-2", home, "cursor-web-tools", "auto-accept-edits"),
+          // Full access, so no SDK sandbox: GitHub-hosted runners cannot start one.
+          options: liveAgentOptions("composer-2", home, "cursor-web-tools", "full-access"),
           threadId: ThreadId.make("cursor-web-tools"),
           providerSessionId: ProviderSessionId.make("cursor-web-tools"),
         }),
@@ -3160,7 +3161,8 @@ describe("CursorAdapter", () => {
       const session = yield* Effect.acquireRelease(
         runner.open({
           operation: "create",
-          options: liveAgentOptions("composer-2", home, "cursor-goal-hook", "auto-accept-edits"),
+          // Full access, so no SDK sandbox: GitHub-hosted runners cannot start one.
+          options: liveAgentOptions("composer-2", home, "cursor-goal-hook", "full-access"),
           threadId: ThreadId.make("cursor-goal-hook"),
           providerSessionId: ProviderSessionId.make("cursor-goal-hook"),
         }),
@@ -3253,7 +3255,8 @@ describe("CursorAdapter", () => {
       const session = yield* Effect.acquireRelease(
         runner.open({
           operation: "create",
-          options: liveAgentOptions("composer-2", home, "cursor-steer-images", "auto-accept-edits"),
+          // Full access, so no SDK sandbox: GitHub-hosted runners cannot start one.
+          options: liveAgentOptions("composer-2", home, "cursor-steer-images", "full-access"),
           threadId: ThreadId.make("cursor-steer-images"),
           providerSessionId: ProviderSessionId.make("cursor-steer-images"),
         }),
