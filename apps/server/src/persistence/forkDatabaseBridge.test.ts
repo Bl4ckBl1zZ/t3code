@@ -212,10 +212,17 @@ const insertThread = (input: {
       VALUES (${`effect:${input.id}`}, ${`command:${input.id}`}, ${input.id}, 'checkpoint.capture',
         '{}', 'succeeded', ${NOW}, ${NOW}, ${NOW})
     `;
-    yield* sql`
-      INSERT INTO orchestration_v2_turn_item_positions (thread_id, turn_item_id, ordinal)
-      VALUES (${input.id}, ${`item:${input.id}`}, 1)
+    // Fork schemas have this table; migration 194 drops it.
+    const positions = yield* sql`
+      SELECT 1 FROM sqlite_master
+      WHERE type = 'table' AND name = 'orchestration_v2_turn_item_positions'
     `;
+    if (positions.length > 0) {
+      yield* sql`
+        INSERT INTO orchestration_v2_turn_item_positions (thread_id, turn_item_id, ordinal)
+        VALUES (${input.id}, ${`item:${input.id}`}, 1)
+      `;
+    }
   });
 
 const insertEvent = (threadId: string, type: string, payload: unknown) =>
@@ -562,6 +569,11 @@ describe("upgradeForkDatabase", () => {
           Object.fromEntries(
             Object.entries(row).filter(([column, value]) => {
               if (column in (survivingBefore.threads[index] ?? {})) return true;
+              // 194 backfills each thread's newest event sequence.
+              if (column === "last_sequence") {
+                assert.isAbove(Number(value), 0, column);
+                return false;
+              }
               assert.strictEqual(value, null, column);
               return false;
             }),
